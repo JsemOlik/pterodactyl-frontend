@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import {
 	LogOut,
 	Menu,
@@ -9,6 +9,8 @@ import {
 	UserRound,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useAccount } from "#/api/use-account";
+import { useSignOut } from "#/api/use-sign-out";
 import { Button } from "#/components/ui/button";
 import {
 	DropdownMenu,
@@ -91,24 +93,31 @@ export function ThemeMenu() {
 
 function UserMenu() {
 	const { t } = useTranslation();
-	const navigate = useNavigate();
+	const account = useAccount();
+	const signOut = useSignOut();
+	const initials = (account.name || account.username)
+		.split(/\s+/)
+		.map((part) => part[0])
+		.join("")
+		.slice(0, 2)
+		.toUpperCase();
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger
 				aria-label={t("topbar.userMenu")}
 				className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full outline-offset-2 hover:opacity-90"
 			>
-				<span className="inline-flex size-7 items-center justify-center rounded-full bg-gradient-to-br from-gray-300 to-gray-400 text-xs font-semibold text-gray-900 dark:from-gray-600 dark:to-gray-700 dark:text-gray-50">
-					<UserRound className="size-3.5" aria-hidden />
+				<span className="inline-flex size-7 items-center justify-center rounded-full bg-gradient-to-br from-gray-300 to-gray-400 text-[11px] font-semibold text-gray-900 dark:from-gray-600 dark:to-gray-700 dark:text-gray-50">
+					{initials || <UserRound className="size-3.5" aria-hidden />}
 				</span>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end" className="min-w-56">
 				<DropdownMenuGroup>
 					<DropdownMenuLabel className="flex flex-col gap-0.5 pb-1.5">
 						<span className="text-sm font-medium text-fg">
-							{t("user.placeholderName")}
+							{account.name || account.username}
 						</span>
-						<span>{t("user.placeholderEmail")}</span>
+						<span className="truncate">{account.email}</span>
 					</DropdownMenuLabel>
 				</DropdownMenuGroup>
 				<DropdownMenuSeparator />
@@ -117,7 +126,7 @@ function UserMenu() {
 					{t("user.account")}
 				</DropdownMenuItem>
 				<DropdownMenuSeparator />
-				<DropdownMenuItem onClick={() => navigate({ to: "/login" })}>
+				<DropdownMenuItem onClick={() => signOut()}>
 					<LogOut />
 					{t("user.signOut")}
 				</DropdownMenuItem>

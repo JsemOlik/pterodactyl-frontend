@@ -5,7 +5,7 @@ import { Sheet, SheetContent, SheetTitle } from "#/components/ui/sheet";
 import { Tooltip } from "#/components/ui/tooltip";
 import { cn } from "#/lib/utils";
 import { LogoMark } from "./logo";
-import { navSections } from "./nav";
+import { useNavSections } from "./nav";
 import { modKey, useShell } from "./shell-state";
 
 function Brand({ collapsed }: { collapsed: boolean }) {
@@ -34,9 +34,10 @@ export function SidebarNav({
 	onNavigate?: () => void;
 }) {
 	const { t } = useTranslation();
+	const sections = useNavSections();
 	return (
 		<nav aria-label={t("nav.mainNavigation")} className="flex flex-col gap-4">
-			{navSections.map((section) => (
+			{sections.map((section) => (
 				<div key={section.id} className="flex flex-col gap-px">
 					{collapsed ? (
 						<div

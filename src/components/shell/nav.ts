@@ -1,11 +1,16 @@
 import type { LinkOptions } from "@tanstack/react-router";
 import type { TFunction } from "i18next";
 import {
+	History,
+	KeyRound,
+	KeySquare,
 	LayoutGrid,
 	type LucideIcon,
 	ShieldCheck,
+	ShieldEllipsis,
 	UserRound,
 } from "lucide-react";
+import { useAccount } from "#/api/use-account";
 
 export interface NavItem {
 	/** Stable id, used for keys. */
@@ -21,10 +26,12 @@ export interface NavSection {
 	id: "servers" | "account" | "admin";
 	label: (t: TFunction) => string;
 	items: NavItem[];
+	/** Only shown to root administrators. */
+	adminOnly?: boolean;
 }
 
-// Shell navigation. Later phases add items here (account security, API keys,
-// admin nodes/eggs…) as their routes land.
+// Shell navigation. Later phases add items here (admin nodes, eggs…) as their
+// routes land.
 export const navSections: NavSection[] = [
 	{
 		id: "servers",
@@ -48,12 +55,38 @@ export const navSections: NavSection[] = [
 				to: "/account",
 				label: (t) => t("nav.accountOverview"),
 				icon: UserRound,
+				exact: true,
+			},
+			{
+				id: "account.security",
+				to: "/account/security",
+				label: (t) => t("nav.accountSecurity"),
+				icon: ShieldEllipsis,
+			},
+			{
+				id: "account.ssh-keys",
+				to: "/account/ssh-keys",
+				label: (t) => t("nav.accountSshKeys"),
+				icon: KeySquare,
+			},
+			{
+				id: "account.api-keys",
+				to: "/account/api-keys",
+				label: (t) => t("nav.accountApiKeys"),
+				icon: KeyRound,
+			},
+			{
+				id: "account.activity",
+				to: "/account/activity",
+				label: (t) => t("nav.accountActivity"),
+				icon: History,
 			},
 		],
 	},
 	{
 		id: "admin",
 		label: (t) => t("nav.admin"),
+		adminOnly: true,
 		items: [
 			{
 				id: "admin.overview",
@@ -64,3 +97,11 @@ export const navSections: NavSection[] = [
 		],
 	},
 ];
+
+/** The sections the signed-in user may see. */
+export function useNavSections(): NavSection[] {
+	const account = useAccount();
+	return navSections.filter(
+		(section) => !section.adminOnly || account.root_admin,
+	);
+}

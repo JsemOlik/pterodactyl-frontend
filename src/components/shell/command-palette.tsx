@@ -11,7 +11,7 @@ import {
 	CommandShortcut,
 } from "#/components/ui/command-menu";
 import { setTheme, type ThemePreference, useTheme } from "#/lib/theme";
-import { navSections } from "./nav";
+import { useNavSections } from "./nav";
 import { useShell } from "./shell-state";
 
 const themeOptions: { value: ThemePreference; icon: typeof Sun }[] = [
@@ -22,6 +22,7 @@ const themeOptions: { value: ThemePreference; icon: typeof Sun }[] = [
 
 export function CommandPalette() {
 	const { t } = useTranslation();
+	const sections = useNavSections();
 	const navigate = useNavigate();
 	const { commandOpen, setCommandOpen } = useShell();
 	const { theme } = useTheme();
@@ -46,7 +47,7 @@ export function CommandPalette() {
 			<CommandList>
 				<CommandEmpty>{t("command.empty")}</CommandEmpty>
 				<CommandGroup heading={t("command.navigation")}>
-					{navSections.flatMap((section) =>
+					{sections.flatMap((section) =>
 						section.items.map((item) => {
 							const label = `${section.label(t)} / ${item.label(t)}`;
 							return (
