@@ -206,7 +206,7 @@ export const admin = {
 		updated: "Updated",
 		emptyTitle: "No eggs yet",
 		emptyBody:
-			"Import an egg file, like the ones on eggs.pterodactyl.io, or create one from scratch.",
+			"Import one from the Pterodactyl catalog or an egg file, or create one from scratch.",
 		noResults: "No eggs match these filters.",
 		createTitle: "New egg",
 		createDescription:
@@ -218,6 +218,30 @@ export const admin = {
 			variables: "Variables",
 			script: "Install script",
 		},
+	},
+	catalog: {
+		title: "Egg catalog",
+		description:
+			"Eggs maintained by the Pterodactyl community at eggs.pterodactyl.io. Importing one adds it to this panel; you can change it afterwards.",
+		browse: "Browse catalog",
+		refresh: "Refresh",
+		allCategories: "All categories",
+		category: "Category",
+		categories: {
+			games: "Games",
+			applications: "Applications",
+			generic: "Generic",
+		},
+		actions: "Actions",
+		import: "Import",
+		importNamed: "Import {{name}}",
+		importing: "Importing…",
+		open: "Open",
+		view: "View {{name}} on eggs.pterodactyl.io",
+		noResults: "No catalog eggs match these filters.",
+		count: "Showing {{shown}} of {{total}} eggs.",
+		errorTitle: "The catalog couldn't be loaded",
+		retry: "Try again",
 	},
 	egg: {
 		saved: "Egg saved.",

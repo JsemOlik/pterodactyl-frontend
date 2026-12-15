@@ -5,7 +5,7 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Egg, Plus, Upload } from "lucide-react";
+import { Egg, LibraryBig, Plus, Upload } from "lucide-react";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -102,6 +102,10 @@ function EggsPage() {
 
 	const actions = (
 		<>
+			<Link to="/admin/eggs/catalog" className={buttonVariants()}>
+				<LibraryBig />
+				{t("admin.catalog.browse")}
+			</Link>
 			<Button disabled={importer.pending} onClick={() => void importer.run()}>
 				<Upload />
 				{t("admin.eggs.import")}
