@@ -6,6 +6,8 @@ import {
 	KeySquare,
 	LayoutGrid,
 	type LucideIcon,
+	MapPin,
+	Server,
 	ShieldCheck,
 	ShieldEllipsis,
 	UserRound,
@@ -30,8 +32,7 @@ export interface NavSection {
 	adminOnly?: boolean;
 }
 
-// Shell navigation. Later phases add items here (admin nodes, eggs…) as their
-// routes land.
+// Shell navigation. Later phases add items here as their routes land.
 export const navSections: NavSection[] = [
 	{
 		id: "servers",
@@ -93,6 +94,19 @@ export const navSections: NavSection[] = [
 				to: "/admin",
 				label: (t) => t("nav.adminOverview"),
 				icon: ShieldCheck,
+				exact: true,
+			},
+			{
+				id: "admin.locations",
+				to: "/admin/locations",
+				label: (t) => t("nav.adminLocations"),
+				icon: MapPin,
+			},
+			{
+				id: "admin.nodes",
+				to: "/admin/nodes",
+				label: (t) => t("nav.adminNodes"),
+				icon: Server,
 			},
 		],
 	},

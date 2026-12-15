@@ -20,8 +20,16 @@ import { Route as AppAccountApiKeysRouteImport } from './routes/_app/account/api
 import { Route as AppAccountSecurityRouteImport } from './routes/_app/account/security'
 import { Route as AppAccountSshKeysRouteImport } from './routes/_app/account/ssh-keys'
 import { Route as AppAdminIndexRouteImport } from './routes/_app/admin/index'
+import { Route as AppAdminLocationsRouteImport } from './routes/_app/admin/locations'
 import { Route as GuestPasswordForgotRouteImport } from './routes/_guest/password/forgot'
+import { Route as AppAdminNodesIndexRouteImport } from './routes/_app/admin/nodes/index'
+import { Route as AppAdminNodesNodeIdRouteRouteImport } from './routes/_app/admin/nodes/$nodeId/route'
+import { Route as AppAdminNodesNewRouteImport } from './routes/_app/admin/nodes/new'
 import { Route as GuestPasswordResetTokenRouteImport } from './routes/_guest/password/reset.$token'
+import { Route as AppAdminNodesNodeIdIndexRouteImport } from './routes/_app/admin/nodes/$nodeId/index'
+import { Route as AppAdminNodesNodeIdAllocationsRouteImport } from './routes/_app/admin/nodes/$nodeId/allocations'
+import { Route as AppAdminNodesNodeIdConfigurationRouteImport } from './routes/_app/admin/nodes/$nodeId/configuration'
+import { Route as AppAdminNodesNodeIdSettingsRouteImport } from './routes/_app/admin/nodes/$nodeId/settings'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -76,16 +84,61 @@ const AppAdminIndexRoute = AppAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppAdminRouteRoute,
 } as any)
+const AppAdminLocationsRoute = AppAdminLocationsRouteImport.update({
+  id: '/locations',
+  path: '/locations',
+  getParentRoute: () => AppAdminRouteRoute,
+} as any)
 const GuestPasswordForgotRoute = GuestPasswordForgotRouteImport.update({
   id: '/password/forgot',
   path: '/password/forgot',
   getParentRoute: () => GuestRoute,
+} as any)
+const AppAdminNodesIndexRoute = AppAdminNodesIndexRouteImport.update({
+  id: '/nodes/',
+  path: '/nodes/',
+  getParentRoute: () => AppAdminRouteRoute,
+} as any)
+const AppAdminNodesNodeIdRouteRoute =
+  AppAdminNodesNodeIdRouteRouteImport.update({
+    id: '/nodes/$nodeId',
+    path: '/nodes/$nodeId',
+    getParentRoute: () => AppAdminRouteRoute,
+  } as any)
+const AppAdminNodesNewRoute = AppAdminNodesNewRouteImport.update({
+  id: '/nodes/new',
+  path: '/nodes/new',
+  getParentRoute: () => AppAdminRouteRoute,
 } as any)
 const GuestPasswordResetTokenRoute = GuestPasswordResetTokenRouteImport.update({
   id: '/password/reset/$token',
   path: '/password/reset/$token',
   getParentRoute: () => GuestRoute,
 } as any)
+const AppAdminNodesNodeIdIndexRoute =
+  AppAdminNodesNodeIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppAdminNodesNodeIdRouteRoute,
+  } as any)
+const AppAdminNodesNodeIdAllocationsRoute =
+  AppAdminNodesNodeIdAllocationsRouteImport.update({
+    id: '/allocations',
+    path: '/allocations',
+    getParentRoute: () => AppAdminNodesNodeIdRouteRoute,
+  } as any)
+const AppAdminNodesNodeIdConfigurationRoute =
+  AppAdminNodesNodeIdConfigurationRouteImport.update({
+    id: '/configuration',
+    path: '/configuration',
+    getParentRoute: () => AppAdminNodesNodeIdRouteRoute,
+  } as any)
+const AppAdminNodesNodeIdSettingsRoute =
+  AppAdminNodesNodeIdSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AppAdminNodesNodeIdRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
@@ -95,10 +148,18 @@ export interface FileRoutesByFullPath {
   '/account/api-keys': typeof AppAccountApiKeysRoute
   '/account/security': typeof AppAccountSecurityRoute
   '/account/ssh-keys': typeof AppAccountSshKeysRoute
+  '/admin/locations': typeof AppAdminLocationsRoute
   '/password/forgot': typeof GuestPasswordForgotRoute
   '/account/': typeof AppAccountIndexRoute
   '/admin/': typeof AppAdminIndexRoute
+  '/admin/nodes/$nodeId': typeof AppAdminNodesNodeIdRouteRouteWithChildren
+  '/admin/nodes/new': typeof AppAdminNodesNewRoute
   '/password/reset/$token': typeof GuestPasswordResetTokenRoute
+  '/admin/nodes/': typeof AppAdminNodesIndexRoute
+  '/admin/nodes/$nodeId/allocations': typeof AppAdminNodesNodeIdAllocationsRoute
+  '/admin/nodes/$nodeId/configuration': typeof AppAdminNodesNodeIdConfigurationRoute
+  '/admin/nodes/$nodeId/settings': typeof AppAdminNodesNodeIdSettingsRoute
+  '/admin/nodes/$nodeId/': typeof AppAdminNodesNodeIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
@@ -107,10 +168,17 @@ export interface FileRoutesByTo {
   '/account/api-keys': typeof AppAccountApiKeysRoute
   '/account/security': typeof AppAccountSecurityRoute
   '/account/ssh-keys': typeof AppAccountSshKeysRoute
+  '/admin/locations': typeof AppAdminLocationsRoute
   '/password/forgot': typeof GuestPasswordForgotRoute
   '/account': typeof AppAccountIndexRoute
   '/admin': typeof AppAdminIndexRoute
+  '/admin/nodes/new': typeof AppAdminNodesNewRoute
   '/password/reset/$token': typeof GuestPasswordResetTokenRoute
+  '/admin/nodes': typeof AppAdminNodesIndexRoute
+  '/admin/nodes/$nodeId/allocations': typeof AppAdminNodesNodeIdAllocationsRoute
+  '/admin/nodes/$nodeId/configuration': typeof AppAdminNodesNodeIdConfigurationRoute
+  '/admin/nodes/$nodeId/settings': typeof AppAdminNodesNodeIdSettingsRoute
+  '/admin/nodes/$nodeId': typeof AppAdminNodesNodeIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -123,10 +191,18 @@ export interface FileRoutesById {
   '/_app/account/api-keys': typeof AppAccountApiKeysRoute
   '/_app/account/security': typeof AppAccountSecurityRoute
   '/_app/account/ssh-keys': typeof AppAccountSshKeysRoute
+  '/_app/admin/locations': typeof AppAdminLocationsRoute
   '/_guest/password/forgot': typeof GuestPasswordForgotRoute
   '/_app/account/': typeof AppAccountIndexRoute
   '/_app/admin/': typeof AppAdminIndexRoute
+  '/_app/admin/nodes/$nodeId': typeof AppAdminNodesNodeIdRouteRouteWithChildren
+  '/_app/admin/nodes/new': typeof AppAdminNodesNewRoute
   '/_guest/password/reset/$token': typeof GuestPasswordResetTokenRoute
+  '/_app/admin/nodes/': typeof AppAdminNodesIndexRoute
+  '/_app/admin/nodes/$nodeId/allocations': typeof AppAdminNodesNodeIdAllocationsRoute
+  '/_app/admin/nodes/$nodeId/configuration': typeof AppAdminNodesNodeIdConfigurationRoute
+  '/_app/admin/nodes/$nodeId/settings': typeof AppAdminNodesNodeIdSettingsRoute
+  '/_app/admin/nodes/$nodeId/': typeof AppAdminNodesNodeIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -138,10 +214,18 @@ export interface FileRouteTypes {
     | '/account/api-keys'
     | '/account/security'
     | '/account/ssh-keys'
+    | '/admin/locations'
     | '/password/forgot'
     | '/account/'
     | '/admin/'
+    | '/admin/nodes/$nodeId'
+    | '/admin/nodes/new'
     | '/password/reset/$token'
+    | '/admin/nodes/'
+    | '/admin/nodes/$nodeId/allocations'
+    | '/admin/nodes/$nodeId/configuration'
+    | '/admin/nodes/$nodeId/settings'
+    | '/admin/nodes/$nodeId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -150,10 +234,17 @@ export interface FileRouteTypes {
     | '/account/api-keys'
     | '/account/security'
     | '/account/ssh-keys'
+    | '/admin/locations'
     | '/password/forgot'
     | '/account'
     | '/admin'
+    | '/admin/nodes/new'
     | '/password/reset/$token'
+    | '/admin/nodes'
+    | '/admin/nodes/$nodeId/allocations'
+    | '/admin/nodes/$nodeId/configuration'
+    | '/admin/nodes/$nodeId/settings'
+    | '/admin/nodes/$nodeId'
   id:
     | '__root__'
     | '/_app'
@@ -165,10 +256,18 @@ export interface FileRouteTypes {
     | '/_app/account/api-keys'
     | '/_app/account/security'
     | '/_app/account/ssh-keys'
+    | '/_app/admin/locations'
     | '/_guest/password/forgot'
     | '/_app/account/'
     | '/_app/admin/'
+    | '/_app/admin/nodes/$nodeId'
+    | '/_app/admin/nodes/new'
     | '/_guest/password/reset/$token'
+    | '/_app/admin/nodes/'
+    | '/_app/admin/nodes/$nodeId/allocations'
+    | '/_app/admin/nodes/$nodeId/configuration'
+    | '/_app/admin/nodes/$nodeId/settings'
+    | '/_app/admin/nodes/$nodeId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -255,12 +354,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminIndexRouteImport
       parentRoute: typeof AppAdminRouteRoute
     }
+    '/_app/admin/locations': {
+      id: '/_app/admin/locations'
+      path: '/locations'
+      fullPath: '/admin/locations'
+      preLoaderRoute: typeof AppAdminLocationsRouteImport
+      parentRoute: typeof AppAdminRouteRoute
+    }
     '/_guest/password/forgot': {
       id: '/_guest/password/forgot'
       path: '/password/forgot'
       fullPath: '/password/forgot'
       preLoaderRoute: typeof GuestPasswordForgotRouteImport
       parentRoute: typeof GuestRoute
+    }
+    '/_app/admin/nodes/': {
+      id: '/_app/admin/nodes/'
+      path: '/nodes'
+      fullPath: '/admin/nodes/'
+      preLoaderRoute: typeof AppAdminNodesIndexRouteImport
+      parentRoute: typeof AppAdminRouteRoute
+    }
+    '/_app/admin/nodes/$nodeId': {
+      id: '/_app/admin/nodes/$nodeId'
+      path: '/nodes/$nodeId'
+      fullPath: '/admin/nodes/$nodeId'
+      preLoaderRoute: typeof AppAdminNodesNodeIdRouteRouteImport
+      parentRoute: typeof AppAdminRouteRoute
+    }
+    '/_app/admin/nodes/new': {
+      id: '/_app/admin/nodes/new'
+      path: '/nodes/new'
+      fullPath: '/admin/nodes/new'
+      preLoaderRoute: typeof AppAdminNodesNewRouteImport
+      parentRoute: typeof AppAdminRouteRoute
     }
     '/_guest/password/reset/$token': {
       id: '/_guest/password/reset/$token'
@@ -269,15 +396,72 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuestPasswordResetTokenRouteImport
       parentRoute: typeof GuestRoute
     }
+    '/_app/admin/nodes/$nodeId/': {
+      id: '/_app/admin/nodes/$nodeId/'
+      path: '/'
+      fullPath: '/admin/nodes/$nodeId/'
+      preLoaderRoute: typeof AppAdminNodesNodeIdIndexRouteImport
+      parentRoute: typeof AppAdminNodesNodeIdRouteRoute
+    }
+    '/_app/admin/nodes/$nodeId/allocations': {
+      id: '/_app/admin/nodes/$nodeId/allocations'
+      path: '/allocations'
+      fullPath: '/admin/nodes/$nodeId/allocations'
+      preLoaderRoute: typeof AppAdminNodesNodeIdAllocationsRouteImport
+      parentRoute: typeof AppAdminNodesNodeIdRouteRoute
+    }
+    '/_app/admin/nodes/$nodeId/configuration': {
+      id: '/_app/admin/nodes/$nodeId/configuration'
+      path: '/configuration'
+      fullPath: '/admin/nodes/$nodeId/configuration'
+      preLoaderRoute: typeof AppAdminNodesNodeIdConfigurationRouteImport
+      parentRoute: typeof AppAdminNodesNodeIdRouteRoute
+    }
+    '/_app/admin/nodes/$nodeId/settings': {
+      id: '/_app/admin/nodes/$nodeId/settings'
+      path: '/settings'
+      fullPath: '/admin/nodes/$nodeId/settings'
+      preLoaderRoute: typeof AppAdminNodesNodeIdSettingsRouteImport
+      parentRoute: typeof AppAdminNodesNodeIdRouteRoute
+    }
   }
 }
 
+interface AppAdminNodesNodeIdRouteRouteChildren {
+  AppAdminNodesNodeIdAllocationsRoute: typeof AppAdminNodesNodeIdAllocationsRoute
+  AppAdminNodesNodeIdConfigurationRoute: typeof AppAdminNodesNodeIdConfigurationRoute
+  AppAdminNodesNodeIdSettingsRoute: typeof AppAdminNodesNodeIdSettingsRoute
+  AppAdminNodesNodeIdIndexRoute: typeof AppAdminNodesNodeIdIndexRoute
+}
+
+const AppAdminNodesNodeIdRouteRouteChildren: AppAdminNodesNodeIdRouteRouteChildren =
+  {
+    AppAdminNodesNodeIdAllocationsRoute: AppAdminNodesNodeIdAllocationsRoute,
+    AppAdminNodesNodeIdConfigurationRoute:
+      AppAdminNodesNodeIdConfigurationRoute,
+    AppAdminNodesNodeIdSettingsRoute: AppAdminNodesNodeIdSettingsRoute,
+    AppAdminNodesNodeIdIndexRoute: AppAdminNodesNodeIdIndexRoute,
+  }
+
+const AppAdminNodesNodeIdRouteRouteWithChildren =
+  AppAdminNodesNodeIdRouteRoute._addFileChildren(
+    AppAdminNodesNodeIdRouteRouteChildren,
+  )
+
 interface AppAdminRouteRouteChildren {
+  AppAdminLocationsRoute: typeof AppAdminLocationsRoute
   AppAdminIndexRoute: typeof AppAdminIndexRoute
+  AppAdminNodesNodeIdRouteRoute: typeof AppAdminNodesNodeIdRouteRouteWithChildren
+  AppAdminNodesNewRoute: typeof AppAdminNodesNewRoute
+  AppAdminNodesIndexRoute: typeof AppAdminNodesIndexRoute
 }
 
 const AppAdminRouteRouteChildren: AppAdminRouteRouteChildren = {
+  AppAdminLocationsRoute: AppAdminLocationsRoute,
   AppAdminIndexRoute: AppAdminIndexRoute,
+  AppAdminNodesNodeIdRouteRoute: AppAdminNodesNodeIdRouteRouteWithChildren,
+  AppAdminNodesNewRoute: AppAdminNodesNewRoute,
+  AppAdminNodesIndexRoute: AppAdminNodesIndexRoute,
 }
 
 const AppAdminRouteRouteWithChildren = AppAdminRouteRoute._addFileChildren(

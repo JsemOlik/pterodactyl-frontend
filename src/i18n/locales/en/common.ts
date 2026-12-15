@@ -1,4 +1,5 @@
 import { account } from "./account";
+import { admin } from "./admin";
 import { auth } from "./auth";
 
 // Shell and shared strings. Keys are grouped by where they appear.
@@ -17,6 +18,8 @@ export const common = {
 		accountActivity: "Activity",
 		admin: "Admin",
 		adminOverview: "Overview",
+		adminLocations: "Locations",
+		adminNodes: "Nodes",
 		collapse: "Collapse sidebar",
 		expand: "Expand sidebar",
 		openMenu: "Open menu",
@@ -54,10 +57,7 @@ export const common = {
 		emptyAdmin: "Create a server",
 	},
 	account,
-	admin: {
-		title: "Admin",
-		description: "Manage nodes, servers, users and eggs across the panel.",
-	},
+	admin,
 	placeholder: {
 		comingSoon:
 			"This page is wired into the shell and will be built in a later phase.",
@@ -85,5 +85,8 @@ export const common = {
 		delete: "Delete",
 		continue: "Continue",
 		never: "Never",
+		edit: "Edit",
+		yes: "Yes",
+		no: "No",
 	},
 } as const;
