@@ -25,6 +25,7 @@ import { Route as AppAdminTagsRouteImport } from './routes/_app/admin/tags'
 import { Route as GuestPasswordForgotRouteImport } from './routes/_guest/password/forgot'
 import { Route as AppAdminEggsIndexRouteImport } from './routes/_app/admin/eggs/index'
 import { Route as AppAdminEggsEggIdRouteRouteImport } from './routes/_app/admin/eggs/$eggId/route'
+import { Route as AppAdminEggsCatalogRouteImport } from './routes/_app/admin/eggs/catalog'
 import { Route as AppAdminEggsNewRouteImport } from './routes/_app/admin/eggs/new'
 import { Route as AppAdminMountsIndexRouteImport } from './routes/_app/admin/mounts/index'
 import { Route as AppAdminMountsMountIdRouteImport } from './routes/_app/admin/mounts/$mountId'
@@ -117,6 +118,11 @@ const AppAdminEggsIndexRoute = AppAdminEggsIndexRouteImport.update({
 const AppAdminEggsEggIdRouteRoute = AppAdminEggsEggIdRouteRouteImport.update({
   id: '/eggs/$eggId',
   path: '/eggs/$eggId',
+  getParentRoute: () => AppAdminRouteRoute,
+} as any)
+const AppAdminEggsCatalogRoute = AppAdminEggsCatalogRouteImport.update({
+  id: '/eggs/catalog',
+  path: '/eggs/catalog',
   getParentRoute: () => AppAdminRouteRoute,
 } as any)
 const AppAdminEggsNewRoute = AppAdminEggsNewRouteImport.update({
@@ -216,6 +222,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AppAdminIndexRoute
   '/admin/eggs/$eggId': typeof AppAdminEggsEggIdRouteRouteWithChildren
   '/admin/nodes/$nodeId': typeof AppAdminNodesNodeIdRouteRouteWithChildren
+  '/admin/eggs/catalog': typeof AppAdminEggsCatalogRoute
   '/admin/eggs/new': typeof AppAdminEggsNewRoute
   '/admin/mounts/$mountId': typeof AppAdminMountsMountIdRoute
   '/admin/mounts/new': typeof AppAdminMountsNewRoute
@@ -244,6 +251,7 @@ export interface FileRoutesByTo {
   '/password/forgot': typeof GuestPasswordForgotRoute
   '/account': typeof AppAccountIndexRoute
   '/admin': typeof AppAdminIndexRoute
+  '/admin/eggs/catalog': typeof AppAdminEggsCatalogRoute
   '/admin/eggs/new': typeof AppAdminEggsNewRoute
   '/admin/mounts/$mountId': typeof AppAdminMountsMountIdRoute
   '/admin/mounts/new': typeof AppAdminMountsNewRoute
@@ -278,6 +286,7 @@ export interface FileRoutesById {
   '/_app/admin/': typeof AppAdminIndexRoute
   '/_app/admin/eggs/$eggId': typeof AppAdminEggsEggIdRouteRouteWithChildren
   '/_app/admin/nodes/$nodeId': typeof AppAdminNodesNodeIdRouteRouteWithChildren
+  '/_app/admin/eggs/catalog': typeof AppAdminEggsCatalogRoute
   '/_app/admin/eggs/new': typeof AppAdminEggsNewRoute
   '/_app/admin/mounts/$mountId': typeof AppAdminMountsMountIdRoute
   '/_app/admin/mounts/new': typeof AppAdminMountsNewRoute
@@ -311,6 +320,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/admin/eggs/$eggId'
     | '/admin/nodes/$nodeId'
+    | '/admin/eggs/catalog'
     | '/admin/eggs/new'
     | '/admin/mounts/$mountId'
     | '/admin/mounts/new'
@@ -339,6 +349,7 @@ export interface FileRouteTypes {
     | '/password/forgot'
     | '/account'
     | '/admin'
+    | '/admin/eggs/catalog'
     | '/admin/eggs/new'
     | '/admin/mounts/$mountId'
     | '/admin/mounts/new'
@@ -372,6 +383,7 @@ export interface FileRouteTypes {
     | '/_app/admin/'
     | '/_app/admin/eggs/$eggId'
     | '/_app/admin/nodes/$nodeId'
+    | '/_app/admin/eggs/catalog'
     | '/_app/admin/eggs/new'
     | '/_app/admin/mounts/$mountId'
     | '/_app/admin/mounts/new'
@@ -506,6 +518,13 @@ declare module '@tanstack/react-router' {
       path: '/eggs/$eggId'
       fullPath: '/admin/eggs/$eggId'
       preLoaderRoute: typeof AppAdminEggsEggIdRouteRouteImport
+      parentRoute: typeof AppAdminRouteRoute
+    }
+    '/_app/admin/eggs/catalog': {
+      id: '/_app/admin/eggs/catalog'
+      path: '/eggs/catalog'
+      fullPath: '/admin/eggs/catalog'
+      preLoaderRoute: typeof AppAdminEggsCatalogRouteImport
       parentRoute: typeof AppAdminRouteRoute
     }
     '/_app/admin/eggs/new': {
@@ -661,6 +680,7 @@ interface AppAdminRouteRouteChildren {
   AppAdminIndexRoute: typeof AppAdminIndexRoute
   AppAdminEggsEggIdRouteRoute: typeof AppAdminEggsEggIdRouteRouteWithChildren
   AppAdminNodesNodeIdRouteRoute: typeof AppAdminNodesNodeIdRouteRouteWithChildren
+  AppAdminEggsCatalogRoute: typeof AppAdminEggsCatalogRoute
   AppAdminEggsNewRoute: typeof AppAdminEggsNewRoute
   AppAdminMountsMountIdRoute: typeof AppAdminMountsMountIdRoute
   AppAdminMountsNewRoute: typeof AppAdminMountsNewRoute
@@ -676,6 +696,7 @@ const AppAdminRouteRouteChildren: AppAdminRouteRouteChildren = {
   AppAdminIndexRoute: AppAdminIndexRoute,
   AppAdminEggsEggIdRouteRoute: AppAdminEggsEggIdRouteRouteWithChildren,
   AppAdminNodesNodeIdRouteRoute: AppAdminNodesNodeIdRouteRouteWithChildren,
+  AppAdminEggsCatalogRoute: AppAdminEggsCatalogRoute,
   AppAdminEggsNewRoute: AppAdminEggsNewRoute,
   AppAdminMountsMountIdRoute: AppAdminMountsMountIdRoute,
   AppAdminMountsNewRoute: AppAdminMountsNewRoute,

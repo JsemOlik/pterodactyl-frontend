@@ -3,8 +3,8 @@
 import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { createAllocations, createApiKey, createEgg, createEggVariable, createLocation, createMount, createNode, createNodeDeployKey, createSshKey, createTag, deleteAllocation, deleteAllocations, deleteApiKey, deleteEgg, deleteEggVariable, deleteLocation, deleteMount, deleteNode, deleteSshKey, deleteTag, disableTwoFactor, enableTwoFactor, exportEgg, forgotPassword, getAccount, getEgg, getLocation, getMeta, getMount, getNode, getNodeConfiguration, getNodeSystemInformation, getOpenApi, importEgg, listAccountActivity, listAllocationIps, listAllocations, listApiKeys, listEggs, listLocations, listMounts, listNodes, listSshKeys, listTags, login, loginCheckpoint, logout, type Options, reorderEggVariables, resetNodeToken, resetPassword, setMountEggs, setMountNodes, setupTwoFactor, updateAllocation, updateEgg, updateEggFromImport, updateEggVariable, updateEmail, updateLocation, updateMount, updateNode, updatePassword, updateTag } from '../sdk.gen';
-import type { CreateAllocationsData, CreateAllocationsResponse, CreateApiKeyData, CreateApiKeyResponse, CreateEggData, CreateEggResponse, CreateEggVariableData, CreateEggVariableResponse, CreateLocationData, CreateLocationResponse, CreateMountData, CreateMountResponse, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyResponse, CreateNodeResponse, CreateSshKeyData, CreateSshKeyResponse, CreateTagData, CreateTagResponse, DeleteAllocationData, DeleteAllocationResponse, DeleteAllocationsData, DeleteAllocationsResponse, DeleteApiKeyData, DeleteApiKeyResponse, DeleteEggData, DeleteEggResponse, DeleteEggVariableData, DeleteEggVariableResponse, DeleteLocationData, DeleteLocationResponse, DeleteMountData, DeleteMountResponse, DeleteNodeData, DeleteNodeResponse, DeleteSshKeyData, DeleteSshKeyResponse, DeleteTagData, DeleteTagResponse, DisableTwoFactorData, DisableTwoFactorResponse, EnableTwoFactorData, EnableTwoFactorResponse, ExportEggData, ExportEggResponse, ForgotPasswordData, ForgotPasswordResponse, GetAccountData, GetAccountResponse, GetEggData, GetEggResponse, GetLocationData, GetLocationResponse, GetMetaData, GetMetaResponse, GetMountData, GetMountResponse, GetNodeConfigurationData, GetNodeConfigurationResponse, GetNodeData, GetNodeResponse, GetNodeSystemInformationData, GetNodeSystemInformationResponse, GetOpenApiData, ImportEggData, ImportEggResponse, ListAccountActivityData, ListAccountActivityResponse, ListAllocationIpsData, ListAllocationIpsResponse, ListAllocationsData, ListAllocationsResponse, ListApiKeysData, ListApiKeysResponse, ListEggsData, ListEggsResponse, ListLocationsData, ListLocationsResponse, ListMountsData, ListMountsResponse, ListNodesData, ListNodesResponse, ListSshKeysData, ListSshKeysResponse, ListTagsData, ListTagsResponse, LoginCheckpointData, LoginCheckpointResponse, LoginData, LoginResponse, LogoutData, LogoutResponse, ReorderEggVariablesData, ReorderEggVariablesResponse, ResetNodeTokenData, ResetNodeTokenResponse, ResetPasswordData, ResetPasswordResponse, SetMountEggsData, SetMountEggsResponse, SetMountNodesData, SetMountNodesResponse, SetupTwoFactorData, SetupTwoFactorResponse, UpdateAllocationData, UpdateAllocationResponse, UpdateEggData, UpdateEggFromImportData, UpdateEggFromImportResponse, UpdateEggResponse, UpdateEggVariableData, UpdateEggVariableResponse, UpdateEmailData, UpdateEmailResponse, UpdateLocationData, UpdateLocationResponse, UpdateMountData, UpdateMountResponse, UpdateNodeData, UpdateNodeResponse, UpdatePasswordData, UpdatePasswordResponse, UpdateTagData, UpdateTagResponse } from '../types.gen';
+import { createAllocations, createApiKey, createEgg, createEggVariable, createLocation, createMount, createNode, createNodeDeployKey, createSshKey, createTag, deleteAllocation, deleteAllocations, deleteApiKey, deleteEgg, deleteEggVariable, deleteLocation, deleteMount, deleteNode, deleteSshKey, deleteTag, disableTwoFactor, enableTwoFactor, exportEgg, forgotPassword, getAccount, getEgg, getLocation, getMeta, getMount, getNode, getNodeConfiguration, getNodeSystemInformation, getOpenApi, importCatalogEgg, importEgg, listAccountActivity, listAllocationIps, listAllocations, listApiKeys, listEggCatalog, listEggs, listLocations, listMounts, listNodes, listSshKeys, listTags, login, loginCheckpoint, logout, type Options, refreshEggCatalog, reorderEggVariables, resetNodeToken, resetPassword, setMountEggs, setMountNodes, setupTwoFactor, updateAllocation, updateEgg, updateEggFromImport, updateEggVariable, updateEmail, updateLocation, updateMount, updateNode, updatePassword, updateTag } from '../sdk.gen';
+import type { CreateAllocationsData, CreateAllocationsResponse, CreateApiKeyData, CreateApiKeyResponse, CreateEggData, CreateEggResponse, CreateEggVariableData, CreateEggVariableResponse, CreateLocationData, CreateLocationResponse, CreateMountData, CreateMountResponse, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyResponse, CreateNodeResponse, CreateSshKeyData, CreateSshKeyResponse, CreateTagData, CreateTagResponse, DeleteAllocationData, DeleteAllocationResponse, DeleteAllocationsData, DeleteAllocationsResponse, DeleteApiKeyData, DeleteApiKeyResponse, DeleteEggData, DeleteEggResponse, DeleteEggVariableData, DeleteEggVariableResponse, DeleteLocationData, DeleteLocationResponse, DeleteMountData, DeleteMountResponse, DeleteNodeData, DeleteNodeResponse, DeleteSshKeyData, DeleteSshKeyResponse, DeleteTagData, DeleteTagResponse, DisableTwoFactorData, DisableTwoFactorResponse, EnableTwoFactorData, EnableTwoFactorResponse, ExportEggData, ExportEggResponse, ForgotPasswordData, ForgotPasswordResponse, GetAccountData, GetAccountResponse, GetEggData, GetEggResponse, GetLocationData, GetLocationResponse, GetMetaData, GetMetaResponse, GetMountData, GetMountResponse, GetNodeConfigurationData, GetNodeConfigurationResponse, GetNodeData, GetNodeResponse, GetNodeSystemInformationData, GetNodeSystemInformationResponse, GetOpenApiData, ImportCatalogEggData, ImportCatalogEggResponse, ImportEggData, ImportEggResponse, ListAccountActivityData, ListAccountActivityResponse, ListAllocationIpsData, ListAllocationIpsResponse, ListAllocationsData, ListAllocationsResponse, ListApiKeysData, ListApiKeysResponse, ListEggCatalogData, ListEggCatalogResponse, ListEggsData, ListEggsResponse, ListLocationsData, ListLocationsResponse, ListMountsData, ListMountsResponse, ListNodesData, ListNodesResponse, ListSshKeysData, ListSshKeysResponse, ListTagsData, ListTagsResponse, LoginCheckpointData, LoginCheckpointResponse, LoginData, LoginResponse, LogoutData, LogoutResponse, RefreshEggCatalogData, RefreshEggCatalogResponse, ReorderEggVariablesData, ReorderEggVariablesResponse, ResetNodeTokenData, ResetNodeTokenResponse, ResetPasswordData, ResetPasswordResponse, SetMountEggsData, SetMountEggsResponse, SetMountNodesData, SetMountNodesResponse, SetupTwoFactorData, SetupTwoFactorResponse, UpdateAllocationData, UpdateAllocationResponse, UpdateEggData, UpdateEggFromImportData, UpdateEggFromImportResponse, UpdateEggResponse, UpdateEggVariableData, UpdateEggVariableResponse, UpdateEmailData, UpdateEmailResponse, UpdateLocationData, UpdateLocationResponse, UpdateMountData, UpdateMountResponse, UpdateNodeData, UpdateNodeResponse, UpdatePasswordData, UpdatePasswordResponse, UpdateTagData, UpdateTagResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -366,6 +366,58 @@ export const createEggMutation = (options?: Partial<Options<CreateEggData>>): Us
     const mutationOptions: UseMutationOptions<CreateEggResponse, DefaultError, Options<CreateEggData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await createEgg({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listEggCatalogQueryKey = (options?: Options<ListEggCatalogData>) => createQueryKey('listEggCatalog', options);
+
+/**
+ * The eggs in the catalog. The list is cached for an hour.
+ */
+export const listEggCatalogOptions = (options?: Options<ListEggCatalogData>) => queryOptions<ListEggCatalogResponse, DefaultError, ListEggCatalogResponse, ReturnType<typeof listEggCatalogQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listEggCatalog({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listEggCatalogQueryKey(options)
+});
+
+/**
+ * Download an egg from the catalog and create it.
+ */
+export const importCatalogEggMutation = (options?: Partial<Options<ImportCatalogEggData>>): UseMutationOptions<ImportCatalogEggResponse, DefaultError, Options<ImportCatalogEggData>> => {
+    const mutationOptions: UseMutationOptions<ImportCatalogEggResponse, DefaultError, Options<ImportCatalogEggData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await importCatalogEgg({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Forget the cached catalog, so the next listing downloads it again.
+ */
+export const refreshEggCatalogMutation = (options?: Partial<Options<RefreshEggCatalogData>>): UseMutationOptions<RefreshEggCatalogResponse, DefaultError, Options<RefreshEggCatalogData>> => {
+    const mutationOptions: UseMutationOptions<RefreshEggCatalogResponse, DefaultError, Options<RefreshEggCatalogData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await refreshEggCatalog({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
