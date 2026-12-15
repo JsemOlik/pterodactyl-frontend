@@ -3,8 +3,8 @@
 import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { createApiKey, createSshKey, deleteApiKey, deleteSshKey, disableTwoFactor, enableTwoFactor, forgotPassword, getAccount, getMeta, getOpenApi, listAccountActivity, listApiKeys, listSshKeys, login, loginCheckpoint, logout, type Options, resetPassword, setupTwoFactor, updateEmail, updatePassword } from '../sdk.gen';
-import type { CreateApiKeyData, CreateApiKeyResponse, CreateSshKeyData, CreateSshKeyResponse, DeleteApiKeyData, DeleteApiKeyResponse, DeleteSshKeyData, DeleteSshKeyResponse, DisableTwoFactorData, DisableTwoFactorResponse, EnableTwoFactorData, EnableTwoFactorResponse, ForgotPasswordData, ForgotPasswordResponse, GetAccountData, GetAccountResponse, GetMetaData, GetMetaResponse, GetOpenApiData, ListAccountActivityData, ListAccountActivityResponse, ListApiKeysData, ListApiKeysResponse, ListSshKeysData, ListSshKeysResponse, LoginCheckpointData, LoginCheckpointResponse, LoginData, LoginResponse, LogoutData, LogoutResponse, ResetPasswordData, ResetPasswordResponse, SetupTwoFactorData, SetupTwoFactorResponse, UpdateEmailData, UpdateEmailResponse, UpdatePasswordData, UpdatePasswordResponse } from '../types.gen';
+import { createAllocations, createApiKey, createEgg, createEggVariable, createLocation, createMount, createNode, createNodeDeployKey, createSshKey, createTag, deleteAllocation, deleteAllocations, deleteApiKey, deleteEgg, deleteEggVariable, deleteLocation, deleteMount, deleteNode, deleteSshKey, deleteTag, disableTwoFactor, enableTwoFactor, exportEgg, forgotPassword, getAccount, getEgg, getLocation, getMeta, getMount, getNode, getNodeConfiguration, getNodeSystemInformation, getOpenApi, importEgg, listAccountActivity, listAllocationIps, listAllocations, listApiKeys, listEggs, listLocations, listMounts, listNodes, listSshKeys, listTags, login, loginCheckpoint, logout, type Options, reorderEggVariables, resetNodeToken, resetPassword, setMountEggs, setMountNodes, setupTwoFactor, updateAllocation, updateEgg, updateEggFromImport, updateEggVariable, updateEmail, updateLocation, updateMount, updateNode, updatePassword, updateTag } from '../sdk.gen';
+import type { CreateAllocationsData, CreateAllocationsResponse, CreateApiKeyData, CreateApiKeyResponse, CreateEggData, CreateEggResponse, CreateEggVariableData, CreateEggVariableResponse, CreateLocationData, CreateLocationResponse, CreateMountData, CreateMountResponse, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyResponse, CreateNodeResponse, CreateSshKeyData, CreateSshKeyResponse, CreateTagData, CreateTagResponse, DeleteAllocationData, DeleteAllocationResponse, DeleteAllocationsData, DeleteAllocationsResponse, DeleteApiKeyData, DeleteApiKeyResponse, DeleteEggData, DeleteEggResponse, DeleteEggVariableData, DeleteEggVariableResponse, DeleteLocationData, DeleteLocationResponse, DeleteMountData, DeleteMountResponse, DeleteNodeData, DeleteNodeResponse, DeleteSshKeyData, DeleteSshKeyResponse, DeleteTagData, DeleteTagResponse, DisableTwoFactorData, DisableTwoFactorResponse, EnableTwoFactorData, EnableTwoFactorResponse, ExportEggData, ExportEggResponse, ForgotPasswordData, ForgotPasswordResponse, GetAccountData, GetAccountResponse, GetEggData, GetEggResponse, GetLocationData, GetLocationResponse, GetMetaData, GetMetaResponse, GetMountData, GetMountResponse, GetNodeConfigurationData, GetNodeConfigurationResponse, GetNodeData, GetNodeResponse, GetNodeSystemInformationData, GetNodeSystemInformationResponse, GetOpenApiData, ImportEggData, ImportEggResponse, ListAccountActivityData, ListAccountActivityResponse, ListAllocationIpsData, ListAllocationIpsResponse, ListAllocationsData, ListAllocationsResponse, ListApiKeysData, ListApiKeysResponse, ListEggsData, ListEggsResponse, ListLocationsData, ListLocationsResponse, ListMountsData, ListMountsResponse, ListNodesData, ListNodesResponse, ListSshKeysData, ListSshKeysResponse, ListTagsData, ListTagsResponse, LoginCheckpointData, LoginCheckpointResponse, LoginData, LoginResponse, LogoutData, LogoutResponse, ReorderEggVariablesData, ReorderEggVariablesResponse, ResetNodeTokenData, ResetNodeTokenResponse, ResetPasswordData, ResetPasswordResponse, SetMountEggsData, SetMountEggsResponse, SetMountNodesData, SetMountNodesResponse, SetupTwoFactorData, SetupTwoFactorResponse, UpdateAllocationData, UpdateAllocationResponse, UpdateEggData, UpdateEggFromImportData, UpdateEggFromImportResponse, UpdateEggResponse, UpdateEggVariableData, UpdateEggVariableResponse, UpdateEmailData, UpdateEmailResponse, UpdateLocationData, UpdateLocationResponse, UpdateMountData, UpdateMountResponse, UpdateNodeData, UpdateNodeResponse, UpdatePasswordData, UpdatePasswordResponse, UpdateTagData, UpdateTagResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -310,6 +310,838 @@ export const enableTwoFactorMutation = (options?: Partial<Options<EnableTwoFacto
     const mutationOptions: UseMutationOptions<EnableTwoFactorResponse, DefaultError, Options<EnableTwoFactorData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await enableTwoFactor({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listEggsQueryKey = (options?: Options<ListEggsData>) => createQueryKey('listEggs', options);
+
+export const listEggsOptions = (options?: Options<ListEggsData>) => queryOptions<ListEggsResponse, DefaultError, ListEggsResponse, ReturnType<typeof listEggsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listEggs({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listEggsQueryKey(options)
+});
+
+export const listEggsInfiniteQueryKey = (options?: Options<ListEggsData>): QueryKey<Options<ListEggsData>> => createQueryKey('listEggs', options, true);
+
+export const listEggsInfiniteOptions = (options?: Options<ListEggsData>) => {
+    const opts = infiniteQueryOptions<ListEggsResponse, DefaultError, InfiniteData<ListEggsResponse>, QueryKey<Options<ListEggsData>>, number | Pick<QueryKey<Options<ListEggsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListEggsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await listEggs({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listEggsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+export const createEggMutation = (options?: Partial<Options<CreateEggData>>): UseMutationOptions<CreateEggResponse, DefaultError, Options<CreateEggData>> => {
+    const mutationOptions: UseMutationOptions<CreateEggResponse, DefaultError, Options<CreateEggData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createEgg({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Create an egg from an egg file (`PTDL_v1` or `PTDL_v2`), sent as the request body.
+ */
+export const importEggMutation = (options?: Partial<Options<ImportEggData>>): UseMutationOptions<ImportEggResponse, DefaultError, Options<ImportEggData>> => {
+    const mutationOptions: UseMutationOptions<ImportEggResponse, DefaultError, Options<ImportEggData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await importEgg({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete an egg and its variables.
+ */
+export const deleteEggMutation = (options?: Partial<Options<DeleteEggData>>): UseMutationOptions<DeleteEggResponse, DefaultError, Options<DeleteEggData>> => {
+    const mutationOptions: UseMutationOptions<DeleteEggResponse, DefaultError, Options<DeleteEggData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteEgg({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getEggQueryKey = (options: Options<GetEggData>) => createQueryKey('getEgg', options);
+
+export const getEggOptions = (options: Options<GetEggData>) => queryOptions<GetEggResponse, DefaultError, GetEggResponse, ReturnType<typeof getEggQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getEgg({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getEggQueryKey(options)
+});
+
+export const updateEggMutation = (options?: Partial<Options<UpdateEggData>>): UseMutationOptions<UpdateEggResponse, DefaultError, Options<UpdateEggData>> => {
+    const mutationOptions: UseMutationOptions<UpdateEggResponse, DefaultError, Options<UpdateEggData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateEgg({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const exportEggQueryKey = (options: Options<ExportEggData>) => createQueryKey('exportEgg', options);
+
+/**
+ * The egg as a `PTDL_v2` egg file, to share or to import into another panel.
+ */
+export const exportEggOptions = (options: Options<ExportEggData>) => queryOptions<ExportEggResponse, DefaultError, ExportEggResponse, ReturnType<typeof exportEggQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await exportEgg({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: exportEggQueryKey(options)
+});
+
+/**
+ * Replace an egg's settings with an egg file's. Variables are matched by name, so servers keep the values they
+ * set; variables the file no longer has are deleted. Tags are replaced when the file lists them.
+ */
+export const updateEggFromImportMutation = (options?: Partial<Options<UpdateEggFromImportData>>): UseMutationOptions<UpdateEggFromImportResponse, DefaultError, Options<UpdateEggFromImportData>> => {
+    const mutationOptions: UseMutationOptions<UpdateEggFromImportResponse, DefaultError, Options<UpdateEggFromImportData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateEggFromImport({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Add a variable to the end of the egg's list.
+ */
+export const createEggVariableMutation = (options?: Partial<Options<CreateEggVariableData>>): UseMutationOptions<CreateEggVariableResponse, DefaultError, Options<CreateEggVariableData>> => {
+    const mutationOptions: UseMutationOptions<CreateEggVariableResponse, DefaultError, Options<CreateEggVariableData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createEggVariable({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Reorder an egg's variables.
+ */
+export const reorderEggVariablesMutation = (options?: Partial<Options<ReorderEggVariablesData>>): UseMutationOptions<ReorderEggVariablesResponse, DefaultError, Options<ReorderEggVariablesData>> => {
+    const mutationOptions: UseMutationOptions<ReorderEggVariablesResponse, DefaultError, Options<ReorderEggVariablesData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await reorderEggVariables({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const deleteEggVariableMutation = (options?: Partial<Options<DeleteEggVariableData>>): UseMutationOptions<DeleteEggVariableResponse, DefaultError, Options<DeleteEggVariableData>> => {
+    const mutationOptions: UseMutationOptions<DeleteEggVariableResponse, DefaultError, Options<DeleteEggVariableData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteEggVariable({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const updateEggVariableMutation = (options?: Partial<Options<UpdateEggVariableData>>): UseMutationOptions<UpdateEggVariableResponse, DefaultError, Options<UpdateEggVariableData>> => {
+    const mutationOptions: UseMutationOptions<UpdateEggVariableResponse, DefaultError, Options<UpdateEggVariableData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateEggVariable({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listLocationsQueryKey = (options?: Options<ListLocationsData>) => createQueryKey('listLocations', options);
+
+export const listLocationsOptions = (options?: Options<ListLocationsData>) => queryOptions<ListLocationsResponse, DefaultError, ListLocationsResponse, ReturnType<typeof listLocationsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listLocations({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listLocationsQueryKey(options)
+});
+
+export const listLocationsInfiniteQueryKey = (options?: Options<ListLocationsData>): QueryKey<Options<ListLocationsData>> => createQueryKey('listLocations', options, true);
+
+export const listLocationsInfiniteOptions = (options?: Options<ListLocationsData>) => {
+    const opts = infiniteQueryOptions<ListLocationsResponse, DefaultError, InfiniteData<ListLocationsResponse>, QueryKey<Options<ListLocationsData>>, number | Pick<QueryKey<Options<ListLocationsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListLocationsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await listLocations({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listLocationsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+export const createLocationMutation = (options?: Partial<Options<CreateLocationData>>): UseMutationOptions<CreateLocationResponse, DefaultError, Options<CreateLocationData>> => {
+    const mutationOptions: UseMutationOptions<CreateLocationResponse, DefaultError, Options<CreateLocationData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createLocation({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete a location. Refused while nodes are still in it.
+ */
+export const deleteLocationMutation = (options?: Partial<Options<DeleteLocationData>>): UseMutationOptions<DeleteLocationResponse, DefaultError, Options<DeleteLocationData>> => {
+    const mutationOptions: UseMutationOptions<DeleteLocationResponse, DefaultError, Options<DeleteLocationData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteLocation({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getLocationQueryKey = (options: Options<GetLocationData>) => createQueryKey('getLocation', options);
+
+export const getLocationOptions = (options: Options<GetLocationData>) => queryOptions<GetLocationResponse, DefaultError, GetLocationResponse, ReturnType<typeof getLocationQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getLocation({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getLocationQueryKey(options)
+});
+
+export const updateLocationMutation = (options?: Partial<Options<UpdateLocationData>>): UseMutationOptions<UpdateLocationResponse, DefaultError, Options<UpdateLocationData>> => {
+    const mutationOptions: UseMutationOptions<UpdateLocationResponse, DefaultError, Options<UpdateLocationData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateLocation({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listMountsQueryKey = (options?: Options<ListMountsData>) => createQueryKey('listMounts', options);
+
+export const listMountsOptions = (options?: Options<ListMountsData>) => queryOptions<ListMountsResponse, DefaultError, ListMountsResponse, ReturnType<typeof listMountsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listMounts({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listMountsQueryKey(options)
+});
+
+export const listMountsInfiniteQueryKey = (options?: Options<ListMountsData>): QueryKey<Options<ListMountsData>> => createQueryKey('listMounts', options, true);
+
+export const listMountsInfiniteOptions = (options?: Options<ListMountsData>) => {
+    const opts = infiniteQueryOptions<ListMountsResponse, DefaultError, InfiniteData<ListMountsResponse>, QueryKey<Options<ListMountsData>>, number | Pick<QueryKey<Options<ListMountsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListMountsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await listMounts({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listMountsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+export const createMountMutation = (options?: Partial<Options<CreateMountData>>): UseMutationOptions<CreateMountResponse, DefaultError, Options<CreateMountData>> => {
+    const mutationOptions: UseMutationOptions<CreateMountResponse, DefaultError, Options<CreateMountData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createMount({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const deleteMountMutation = (options?: Partial<Options<DeleteMountData>>): UseMutationOptions<DeleteMountResponse, DefaultError, Options<DeleteMountData>> => {
+    const mutationOptions: UseMutationOptions<DeleteMountResponse, DefaultError, Options<DeleteMountData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteMount({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getMountQueryKey = (options: Options<GetMountData>) => createQueryKey('getMount', options);
+
+export const getMountOptions = (options: Options<GetMountData>) => queryOptions<GetMountResponse, DefaultError, GetMountResponse, ReturnType<typeof getMountQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getMount({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getMountQueryKey(options)
+});
+
+/**
+ * Change a mount. Nodes allow the new source once their Wings configuration is updated.
+ */
+export const updateMountMutation = (options?: Partial<Options<UpdateMountData>>): UseMutationOptions<UpdateMountResponse, DefaultError, Options<UpdateMountData>> => {
+    const mutationOptions: UseMutationOptions<UpdateMountResponse, DefaultError, Options<UpdateMountData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateMount({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Choose the eggs whose servers may use the mount.
+ */
+export const setMountEggsMutation = (options?: Partial<Options<SetMountEggsData>>): UseMutationOptions<SetMountEggsResponse, DefaultError, Options<SetMountEggsData>> => {
+    const mutationOptions: UseMutationOptions<SetMountEggsResponse, DefaultError, Options<SetMountEggsData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await setMountEggs({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Choose the nodes the mount exists on. Each node's Wings allows the mount's source once its configuration is updated.
+ */
+export const setMountNodesMutation = (options?: Partial<Options<SetMountNodesData>>): UseMutationOptions<SetMountNodesResponse, DefaultError, Options<SetMountNodesData>> => {
+    const mutationOptions: UseMutationOptions<SetMountNodesResponse, DefaultError, Options<SetMountNodesData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await setMountNodes({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listNodesQueryKey = (options?: Options<ListNodesData>) => createQueryKey('listNodes', options);
+
+export const listNodesOptions = (options?: Options<ListNodesData>) => queryOptions<ListNodesResponse, DefaultError, ListNodesResponse, ReturnType<typeof listNodesQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listNodes({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listNodesQueryKey(options)
+});
+
+export const listNodesInfiniteQueryKey = (options?: Options<ListNodesData>): QueryKey<Options<ListNodesData>> => createQueryKey('listNodes', options, true);
+
+export const listNodesInfiniteOptions = (options?: Options<ListNodesData>) => {
+    const opts = infiniteQueryOptions<ListNodesResponse, DefaultError, InfiniteData<ListNodesResponse>, QueryKey<Options<ListNodesData>>, number | Pick<QueryKey<Options<ListNodesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListNodesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await listNodes({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listNodesInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+export const createNodeMutation = (options?: Partial<Options<CreateNodeData>>): UseMutationOptions<CreateNodeResponse, DefaultError, Options<CreateNodeData>> => {
+    const mutationOptions: UseMutationOptions<CreateNodeResponse, DefaultError, Options<CreateNodeData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createNode({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete a node.
+ */
+export const deleteNodeMutation = (options?: Partial<Options<DeleteNodeData>>): UseMutationOptions<DeleteNodeResponse, DefaultError, Options<DeleteNodeData>> => {
+    const mutationOptions: UseMutationOptions<DeleteNodeResponse, DefaultError, Options<DeleteNodeData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteNode({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getNodeQueryKey = (options: Options<GetNodeData>) => createQueryKey('getNode', options);
+
+export const getNodeOptions = (options: Options<GetNodeData>) => queryOptions<GetNodeResponse, DefaultError, GetNodeResponse, ReturnType<typeof getNodeQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getNode({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getNodeQueryKey(options)
+});
+
+/**
+ * Change a node's settings and send them to its Wings.
+ */
+export const updateNodeMutation = (options?: Partial<Options<UpdateNodeData>>): UseMutationOptions<UpdateNodeResponse, DefaultError, Options<UpdateNodeData>> => {
+    const mutationOptions: UseMutationOptions<UpdateNodeResponse, DefaultError, Options<UpdateNodeData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateNode({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete many allocations at once. By `ids`, nothing is deleted if a server uses any of them; by `ip`, the ones
+ * servers use are kept.
+ */
+export const deleteAllocationsMutation = (options?: Partial<Options<DeleteAllocationsData>>): UseMutationOptions<DeleteAllocationsResponse, DefaultError, Options<DeleteAllocationsData>> => {
+    const mutationOptions: UseMutationOptions<DeleteAllocationsResponse, DefaultError, Options<DeleteAllocationsData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteAllocations({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listAllocationsQueryKey = (options: Options<ListAllocationsData>) => createQueryKey('listAllocations', options);
+
+/**
+ * A node's allocations, by IP and then port.
+ */
+export const listAllocationsOptions = (options: Options<ListAllocationsData>) => queryOptions<ListAllocationsResponse, DefaultError, ListAllocationsResponse, ReturnType<typeof listAllocationsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listAllocations({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listAllocationsQueryKey(options)
+});
+
+export const listAllocationsInfiniteQueryKey = (options: Options<ListAllocationsData>): QueryKey<Options<ListAllocationsData>> => createQueryKey('listAllocations', options, true);
+
+/**
+ * A node's allocations, by IP and then port.
+ */
+export const listAllocationsInfiniteOptions = (options: Options<ListAllocationsData>) => {
+    const opts = infiniteQueryOptions<ListAllocationsResponse, DefaultError, InfiniteData<ListAllocationsResponse>, QueryKey<Options<ListAllocationsData>>, number | Pick<QueryKey<Options<ListAllocationsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListAllocationsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await listAllocations({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listAllocationsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Add allocations for every port on every address given.
+ */
+export const createAllocationsMutation = (options?: Partial<Options<CreateAllocationsData>>): UseMutationOptions<CreateAllocationsResponse, DefaultError, Options<CreateAllocationsData>> => {
+    const mutationOptions: UseMutationOptions<CreateAllocationsResponse, DefaultError, Options<CreateAllocationsData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createAllocations({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listAllocationIpsQueryKey = (options: Options<ListAllocationIpsData>) => createQueryKey('listAllocationIps', options);
+
+/**
+ * The distinct IPs a node has allocations on.
+ */
+export const listAllocationIpsOptions = (options: Options<ListAllocationIpsData>) => queryOptions<ListAllocationIpsResponse, DefaultError, ListAllocationIpsResponse, ReturnType<typeof listAllocationIpsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listAllocationIps({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listAllocationIpsQueryKey(options)
+});
+
+/**
+ * Delete a free allocation.
+ */
+export const deleteAllocationMutation = (options?: Partial<Options<DeleteAllocationData>>): UseMutationOptions<DeleteAllocationResponse, DefaultError, Options<DeleteAllocationData>> => {
+    const mutationOptions: UseMutationOptions<DeleteAllocationResponse, DefaultError, Options<DeleteAllocationData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteAllocation({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Change an allocation's alias and notes.
+ */
+export const updateAllocationMutation = (options?: Partial<Options<UpdateAllocationData>>): UseMutationOptions<UpdateAllocationResponse, DefaultError, Options<UpdateAllocationData>> => {
+    const mutationOptions: UseMutationOptions<UpdateAllocationResponse, DefaultError, Options<UpdateAllocationData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateAllocation({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getNodeConfigurationQueryKey = (options: Options<GetNodeConfigurationData>) => createQueryKey('getNodeConfiguration', options);
+
+/**
+ * The `config.yml` to install Wings with. It holds the node's secret token.
+ */
+export const getNodeConfigurationOptions = (options: Options<GetNodeConfigurationData>) => queryOptions<GetNodeConfigurationResponse, DefaultError, GetNodeConfigurationResponse, ReturnType<typeof getNodeConfigurationQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getNodeConfiguration({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getNodeConfigurationQueryKey(options)
+});
+
+/**
+ * A key that lets `wings configure` fetch this node's configuration for the next hour.
+ */
+export const createNodeDeployKeyMutation = (options?: Partial<Options<CreateNodeDeployKeyData>>): UseMutationOptions<CreateNodeDeployKeyResponse, DefaultError, Options<CreateNodeDeployKeyData>> => {
+    const mutationOptions: UseMutationOptions<CreateNodeDeployKeyResponse, DefaultError, Options<CreateNodeDeployKeyData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createNodeDeployKey({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getNodeSystemInformationQueryKey = (options: Options<GetNodeSystemInformationData>) => createQueryKey('getNodeSystemInformation', options);
+
+/**
+ * Ask the node's Wings about its machine. Doubles as a check that Wings is up and has the right token.
+ */
+export const getNodeSystemInformationOptions = (options: Options<GetNodeSystemInformationData>) => queryOptions<GetNodeSystemInformationResponse, DefaultError, GetNodeSystemInformationResponse, ReturnType<typeof getNodeSystemInformationQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getNodeSystemInformation({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getNodeSystemInformationQueryKey(options)
+});
+
+/**
+ * Replace the node's Wings token. The new one is sent to Wings with the old one, so a reachable node keeps
+ * working; otherwise copy the new `config.yml` to it.
+ */
+export const resetNodeTokenMutation = (options?: Partial<Options<ResetNodeTokenData>>): UseMutationOptions<ResetNodeTokenResponse, DefaultError, Options<ResetNodeTokenData>> => {
+    const mutationOptions: UseMutationOptions<ResetNodeTokenResponse, DefaultError, Options<ResetNodeTokenData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await resetNodeToken({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listTagsQueryKey = (options?: Options<ListTagsData>) => createQueryKey('listTags', options);
+
+/**
+ * Every tag, alphabetically.
+ */
+export const listTagsOptions = (options?: Options<ListTagsData>) => queryOptions<ListTagsResponse, DefaultError, ListTagsResponse, ReturnType<typeof listTagsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listTags({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listTagsQueryKey(options)
+});
+
+export const createTagMutation = (options?: Partial<Options<CreateTagData>>): UseMutationOptions<CreateTagResponse, DefaultError, Options<CreateTagData>> => {
+    const mutationOptions: UseMutationOptions<CreateTagResponse, DefaultError, Options<CreateTagData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createTag({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete a tag. Its eggs keep existing, without it.
+ */
+export const deleteTagMutation = (options?: Partial<Options<DeleteTagData>>): UseMutationOptions<DeleteTagResponse, DefaultError, Options<DeleteTagData>> => {
+    const mutationOptions: UseMutationOptions<DeleteTagResponse, DefaultError, Options<DeleteTagData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteTag({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Rename or recolor a tag. Its slug follows the name.
+ */
+export const updateTagMutation = (options?: Partial<Options<UpdateTagData>>): UseMutationOptions<UpdateTagResponse, DefaultError, Options<UpdateTagData>> => {
+    const mutationOptions: UseMutationOptions<UpdateTagResponse, DefaultError, Options<UpdateTagData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateTag({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

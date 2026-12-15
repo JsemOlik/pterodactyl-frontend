@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateApiKeyData, CreateApiKeyErrors, CreateApiKeyResponses, CreateSshKeyData, CreateSshKeyErrors, CreateSshKeyResponses, DeleteApiKeyData, DeleteApiKeyErrors, DeleteApiKeyResponses, DeleteSshKeyData, DeleteSshKeyErrors, DeleteSshKeyResponses, DisableTwoFactorData, DisableTwoFactorErrors, DisableTwoFactorResponses, EnableTwoFactorData, EnableTwoFactorErrors, EnableTwoFactorResponses, ForgotPasswordData, ForgotPasswordErrors, ForgotPasswordResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetMetaData, GetMetaResponses, GetOpenApiData, GetOpenApiResponses, ListAccountActivityData, ListAccountActivityResponses, ListApiKeysData, ListApiKeysResponses, ListSshKeysData, ListSshKeysResponses, LoginCheckpointData, LoginCheckpointErrors, LoginCheckpointResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, SetupTwoFactorData, SetupTwoFactorErrors, SetupTwoFactorResponses, UpdateEmailData, UpdateEmailErrors, UpdateEmailResponses, UpdatePasswordData, UpdatePasswordErrors, UpdatePasswordResponses } from './types.gen';
+import type { CreateAllocationsData, CreateAllocationsErrors, CreateAllocationsResponses, CreateApiKeyData, CreateApiKeyErrors, CreateApiKeyResponses, CreateEggData, CreateEggErrors, CreateEggResponses, CreateEggVariableData, CreateEggVariableErrors, CreateEggVariableResponses, CreateLocationData, CreateLocationErrors, CreateLocationResponses, CreateMountData, CreateMountErrors, CreateMountResponses, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyErrors, CreateNodeDeployKeyResponses, CreateNodeErrors, CreateNodeResponses, CreateSshKeyData, CreateSshKeyErrors, CreateSshKeyResponses, CreateTagData, CreateTagErrors, CreateTagResponses, DeleteAllocationData, DeleteAllocationErrors, DeleteAllocationResponses, DeleteAllocationsData, DeleteAllocationsErrors, DeleteAllocationsResponses, DeleteApiKeyData, DeleteApiKeyErrors, DeleteApiKeyResponses, DeleteEggData, DeleteEggErrors, DeleteEggResponses, DeleteEggVariableData, DeleteEggVariableErrors, DeleteEggVariableResponses, DeleteLocationData, DeleteLocationErrors, DeleteLocationResponses, DeleteMountData, DeleteMountErrors, DeleteMountResponses, DeleteNodeData, DeleteNodeErrors, DeleteNodeResponses, DeleteSshKeyData, DeleteSshKeyErrors, DeleteSshKeyResponses, DeleteTagData, DeleteTagErrors, DeleteTagResponses, DisableTwoFactorData, DisableTwoFactorErrors, DisableTwoFactorResponses, EnableTwoFactorData, EnableTwoFactorErrors, EnableTwoFactorResponses, ExportEggData, ExportEggErrors, ExportEggResponses, ForgotPasswordData, ForgotPasswordErrors, ForgotPasswordResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetEggData, GetEggErrors, GetEggResponses, GetLocationData, GetLocationErrors, GetLocationResponses, GetMetaData, GetMetaResponses, GetMountData, GetMountErrors, GetMountResponses, GetNodeConfigurationData, GetNodeConfigurationErrors, GetNodeConfigurationResponses, GetNodeData, GetNodeErrors, GetNodeResponses, GetNodeSystemInformationData, GetNodeSystemInformationErrors, GetNodeSystemInformationResponses, GetOpenApiData, GetOpenApiResponses, ImportEggData, ImportEggErrors, ImportEggResponses, ListAccountActivityData, ListAccountActivityResponses, ListAllocationIpsData, ListAllocationIpsErrors, ListAllocationIpsResponses, ListAllocationsData, ListAllocationsErrors, ListAllocationsResponses, ListApiKeysData, ListApiKeysResponses, ListEggsData, ListEggsResponses, ListLocationsData, ListLocationsResponses, ListMountsData, ListMountsResponses, ListNodesData, ListNodesResponses, ListSshKeysData, ListSshKeysResponses, ListTagsData, ListTagsResponses, LoginCheckpointData, LoginCheckpointErrors, LoginCheckpointResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutResponses, ReorderEggVariablesData, ReorderEggVariablesErrors, ReorderEggVariablesResponses, ResetNodeTokenData, ResetNodeTokenErrors, ResetNodeTokenResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, SetMountEggsData, SetMountEggsErrors, SetMountEggsResponses, SetMountNodesData, SetMountNodesErrors, SetMountNodesResponses, SetupTwoFactorData, SetupTwoFactorErrors, SetupTwoFactorResponses, UpdateAllocationData, UpdateAllocationErrors, UpdateAllocationResponses, UpdateEggData, UpdateEggErrors, UpdateEggFromImportData, UpdateEggFromImportErrors, UpdateEggFromImportResponses, UpdateEggResponses, UpdateEggVariableData, UpdateEggVariableErrors, UpdateEggVariableResponses, UpdateEmailData, UpdateEmailErrors, UpdateEmailResponses, UpdateLocationData, UpdateLocationErrors, UpdateLocationResponses, UpdateMountData, UpdateMountErrors, UpdateMountResponses, UpdateNodeData, UpdateNodeErrors, UpdateNodeResponses, UpdatePasswordData, UpdatePasswordErrors, UpdatePasswordResponses, UpdateTagData, UpdateTagErrors, UpdateTagResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -115,6 +115,310 @@ export const setupTwoFactor = <ThrowOnError extends boolean = false>(options?: O
  */
 export const enableTwoFactor = <ThrowOnError extends boolean = false>(options: Options<EnableTwoFactorData, ThrowOnError>): RequestResult<EnableTwoFactorResponses, EnableTwoFactorErrors, ThrowOnError> => (options.client ?? client).put<EnableTwoFactorResponses, EnableTwoFactorErrors, ThrowOnError>({
     url: '/api/v1/account/two-factor',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const listEggs = <ThrowOnError extends boolean = false>(options?: Options<ListEggsData, ThrowOnError>): RequestResult<ListEggsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListEggsResponses, unknown, ThrowOnError>({ url: '/api/v1/admin/eggs', ...options });
+
+export const createEgg = <ThrowOnError extends boolean = false>(options: Options<CreateEggData, ThrowOnError>): RequestResult<CreateEggResponses, CreateEggErrors, ThrowOnError> => (options.client ?? client).post<CreateEggResponses, CreateEggErrors, ThrowOnError>({
+    url: '/api/v1/admin/eggs',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Create an egg from an egg file (`PTDL_v1` or `PTDL_v2`), sent as the request body.
+ */
+export const importEgg = <ThrowOnError extends boolean = false>(options: Options<ImportEggData, ThrowOnError>): RequestResult<ImportEggResponses, ImportEggErrors, ThrowOnError> => (options.client ?? client).post<ImportEggResponses, ImportEggErrors, ThrowOnError>({
+    url: '/api/v1/admin/eggs/import',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete an egg and its variables.
+ */
+export const deleteEgg = <ThrowOnError extends boolean = false>(options: Options<DeleteEggData, ThrowOnError>): RequestResult<DeleteEggResponses, DeleteEggErrors, ThrowOnError> => (options.client ?? client).delete<DeleteEggResponses, DeleteEggErrors, ThrowOnError>({ url: '/api/v1/admin/eggs/{egg}', ...options });
+
+export const getEgg = <ThrowOnError extends boolean = false>(options: Options<GetEggData, ThrowOnError>): RequestResult<GetEggResponses, GetEggErrors, ThrowOnError> => (options.client ?? client).get<GetEggResponses, GetEggErrors, ThrowOnError>({ url: '/api/v1/admin/eggs/{egg}', ...options });
+
+export const updateEgg = <ThrowOnError extends boolean = false>(options: Options<UpdateEggData, ThrowOnError>): RequestResult<UpdateEggResponses, UpdateEggErrors, ThrowOnError> => (options.client ?? client).put<UpdateEggResponses, UpdateEggErrors, ThrowOnError>({
+    url: '/api/v1/admin/eggs/{egg}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * The egg as a `PTDL_v2` egg file, to share or to import into another panel.
+ */
+export const exportEgg = <ThrowOnError extends boolean = false>(options: Options<ExportEggData, ThrowOnError>): RequestResult<ExportEggResponses, ExportEggErrors, ThrowOnError> => (options.client ?? client).get<ExportEggResponses, ExportEggErrors, ThrowOnError>({ url: '/api/v1/admin/eggs/{egg}/export', ...options });
+
+/**
+ * Replace an egg's settings with an egg file's. Variables are matched by name, so servers keep the values they
+ * set; variables the file no longer has are deleted. Tags are replaced when the file lists them.
+ */
+export const updateEggFromImport = <ThrowOnError extends boolean = false>(options: Options<UpdateEggFromImportData, ThrowOnError>): RequestResult<UpdateEggFromImportResponses, UpdateEggFromImportErrors, ThrowOnError> => (options.client ?? client).put<UpdateEggFromImportResponses, UpdateEggFromImportErrors, ThrowOnError>({
+    url: '/api/v1/admin/eggs/{egg}/import',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Add a variable to the end of the egg's list.
+ */
+export const createEggVariable = <ThrowOnError extends boolean = false>(options: Options<CreateEggVariableData, ThrowOnError>): RequestResult<CreateEggVariableResponses, CreateEggVariableErrors, ThrowOnError> => (options.client ?? client).post<CreateEggVariableResponses, CreateEggVariableErrors, ThrowOnError>({
+    url: '/api/v1/admin/eggs/{egg}/variables',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Reorder an egg's variables.
+ */
+export const reorderEggVariables = <ThrowOnError extends boolean = false>(options: Options<ReorderEggVariablesData, ThrowOnError>): RequestResult<ReorderEggVariablesResponses, ReorderEggVariablesErrors, ThrowOnError> => (options.client ?? client).put<ReorderEggVariablesResponses, ReorderEggVariablesErrors, ThrowOnError>({
+    url: '/api/v1/admin/eggs/{egg}/variables/order',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const deleteEggVariable = <ThrowOnError extends boolean = false>(options: Options<DeleteEggVariableData, ThrowOnError>): RequestResult<DeleteEggVariableResponses, DeleteEggVariableErrors, ThrowOnError> => (options.client ?? client).delete<DeleteEggVariableResponses, DeleteEggVariableErrors, ThrowOnError>({ url: '/api/v1/admin/eggs/{egg}/variables/{egg_variable}', ...options });
+
+export const updateEggVariable = <ThrowOnError extends boolean = false>(options: Options<UpdateEggVariableData, ThrowOnError>): RequestResult<UpdateEggVariableResponses, UpdateEggVariableErrors, ThrowOnError> => (options.client ?? client).put<UpdateEggVariableResponses, UpdateEggVariableErrors, ThrowOnError>({
+    url: '/api/v1/admin/eggs/{egg}/variables/{egg_variable}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const listLocations = <ThrowOnError extends boolean = false>(options?: Options<ListLocationsData, ThrowOnError>): RequestResult<ListLocationsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListLocationsResponses, unknown, ThrowOnError>({ url: '/api/v1/admin/locations', ...options });
+
+export const createLocation = <ThrowOnError extends boolean = false>(options: Options<CreateLocationData, ThrowOnError>): RequestResult<CreateLocationResponses, CreateLocationErrors, ThrowOnError> => (options.client ?? client).post<CreateLocationResponses, CreateLocationErrors, ThrowOnError>({
+    url: '/api/v1/admin/locations',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a location. Refused while nodes are still in it.
+ */
+export const deleteLocation = <ThrowOnError extends boolean = false>(options: Options<DeleteLocationData, ThrowOnError>): RequestResult<DeleteLocationResponses, DeleteLocationErrors, ThrowOnError> => (options.client ?? client).delete<DeleteLocationResponses, DeleteLocationErrors, ThrowOnError>({ url: '/api/v1/admin/locations/{location}', ...options });
+
+export const getLocation = <ThrowOnError extends boolean = false>(options: Options<GetLocationData, ThrowOnError>): RequestResult<GetLocationResponses, GetLocationErrors, ThrowOnError> => (options.client ?? client).get<GetLocationResponses, GetLocationErrors, ThrowOnError>({ url: '/api/v1/admin/locations/{location}', ...options });
+
+export const updateLocation = <ThrowOnError extends boolean = false>(options: Options<UpdateLocationData, ThrowOnError>): RequestResult<UpdateLocationResponses, UpdateLocationErrors, ThrowOnError> => (options.client ?? client).put<UpdateLocationResponses, UpdateLocationErrors, ThrowOnError>({
+    url: '/api/v1/admin/locations/{location}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const listMounts = <ThrowOnError extends boolean = false>(options?: Options<ListMountsData, ThrowOnError>): RequestResult<ListMountsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListMountsResponses, unknown, ThrowOnError>({ url: '/api/v1/admin/mounts', ...options });
+
+export const createMount = <ThrowOnError extends boolean = false>(options: Options<CreateMountData, ThrowOnError>): RequestResult<CreateMountResponses, CreateMountErrors, ThrowOnError> => (options.client ?? client).post<CreateMountResponses, CreateMountErrors, ThrowOnError>({
+    url: '/api/v1/admin/mounts',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const deleteMount = <ThrowOnError extends boolean = false>(options: Options<DeleteMountData, ThrowOnError>): RequestResult<DeleteMountResponses, DeleteMountErrors, ThrowOnError> => (options.client ?? client).delete<DeleteMountResponses, DeleteMountErrors, ThrowOnError>({ url: '/api/v1/admin/mounts/{mount}', ...options });
+
+export const getMount = <ThrowOnError extends boolean = false>(options: Options<GetMountData, ThrowOnError>): RequestResult<GetMountResponses, GetMountErrors, ThrowOnError> => (options.client ?? client).get<GetMountResponses, GetMountErrors, ThrowOnError>({ url: '/api/v1/admin/mounts/{mount}', ...options });
+
+/**
+ * Change a mount. Nodes allow the new source once their Wings configuration is updated.
+ */
+export const updateMount = <ThrowOnError extends boolean = false>(options: Options<UpdateMountData, ThrowOnError>): RequestResult<UpdateMountResponses, UpdateMountErrors, ThrowOnError> => (options.client ?? client).put<UpdateMountResponses, UpdateMountErrors, ThrowOnError>({
+    url: '/api/v1/admin/mounts/{mount}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Choose the eggs whose servers may use the mount.
+ */
+export const setMountEggs = <ThrowOnError extends boolean = false>(options: Options<SetMountEggsData, ThrowOnError>): RequestResult<SetMountEggsResponses, SetMountEggsErrors, ThrowOnError> => (options.client ?? client).put<SetMountEggsResponses, SetMountEggsErrors, ThrowOnError>({
+    url: '/api/v1/admin/mounts/{mount}/eggs',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Choose the nodes the mount exists on. Each node's Wings allows the mount's source once its configuration is updated.
+ */
+export const setMountNodes = <ThrowOnError extends boolean = false>(options: Options<SetMountNodesData, ThrowOnError>): RequestResult<SetMountNodesResponses, SetMountNodesErrors, ThrowOnError> => (options.client ?? client).put<SetMountNodesResponses, SetMountNodesErrors, ThrowOnError>({
+    url: '/api/v1/admin/mounts/{mount}/nodes',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const listNodes = <ThrowOnError extends boolean = false>(options?: Options<ListNodesData, ThrowOnError>): RequestResult<ListNodesResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListNodesResponses, unknown, ThrowOnError>({ url: '/api/v1/admin/nodes', ...options });
+
+export const createNode = <ThrowOnError extends boolean = false>(options: Options<CreateNodeData, ThrowOnError>): RequestResult<CreateNodeResponses, CreateNodeErrors, ThrowOnError> => (options.client ?? client).post<CreateNodeResponses, CreateNodeErrors, ThrowOnError>({
+    url: '/api/v1/admin/nodes',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a node.
+ */
+export const deleteNode = <ThrowOnError extends boolean = false>(options: Options<DeleteNodeData, ThrowOnError>): RequestResult<DeleteNodeResponses, DeleteNodeErrors, ThrowOnError> => (options.client ?? client).delete<DeleteNodeResponses, DeleteNodeErrors, ThrowOnError>({ url: '/api/v1/admin/nodes/{node}', ...options });
+
+export const getNode = <ThrowOnError extends boolean = false>(options: Options<GetNodeData, ThrowOnError>): RequestResult<GetNodeResponses, GetNodeErrors, ThrowOnError> => (options.client ?? client).get<GetNodeResponses, GetNodeErrors, ThrowOnError>({ url: '/api/v1/admin/nodes/{node}', ...options });
+
+/**
+ * Change a node's settings and send them to its Wings.
+ */
+export const updateNode = <ThrowOnError extends boolean = false>(options: Options<UpdateNodeData, ThrowOnError>): RequestResult<UpdateNodeResponses, UpdateNodeErrors, ThrowOnError> => (options.client ?? client).put<UpdateNodeResponses, UpdateNodeErrors, ThrowOnError>({
+    url: '/api/v1/admin/nodes/{node}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete many allocations at once. By `ids`, nothing is deleted if a server uses any of them; by `ip`, the ones
+ * servers use are kept.
+ */
+export const deleteAllocations = <ThrowOnError extends boolean = false>(options: Options<DeleteAllocationsData, ThrowOnError>): RequestResult<DeleteAllocationsResponses, DeleteAllocationsErrors, ThrowOnError> => (options.client ?? client).delete<DeleteAllocationsResponses, DeleteAllocationsErrors, ThrowOnError>({
+    url: '/api/v1/admin/nodes/{node}/allocations',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * A node's allocations, by IP and then port.
+ */
+export const listAllocations = <ThrowOnError extends boolean = false>(options: Options<ListAllocationsData, ThrowOnError>): RequestResult<ListAllocationsResponses, ListAllocationsErrors, ThrowOnError> => (options.client ?? client).get<ListAllocationsResponses, ListAllocationsErrors, ThrowOnError>({ url: '/api/v1/admin/nodes/{node}/allocations', ...options });
+
+/**
+ * Add allocations for every port on every address given.
+ */
+export const createAllocations = <ThrowOnError extends boolean = false>(options: Options<CreateAllocationsData, ThrowOnError>): RequestResult<CreateAllocationsResponses, CreateAllocationsErrors, ThrowOnError> => (options.client ?? client).post<CreateAllocationsResponses, CreateAllocationsErrors, ThrowOnError>({
+    url: '/api/v1/admin/nodes/{node}/allocations',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * The distinct IPs a node has allocations on.
+ */
+export const listAllocationIps = <ThrowOnError extends boolean = false>(options: Options<ListAllocationIpsData, ThrowOnError>): RequestResult<ListAllocationIpsResponses, ListAllocationIpsErrors, ThrowOnError> => (options.client ?? client).get<ListAllocationIpsResponses, ListAllocationIpsErrors, ThrowOnError>({ url: '/api/v1/admin/nodes/{node}/allocations/ips', ...options });
+
+/**
+ * Delete a free allocation.
+ */
+export const deleteAllocation = <ThrowOnError extends boolean = false>(options: Options<DeleteAllocationData, ThrowOnError>): RequestResult<DeleteAllocationResponses, DeleteAllocationErrors, ThrowOnError> => (options.client ?? client).delete<DeleteAllocationResponses, DeleteAllocationErrors, ThrowOnError>({ url: '/api/v1/admin/nodes/{node}/allocations/{allocation}', ...options });
+
+/**
+ * Change an allocation's alias and notes.
+ */
+export const updateAllocation = <ThrowOnError extends boolean = false>(options: Options<UpdateAllocationData, ThrowOnError>): RequestResult<UpdateAllocationResponses, UpdateAllocationErrors, ThrowOnError> => (options.client ?? client).put<UpdateAllocationResponses, UpdateAllocationErrors, ThrowOnError>({
+    url: '/api/v1/admin/nodes/{node}/allocations/{allocation}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * The `config.yml` to install Wings with. It holds the node's secret token.
+ */
+export const getNodeConfiguration = <ThrowOnError extends boolean = false>(options: Options<GetNodeConfigurationData, ThrowOnError>): RequestResult<GetNodeConfigurationResponses, GetNodeConfigurationErrors, ThrowOnError> => (options.client ?? client).get<GetNodeConfigurationResponses, GetNodeConfigurationErrors, ThrowOnError>({ url: '/api/v1/admin/nodes/{node}/configuration', ...options });
+
+/**
+ * A key that lets `wings configure` fetch this node's configuration for the next hour.
+ */
+export const createNodeDeployKey = <ThrowOnError extends boolean = false>(options: Options<CreateNodeDeployKeyData, ThrowOnError>): RequestResult<CreateNodeDeployKeyResponses, CreateNodeDeployKeyErrors, ThrowOnError> => (options.client ?? client).post<CreateNodeDeployKeyResponses, CreateNodeDeployKeyErrors, ThrowOnError>({ url: '/api/v1/admin/nodes/{node}/deploy-key', ...options });
+
+/**
+ * Ask the node's Wings about its machine. Doubles as a check that Wings is up and has the right token.
+ */
+export const getNodeSystemInformation = <ThrowOnError extends boolean = false>(options: Options<GetNodeSystemInformationData, ThrowOnError>): RequestResult<GetNodeSystemInformationResponses, GetNodeSystemInformationErrors, ThrowOnError> => (options.client ?? client).get<GetNodeSystemInformationResponses, GetNodeSystemInformationErrors, ThrowOnError>({ url: '/api/v1/admin/nodes/{node}/system-information', ...options });
+
+/**
+ * Replace the node's Wings token. The new one is sent to Wings with the old one, so a reachable node keeps
+ * working; otherwise copy the new `config.yml` to it.
+ */
+export const resetNodeToken = <ThrowOnError extends boolean = false>(options: Options<ResetNodeTokenData, ThrowOnError>): RequestResult<ResetNodeTokenResponses, ResetNodeTokenErrors, ThrowOnError> => (options.client ?? client).put<ResetNodeTokenResponses, ResetNodeTokenErrors, ThrowOnError>({ url: '/api/v1/admin/nodes/{node}/token', ...options });
+
+/**
+ * Every tag, alphabetically.
+ */
+export const listTags = <ThrowOnError extends boolean = false>(options?: Options<ListTagsData, ThrowOnError>): RequestResult<ListTagsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListTagsResponses, unknown, ThrowOnError>({ url: '/api/v1/admin/tags', ...options });
+
+export const createTag = <ThrowOnError extends boolean = false>(options: Options<CreateTagData, ThrowOnError>): RequestResult<CreateTagResponses, CreateTagErrors, ThrowOnError> => (options.client ?? client).post<CreateTagResponses, CreateTagErrors, ThrowOnError>({
+    url: '/api/v1/admin/tags',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a tag. Its eggs keep existing, without it.
+ */
+export const deleteTag = <ThrowOnError extends boolean = false>(options: Options<DeleteTagData, ThrowOnError>): RequestResult<DeleteTagResponses, DeleteTagErrors, ThrowOnError> => (options.client ?? client).delete<DeleteTagResponses, DeleteTagErrors, ThrowOnError>({ url: '/api/v1/admin/tags/{tag}', ...options });
+
+/**
+ * Rename or recolor a tag. Its slug follows the name.
+ */
+export const updateTag = <ThrowOnError extends boolean = false>(options: Options<UpdateTagData, ThrowOnError>): RequestResult<UpdateTagResponses, UpdateTagErrors, ThrowOnError> => (options.client ?? client).put<UpdateTagResponses, UpdateTagErrors, ThrowOnError>({
+    url: '/api/v1/admin/tags/{tag}',
     ...options,
     headers: {
         'Content-Type': 'application/json',
