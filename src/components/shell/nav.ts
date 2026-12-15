@@ -1,6 +1,8 @@
 import type { LinkOptions } from "@tanstack/react-router";
 import type { TFunction } from "i18next";
 import {
+	Egg,
+	FolderSymlink,
 	History,
 	KeyRound,
 	KeySquare,
@@ -10,6 +12,7 @@ import {
 	Server,
 	ShieldCheck,
 	ShieldEllipsis,
+	Tags,
 	UserRound,
 } from "lucide-react";
 import { useAccount } from "#/api/use-account";
@@ -107,6 +110,24 @@ export const navSections: NavSection[] = [
 				to: "/admin/nodes",
 				label: (t) => t("nav.adminNodes"),
 				icon: Server,
+			},
+			{
+				id: "admin.eggs",
+				to: "/admin/eggs",
+				label: (t) => t("nav.adminEggs"),
+				icon: Egg,
+			},
+			{
+				id: "admin.tags",
+				to: "/admin/tags",
+				label: (t) => t("nav.adminTags"),
+				icon: Tags,
+			},
+			{
+				id: "admin.mounts",
+				to: "/admin/mounts",
+				label: (t) => t("nav.adminMounts"),
+				icon: FolderSymlink,
 			},
 		],
 	},

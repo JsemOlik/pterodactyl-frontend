@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { listLocationsOptions } from "#/api/generated/@tanstack/react-query.gen";
 import type { NodeInput, NodeResource } from "#/api/generated/types.gen";
 import { SettingsSection } from "#/components/account/section";
+import { Toggle } from "#/components/admin/toggle";
 import {
 	describedBy,
 	FormField,
@@ -17,7 +18,6 @@ import {
 	SelectItem,
 	SelectTrigger,
 } from "#/components/ui/select";
-import { Switch } from "#/components/ui/switch";
 import { Textarea } from "#/components/ui/textarea";
 
 /** Every location, for picking one. The panel has few enough for one page. */
@@ -309,52 +309,5 @@ export function NodeForm({
 				</Button>
 			</div>
 		</form>
-	);
-}
-
-function Toggle({
-	id,
-	label,
-	hint,
-	checked,
-	onChange,
-	error,
-}: {
-	id: string;
-	label: string;
-	hint: string;
-	checked: boolean;
-	onChange: (checked: boolean) => void;
-	error?: string;
-}) {
-	return (
-		<div className="flex items-start gap-3 sm:col-span-2">
-			<Switch
-				id={id}
-				checked={checked}
-				onCheckedChange={onChange}
-				aria-labelledby={`${id}-label`}
-				aria-describedby={error ? `${id}-error` : `${id}-hint`}
-				className="mt-0.5"
-			/>
-			<div className="flex flex-col gap-0.5">
-				<label
-					id={`${id}-label`}
-					htmlFor={id}
-					className="text-sm font-medium text-fg"
-				>
-					{label}
-				</label>
-				{error ? (
-					<p id={`${id}-error`} role="alert" className="text-xs text-danger">
-						{error}
-					</p>
-				) : (
-					<p id={`${id}-hint`} className="text-xs text-fg-subtle">
-						{hint}
-					</p>
-				)}
-			</div>
-		</div>
 	);
 }
