@@ -1,12 +1,18 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { fetchAccount } from "#/api/session";
 import { AppSidebar, MobileNav } from "#/components/shell/app-sidebar";
 import { CommandPalette } from "#/components/shell/command-palette";
 import { ShellProvider } from "#/components/shell/shell-state";
 import { TopBar } from "#/components/shell/top-bar";
 
-// Phase 1 adds a `beforeLoad` here that ensures the `me` query and redirects
-// to /login when there is no session.
 export const Route = createFileRoute("/_app")({
+	beforeLoad: async ({ context, location }) => {
+		const account = await fetchAccount(context.queryClient);
+		if (!account) {
+			throw redirect({ to: "/login", search: { redirect: location.href } });
+		}
+		return { account };
+	},
 	component: AppLayout,
 });
 

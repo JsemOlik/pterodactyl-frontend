@@ -12,9 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as GuestRouteImport } from './routes/_guest'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppAdminRouteRouteImport } from './routes/_app/admin/route'
 import { Route as GuestLoginRouteImport } from './routes/_guest/login'
 import { Route as AppAccountIndexRouteImport } from './routes/_app/account/index'
+import { Route as AppAccountActivityRouteImport } from './routes/_app/account/activity'
+import { Route as AppAccountApiKeysRouteImport } from './routes/_app/account/api-keys'
+import { Route as AppAccountSecurityRouteImport } from './routes/_app/account/security'
+import { Route as AppAccountSshKeysRouteImport } from './routes/_app/account/ssh-keys'
 import { Route as AppAdminIndexRouteImport } from './routes/_app/admin/index'
+import { Route as GuestPasswordForgotRouteImport } from './routes/_guest/password/forgot'
+import { Route as GuestPasswordResetTokenRouteImport } from './routes/_guest/password/reset.$token'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -29,6 +36,11 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminRouteRoute = AppAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AppRoute,
+} as any)
 const GuestLoginRoute = GuestLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -39,46 +51,124 @@ const AppAccountIndexRoute = AppAccountIndexRouteImport.update({
   path: '/account/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAdminIndexRoute = AppAdminIndexRouteImport.update({
-  id: '/admin/',
-  path: '/admin/',
+const AppAccountActivityRoute = AppAccountActivityRouteImport.update({
+  id: '/account/activity',
+  path: '/account/activity',
   getParentRoute: () => AppRoute,
+} as any)
+const AppAccountApiKeysRoute = AppAccountApiKeysRouteImport.update({
+  id: '/account/api-keys',
+  path: '/account/api-keys',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAccountSecurityRoute = AppAccountSecurityRouteImport.update({
+  id: '/account/security',
+  path: '/account/security',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAccountSshKeysRoute = AppAccountSshKeysRouteImport.update({
+  id: '/account/ssh-keys',
+  path: '/account/ssh-keys',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminIndexRoute = AppAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppAdminRouteRoute,
+} as any)
+const GuestPasswordForgotRoute = GuestPasswordForgotRouteImport.update({
+  id: '/password/forgot',
+  path: '/password/forgot',
+  getParentRoute: () => GuestRoute,
+} as any)
+const GuestPasswordResetTokenRoute = GuestPasswordResetTokenRouteImport.update({
+  id: '/password/reset/$token',
+  path: '/password/reset/$token',
+  getParentRoute: () => GuestRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/admin': typeof AppAdminRouteRouteWithChildren
   '/login': typeof GuestLoginRoute
+  '/account/activity': typeof AppAccountActivityRoute
+  '/account/api-keys': typeof AppAccountApiKeysRoute
+  '/account/security': typeof AppAccountSecurityRoute
+  '/account/ssh-keys': typeof AppAccountSshKeysRoute
+  '/password/forgot': typeof GuestPasswordForgotRoute
   '/account/': typeof AppAccountIndexRoute
   '/admin/': typeof AppAdminIndexRoute
+  '/password/reset/$token': typeof GuestPasswordResetTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/login': typeof GuestLoginRoute
+  '/account/activity': typeof AppAccountActivityRoute
+  '/account/api-keys': typeof AppAccountApiKeysRoute
+  '/account/security': typeof AppAccountSecurityRoute
+  '/account/ssh-keys': typeof AppAccountSshKeysRoute
+  '/password/forgot': typeof GuestPasswordForgotRoute
   '/account': typeof AppAccountIndexRoute
   '/admin': typeof AppAdminIndexRoute
+  '/password/reset/$token': typeof GuestPasswordResetTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/_guest': typeof GuestRouteWithChildren
+  '/_app/admin': typeof AppAdminRouteRouteWithChildren
   '/_guest/login': typeof GuestLoginRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/account/activity': typeof AppAccountActivityRoute
+  '/_app/account/api-keys': typeof AppAccountApiKeysRoute
+  '/_app/account/security': typeof AppAccountSecurityRoute
+  '/_app/account/ssh-keys': typeof AppAccountSshKeysRoute
+  '/_guest/password/forgot': typeof GuestPasswordForgotRoute
   '/_app/account/': typeof AppAccountIndexRoute
   '/_app/admin/': typeof AppAdminIndexRoute
+  '/_guest/password/reset/$token': typeof GuestPasswordResetTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/account/' | '/admin/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/login'
+    | '/account/activity'
+    | '/account/api-keys'
+    | '/account/security'
+    | '/account/ssh-keys'
+    | '/password/forgot'
+    | '/account/'
+    | '/admin/'
+    | '/password/reset/$token'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/account' | '/admin'
+  to:
+    | '/'
+    | '/login'
+    | '/account/activity'
+    | '/account/api-keys'
+    | '/account/security'
+    | '/account/ssh-keys'
+    | '/password/forgot'
+    | '/account'
+    | '/admin'
+    | '/password/reset/$token'
   id:
     | '__root__'
     | '/_app'
     | '/_guest'
+    | '/_app/admin'
     | '/_guest/login'
     | '/_app/'
+    | '/_app/account/activity'
+    | '/_app/account/api-keys'
+    | '/_app/account/security'
+    | '/_app/account/ssh-keys'
+    | '/_guest/password/forgot'
     | '/_app/account/'
     | '/_app/admin/'
+    | '/_guest/password/reset/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -109,6 +199,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/admin': {
+      id: '/_app/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AppAdminRouteRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_guest/login': {
       id: '/_guest/login'
       path: '/login'
@@ -123,36 +220,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAccountIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/account/activity': {
+      id: '/_app/account/activity'
+      path: '/account/activity'
+      fullPath: '/account/activity'
+      preLoaderRoute: typeof AppAccountActivityRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/account/api-keys': {
+      id: '/_app/account/api-keys'
+      path: '/account/api-keys'
+      fullPath: '/account/api-keys'
+      preLoaderRoute: typeof AppAccountApiKeysRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/account/security': {
+      id: '/_app/account/security'
+      path: '/account/security'
+      fullPath: '/account/security'
+      preLoaderRoute: typeof AppAccountSecurityRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/account/ssh-keys': {
+      id: '/_app/account/ssh-keys'
+      path: '/account/ssh-keys'
+      fullPath: '/account/ssh-keys'
+      preLoaderRoute: typeof AppAccountSshKeysRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/admin/': {
       id: '/_app/admin/'
-      path: '/admin'
+      path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AppAdminIndexRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppAdminRouteRoute
+    }
+    '/_guest/password/forgot': {
+      id: '/_guest/password/forgot'
+      path: '/password/forgot'
+      fullPath: '/password/forgot'
+      preLoaderRoute: typeof GuestPasswordForgotRouteImport
+      parentRoute: typeof GuestRoute
+    }
+    '/_guest/password/reset/$token': {
+      id: '/_guest/password/reset/$token'
+      path: '/password/reset/$token'
+      fullPath: '/password/reset/$token'
+      preLoaderRoute: typeof GuestPasswordResetTokenRouteImport
+      parentRoute: typeof GuestRoute
     }
   }
 }
 
-interface AppRouteChildren {
-  AppIndexRoute: typeof AppIndexRoute
-  AppAccountIndexRoute: typeof AppAccountIndexRoute
+interface AppAdminRouteRouteChildren {
   AppAdminIndexRoute: typeof AppAdminIndexRoute
 }
 
-const AppRouteChildren: AppRouteChildren = {
-  AppIndexRoute: AppIndexRoute,
-  AppAccountIndexRoute: AppAccountIndexRoute,
+const AppAdminRouteRouteChildren: AppAdminRouteRouteChildren = {
   AppAdminIndexRoute: AppAdminIndexRoute,
+}
+
+const AppAdminRouteRouteWithChildren = AppAdminRouteRoute._addFileChildren(
+  AppAdminRouteRouteChildren,
+)
+
+interface AppRouteChildren {
+  AppAdminRouteRoute: typeof AppAdminRouteRouteWithChildren
+  AppIndexRoute: typeof AppIndexRoute
+  AppAccountActivityRoute: typeof AppAccountActivityRoute
+  AppAccountApiKeysRoute: typeof AppAccountApiKeysRoute
+  AppAccountSecurityRoute: typeof AppAccountSecurityRoute
+  AppAccountSshKeysRoute: typeof AppAccountSshKeysRoute
+  AppAccountIndexRoute: typeof AppAccountIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAdminRouteRoute: AppAdminRouteRouteWithChildren,
+  AppIndexRoute: AppIndexRoute,
+  AppAccountActivityRoute: AppAccountActivityRoute,
+  AppAccountApiKeysRoute: AppAccountApiKeysRoute,
+  AppAccountSecurityRoute: AppAccountSecurityRoute,
+  AppAccountSshKeysRoute: AppAccountSshKeysRoute,
+  AppAccountIndexRoute: AppAccountIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 interface GuestRouteChildren {
   GuestLoginRoute: typeof GuestLoginRoute
+  GuestPasswordForgotRoute: typeof GuestPasswordForgotRoute
+  GuestPasswordResetTokenRoute: typeof GuestPasswordResetTokenRoute
 }
 
 const GuestRouteChildren: GuestRouteChildren = {
   GuestLoginRoute: GuestLoginRoute,
+  GuestPasswordForgotRoute: GuestPasswordForgotRoute,
+  GuestPasswordResetTokenRoute: GuestPasswordResetTokenRoute,
 }
 
 const GuestRouteWithChildren = GuestRoute._addFileChildren(GuestRouteChildren)

@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { Show2Data, Show2Responses, ShowData, ShowResponses } from './types.gen';
+import type { CreateApiKeyData, CreateApiKeyErrors, CreateApiKeyResponses, CreateSshKeyData, CreateSshKeyErrors, CreateSshKeyResponses, DeleteApiKeyData, DeleteApiKeyErrors, DeleteApiKeyResponses, DeleteSshKeyData, DeleteSshKeyErrors, DeleteSshKeyResponses, DisableTwoFactorData, DisableTwoFactorErrors, DisableTwoFactorResponses, EnableTwoFactorData, EnableTwoFactorErrors, EnableTwoFactorResponses, ForgotPasswordData, ForgotPasswordErrors, ForgotPasswordResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetMetaData, GetMetaResponses, GetOpenApiData, GetOpenApiResponses, ListAccountActivityData, ListAccountActivityResponses, ListApiKeysData, ListApiKeysResponses, ListSshKeysData, ListSshKeysResponses, LoginCheckpointData, LoginCheckpointErrors, LoginCheckpointResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, SetupTwoFactorData, SetupTwoFactorErrors, SetupTwoFactorResponses, UpdateEmailData, UpdateEmailErrors, UpdateEmailResponses, UpdatePasswordData, UpdatePasswordErrors, UpdatePasswordResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -18,12 +18,170 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
     meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
 
+export const getAccount = <ThrowOnError extends boolean = false>(options?: Options<GetAccountData, ThrowOnError>): RequestResult<GetAccountResponses, GetAccountErrors, ThrowOnError> => (options?.client ?? client).get<GetAccountResponses, GetAccountErrors, ThrowOnError>({ url: '/api/v1/account', ...options });
+
+/**
+ * The account's activity: sign-ins, security changes, and keys, newest first.
+ */
+export const listAccountActivity = <ThrowOnError extends boolean = false>(options?: Options<ListAccountActivityData, ThrowOnError>): RequestResult<ListAccountActivityResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListAccountActivityResponses, unknown, ThrowOnError>({ url: '/api/v1/account/activity', ...options });
+
+/**
+ * The account's API keys.
+ */
+export const listApiKeys = <ThrowOnError extends boolean = false>(options?: Options<ListApiKeysData, ThrowOnError>): RequestResult<ListApiKeysResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListApiKeysResponses, unknown, ThrowOnError>({ url: '/api/v1/account/api-keys', ...options });
+
+/**
+ * Create an API key. The full token is in the response and can't be retrieved again.
+ */
+export const createApiKey = <ThrowOnError extends boolean = false>(options: Options<CreateApiKeyData, ThrowOnError>): RequestResult<CreateApiKeyResponses, CreateApiKeyErrors, ThrowOnError> => (options.client ?? client).post<CreateApiKeyResponses, CreateApiKeyErrors, ThrowOnError>({
+    url: '/api/v1/account/api-keys',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Revoke an API key.
+ */
+export const deleteApiKey = <ThrowOnError extends boolean = false>(options: Options<DeleteApiKeyData, ThrowOnError>): RequestResult<DeleteApiKeyResponses, DeleteApiKeyErrors, ThrowOnError> => (options.client ?? client).delete<DeleteApiKeyResponses, DeleteApiKeyErrors, ThrowOnError>({ url: '/api/v1/account/api-keys/{identifier}', ...options });
+
+/**
+ * Change the account's email address. Needs the current password.
+ */
+export const updateEmail = <ThrowOnError extends boolean = false>(options: Options<UpdateEmailData, ThrowOnError>): RequestResult<UpdateEmailResponses, UpdateEmailErrors, ThrowOnError> => (options.client ?? client).put<UpdateEmailResponses, UpdateEmailErrors, ThrowOnError>({
+    url: '/api/v1/account/email',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Change the account's password. Signs out every other session; this one stays signed in.
+ */
+export const updatePassword = <ThrowOnError extends boolean = false>(options: Options<UpdatePasswordData, ThrowOnError>): RequestResult<UpdatePasswordResponses, UpdatePasswordErrors, ThrowOnError> => (options.client ?? client).put<UpdatePasswordResponses, UpdatePasswordErrors, ThrowOnError>({
+    url: '/api/v1/account/password',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * The account's SSH keys for SFTP.
+ */
+export const listSshKeys = <ThrowOnError extends boolean = false>(options?: Options<ListSshKeysData, ThrowOnError>): RequestResult<ListSshKeysResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListSshKeysResponses, unknown, ThrowOnError>({ url: '/api/v1/account/ssh-keys', ...options });
+
+/**
+ * Add an SSH key. RSA keys need at least 2048 bits; DSA keys are refused.
+ */
+export const createSshKey = <ThrowOnError extends boolean = false>(options: Options<CreateSshKeyData, ThrowOnError>): RequestResult<CreateSshKeyResponses, CreateSshKeyErrors, ThrowOnError> => (options.client ?? client).post<CreateSshKeyResponses, CreateSshKeyErrors, ThrowOnError>({
+    url: '/api/v1/account/ssh-keys',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Remove an SSH key.
+ */
+export const deleteSshKey = <ThrowOnError extends boolean = false>(options: Options<DeleteSshKeyData, ThrowOnError>): RequestResult<DeleteSshKeyResponses, DeleteSshKeyErrors, ThrowOnError> => (options.client ?? client).delete<DeleteSshKeyResponses, DeleteSshKeyErrors, ThrowOnError>({ url: '/api/v1/account/ssh-keys/{id}', ...options });
+
+/**
+ * Turn two-factor authentication off and delete the recovery codes.
+ */
+export const disableTwoFactor = <ThrowOnError extends boolean = false>(options: Options<DisableTwoFactorData, ThrowOnError>): RequestResult<DisableTwoFactorResponses, DisableTwoFactorErrors, ThrowOnError> => (options.client ?? client).delete<DisableTwoFactorResponses, DisableTwoFactorErrors, ThrowOnError>({
+    url: '/api/v1/account/two-factor',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Start setting up two-factor authentication. Replaces any setup that wasn't confirmed.
+ */
+export const setupTwoFactor = <ThrowOnError extends boolean = false>(options?: Options<SetupTwoFactorData, ThrowOnError>): RequestResult<SetupTwoFactorResponses, SetupTwoFactorErrors, ThrowOnError> => (options?.client ?? client).post<SetupTwoFactorResponses, SetupTwoFactorErrors, ThrowOnError>({ url: '/api/v1/account/two-factor', ...options });
+
+/**
+ * Confirm the setup with a code from the authenticator app and turn two-factor authentication on.
+ */
+export const enableTwoFactor = <ThrowOnError extends boolean = false>(options: Options<EnableTwoFactorData, ThrowOnError>): RequestResult<EnableTwoFactorResponses, EnableTwoFactorErrors, ThrowOnError> => (options.client ?? client).put<EnableTwoFactorResponses, EnableTwoFactorErrors, ThrowOnError>({
+    url: '/api/v1/account/two-factor',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Sign in with a username or email address and a password. Users with two-factor authentication enabled must then
+ * finish signing in at `/api/v1/auth/login/checkpoint`.
+ */
+export const login = <ThrowOnError extends boolean = false>(options: Options<LoginData, ThrowOnError>): RequestResult<LoginResponses, LoginErrors, ThrowOnError> => (options.client ?? client).post<LoginResponses, LoginErrors, ThrowOnError>({
+    url: '/api/v1/auth/login',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Finish signing in with a TOTP code or a recovery code, after `/api/v1/auth/login` asked for one.
+ */
+export const loginCheckpoint = <ThrowOnError extends boolean = false>(options: Options<LoginCheckpointData, ThrowOnError>): RequestResult<LoginCheckpointResponses, LoginCheckpointErrors, ThrowOnError> => (options.client ?? client).post<LoginCheckpointResponses, LoginCheckpointErrors, ThrowOnError>({
+    url: '/api/v1/auth/login/checkpoint',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Sign out of the current session.
+ */
+export const logout = <ThrowOnError extends boolean = false>(options?: Options<LogoutData, ThrowOnError>): RequestResult<LogoutResponses, unknown, ThrowOnError> => (options?.client ?? client).post<LogoutResponses, unknown, ThrowOnError>({ url: '/api/v1/auth/logout', ...options });
+
+/**
+ * Email a password reset link. Responds the same whether or not the address has an account.
+ */
+export const forgotPassword = <ThrowOnError extends boolean = false>(options: Options<ForgotPasswordData, ThrowOnError>): RequestResult<ForgotPasswordResponses, ForgotPasswordErrors, ThrowOnError> => (options.client ?? client).post<ForgotPasswordResponses, ForgotPasswordErrors, ThrowOnError>({
+    url: '/api/v1/auth/password/forgot',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Set a new password with the token from a reset link. Signs the user out everywhere; they sign in again after.
+ */
+export const resetPassword = <ThrowOnError extends boolean = false>(options: Options<ResetPasswordData, ThrowOnError>): RequestResult<ResetPasswordResponses, ResetPasswordErrors, ThrowOnError> => (options.client ?? client).post<ResetPasswordResponses, ResetPasswordErrors, ThrowOnError>({
+    url: '/api/v1/auth/password/reset',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
 /**
  * Public panel details the SPA needs before anyone signs in.
  */
-export const show = <ThrowOnError extends boolean = false>(options?: Options<ShowData, ThrowOnError>): RequestResult<ShowResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ShowResponses, unknown, ThrowOnError>({ url: '/api/v1/meta', ...options });
+export const getMeta = <ThrowOnError extends boolean = false>(options?: Options<GetMetaData, ThrowOnError>): RequestResult<GetMetaResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetMetaResponses, unknown, ThrowOnError>({ url: '/api/v1/meta', ...options });
 
 /**
  * The OpenAPI document for this API.
  */
-export const show2 = <ThrowOnError extends boolean = false>(options?: Options<Show2Data, ThrowOnError>): RequestResult<Show2Responses, unknown, ThrowOnError> => (options?.client ?? client).get<Show2Responses, unknown, ThrowOnError>({ url: '/api/v1/openapi.json', ...options });
+export const getOpenApi = <ThrowOnError extends boolean = false>(options?: Options<GetOpenApiData, ThrowOnError>): RequestResult<GetOpenApiResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetOpenApiResponses, unknown, ThrowOnError>({ url: '/api/v1/openapi.json', ...options });
