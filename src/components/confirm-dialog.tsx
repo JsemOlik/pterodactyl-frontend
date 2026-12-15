@@ -11,7 +11,10 @@ import {
 	AlertDialogTitle,
 } from "#/components/ui/alert-dialog";
 
-/** Asks before a destructive action. Stays open until `onConfirm` settles. */
+/**
+ * Asks before a destructive action. Stays open until `onConfirm` settles, and
+ * after it fails.
+ */
 export function ConfirmDialog({
 	open,
 	onOpenChange,
@@ -42,8 +45,13 @@ export function ConfirmDialog({
 					<AlertDialogAction
 						disabled={pending}
 						onClick={async () => {
-							await onConfirm();
-							onOpenChange(false);
+							try {
+								await onConfirm();
+								onOpenChange(false);
+							} catch {
+								// Mutation errors are already shown as a toast; stay open so
+								// the user can cancel or retry.
+							}
 						}}
 					>
 						{confirmLabel}
