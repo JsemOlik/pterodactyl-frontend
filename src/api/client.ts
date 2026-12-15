@@ -89,6 +89,7 @@ const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 export async function sessionFetch(
 	input: RequestInfo | URL,
 	init: RequestInit = {},
+	{ redirectOnUnauthenticated = true } = {},
 ): Promise<Response> {
 	const source = input instanceof Request ? input : undefined;
 	const method = (init.method ?? source?.method ?? "GET").toUpperCase();
@@ -107,7 +108,7 @@ export async function sessionFetch(
 		credentials: "include",
 	});
 
-	if (response.status === 401) onUnauthenticated();
+	if (response.status === 401 && redirectOnUnauthenticated) onUnauthenticated();
 	return response;
 }
 
@@ -116,6 +117,8 @@ export interface ApiRequestInit extends Omit<RequestInit, "body"> {
 	body?: unknown;
 	/** Appended to the URL as a query string; undefined values are skipped. */
 	query?: Record<string, string | number | boolean | undefined | null>;
+	/** Set false when a 401 is an expected answer, like a route guard checking for a session. */
+	redirectOnUnauthenticated?: boolean;
 }
 
 export const API_BASE = "/api/v1";
@@ -158,7 +161,13 @@ function messageFrom(body: unknown, response: Response): string {
 /** JSON request helper. Resolves with the parsed body or throws ApiError. */
 export async function api<T = unknown>(
 	path: string,
-	{ body, query, headers: initHeaders, ...init }: ApiRequestInit = {},
+	{
+		body,
+		query,
+		headers: initHeaders,
+		redirectOnUnauthenticated,
+		...init
+	}: ApiRequestInit = {},
 ): Promise<T> {
 	const headers = new Headers(initHeaders);
 	let payload: BodyInit | undefined;
@@ -176,11 +185,11 @@ export async function api<T = unknown>(
 		}
 	}
 
-	const response = await sessionFetch(buildUrl(path, query), {
-		...init,
-		headers,
-		body: payload,
-	});
+	const response = await sessionFetch(
+		buildUrl(path, query),
+		{ ...init, headers, body: payload },
+		{ redirectOnUnauthenticated },
+	);
 	const data = await parseBody(response);
 
 	if (!response.ok) {

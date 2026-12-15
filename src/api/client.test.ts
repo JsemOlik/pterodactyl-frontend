@@ -81,6 +81,17 @@ describe("api client", () => {
 		expect(unauthenticated).toHaveBeenCalledOnce();
 	});
 
+	it("lets a caller expect a 401 without redirecting", async () => {
+		fetchMock.mockResolvedValue(
+			jsonResponse(401, { message: "Unauthenticated." }),
+		);
+
+		await expect(
+			api("/account", { redirectOnUnauthenticated: false }),
+		).rejects.toMatchObject({ status: 401 });
+		expect(unauthenticated).not.toHaveBeenCalled();
+	});
+
 	it("does not call the unauthenticated handler on other errors", async () => {
 		fetchMock.mockResolvedValue(jsonResponse(403, { message: "Forbidden" }));
 		await expect(sessionFetch("/api/v1/admin")).resolves.toHaveProperty(

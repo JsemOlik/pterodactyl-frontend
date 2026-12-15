@@ -4,32 +4,578 @@ export type ClientOptions = {
     baseUrl: 'http://localhost:8000' | (string & {});
 };
 
+/**
+ * The signed-in user, as they see themselves.
+ */
+export type AccountResource = {
+    created_at: string;
+    email: string;
+    language: string;
+    name: string;
+    root_admin: boolean;
+    two_factor_enabled: boolean;
+    username: string;
+    uuid: string;
+};
+
+export type ActivityActor = {
+    username: string;
+    uuid: string;
+};
+
+export type ActivityResource = {
+    actor?: ActivityActor | null;
+    batch?: string | null;
+    created_at: string;
+    description?: string | null;
+    /**
+     * A dotted event name, like `user:account.email-changed`. The SPA turns it into a sentence.
+     */
+    event: string;
+    id: number;
+    ip: string;
+    properties: {
+        [key: string]: unknown;
+    };
+};
+
+export type ApiKeyResource = {
+    allowed_ips: Array<string>;
+    created_at: string;
+    description: string;
+    expires_at?: string | null;
+    /**
+     * The public part of the key, safe to show. The secret is never returned after creation.
+     */
+    identifier: string;
+    last_used_at?: string | null;
+};
+
+export type Checkpoint = {
+    /**
+     * The 6-digit code from the user's authenticator app.
+     */
+    code?: string | null;
+    /**
+     * One of the user's recovery codes, used instead of `code`.
+     */
+    recovery_code?: string | null;
+};
+
+export type CreatedApiKey = {
+    key: ApiKeyResource;
+    /**
+     * The full token to send as `Authorization: Bearer …`. Shown once.
+     */
+    token: string;
+};
+
+export type DisableTwoFactor = {
+    password: string;
+};
+
+export type EnableTwoFactor = {
+    /**
+     * A code from the authenticator app, proving it was set up correctly.
+     */
+    code: string;
+    password: string;
+};
+
+export type ForgotPassword = {
+    email: string;
+};
+
+export type Login = {
+    password: string;
+    remember?: boolean;
+    /**
+     * A username or an email address.
+     */
+    user: string;
+};
+
+/**
+ * What a sign-in step returns: the account once the user is signed in, or a request for their second factor.
+ */
+export type LoginResult = {
+    account?: AccountResource | null;
+    two_factor_required: boolean;
+};
+
 export type Meta = {
     name: string;
     version: string;
 };
 
-export type ShowData = {
+/**
+ * How a paginated list is serialized. Only describes the shape for the document; handlers return
+ * `laravel::pagination::Paginator`.
+ */
+export type PageActivityResource = {
+    current_page: number;
+    data: Array<{
+        actor?: ActivityActor | null;
+        batch?: string | null;
+        created_at: string;
+        description?: string | null;
+        /**
+         * A dotted event name, like `user:account.email-changed`. The SPA turns it into a sentence.
+         */
+        event: string;
+        id: number;
+        ip: string;
+        properties: {
+            [key: string]: unknown;
+        };
+    }>;
+    from?: number | null;
+    last_page: number;
+    next_page_url?: string | null;
+    per_page: number;
+    prev_page_url?: string | null;
+    to?: number | null;
+    total: number;
+};
+
+export type RecoveryCodes = {
+    /**
+     * Shown once. Each code signs the user in a single time if they lose their authenticator.
+     */
+    recovery_codes: Array<string>;
+};
+
+export type ResetPassword = {
+    email: string;
+    password: string;
+    password_confirmation: string;
+    token: string;
+};
+
+export type SshKeyResource = {
+    created_at: string;
+    /**
+     * The SHA256 fingerprint, as `ssh-keygen -lf` prints it.
+     */
+    fingerprint: string;
+    id: number;
+    name: string;
+    public_key: string;
+};
+
+export type StoreApiKey = {
+    /**
+     * IP addresses or CIDR ranges the key may be used from. Leave empty to allow any.
+     */
+    allowed_ips?: Array<string>;
+    description: string;
+    /**
+     * When the key stops working. Leave out for a key that doesn't expire.
+     */
+    expires_at?: string | null;
+};
+
+export type StoreSshKey = {
+    name: string;
+    /**
+     * In OpenSSH form, like the contents of `~/.ssh/id_ed25519.pub`.
+     */
+    public_key: string;
+};
+
+/**
+ * A new secret for the user to add to their authenticator app.
+ */
+export type TwoFactorSetup = {
+    /**
+     * An `otpauth://` URL to render as a QR code.
+     */
+    otpauth_url: string;
+    /**
+     * The base32 secret, for typing in by hand.
+     */
+    secret: string;
+};
+
+export type UpdateEmail = {
+    email: string;
+    password: string;
+};
+
+export type UpdatePassword = {
+    current_password: string;
+    password: string;
+    password_confirmation: string;
+};
+
+export type GetAccountData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account';
+};
+
+export type GetAccountErrors = {
+    /**
+     * Not signed in
+     */
+    401: unknown;
+};
+
+export type GetAccountResponses = {
+    200: AccountResource;
+};
+
+export type GetAccountResponse = GetAccountResponses[keyof GetAccountResponses];
+
+export type ListAccountActivityData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Page number, from 1
+         */
+        page?: number;
+        /**
+         * Entries per page, 1 to 100 (default 25)
+         */
+        per_page?: number;
+    };
+    url: '/api/v1/account/activity';
+};
+
+export type ListAccountActivityResponses = {
+    200: PageActivityResource;
+};
+
+export type ListAccountActivityResponse = ListAccountActivityResponses[keyof ListAccountActivityResponses];
+
+export type ListApiKeysData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/api-keys';
+};
+
+export type ListApiKeysResponses = {
+    200: Array<ApiKeyResource>;
+};
+
+export type ListApiKeysResponse = ListApiKeysResponses[keyof ListApiKeysResponses];
+
+export type CreateApiKeyData = {
+    body: StoreApiKey;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/api-keys';
+};
+
+export type CreateApiKeyErrors = {
+    /**
+     * Invalid IP range, a past expiry, or the account already has 25 keys
+     */
+    422: unknown;
+};
+
+export type CreateApiKeyResponses = {
+    201: CreatedApiKey;
+};
+
+export type CreateApiKeyResponse = CreateApiKeyResponses[keyof CreateApiKeyResponses];
+
+export type DeleteApiKeyData = {
+    body?: never;
+    path: {
+        identifier: string;
+    };
+    query?: never;
+    url: '/api/v1/account/api-keys/{identifier}';
+};
+
+export type DeleteApiKeyErrors = {
+    404: unknown;
+};
+
+export type DeleteApiKeyResponses = {
+    204: void;
+};
+
+export type DeleteApiKeyResponse = DeleteApiKeyResponses[keyof DeleteApiKeyResponses];
+
+export type UpdateEmailData = {
+    body: UpdateEmail;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/email';
+};
+
+export type UpdateEmailErrors = {
+    /**
+     * Taken email or wrong password
+     */
+    422: unknown;
+};
+
+export type UpdateEmailResponses = {
+    200: AccountResource;
+};
+
+export type UpdateEmailResponse = UpdateEmailResponses[keyof UpdateEmailResponses];
+
+export type UpdatePasswordData = {
+    body: UpdatePassword;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/password';
+};
+
+export type UpdatePasswordErrors = {
+    /**
+     * Wrong current password, or a weak new one
+     */
+    422: unknown;
+};
+
+export type UpdatePasswordResponses = {
+    204: void;
+};
+
+export type UpdatePasswordResponse = UpdatePasswordResponses[keyof UpdatePasswordResponses];
+
+export type ListSshKeysData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/ssh-keys';
+};
+
+export type ListSshKeysResponses = {
+    200: Array<SshKeyResource>;
+};
+
+export type ListSshKeysResponse = ListSshKeysResponses[keyof ListSshKeysResponses];
+
+export type CreateSshKeyData = {
+    body: StoreSshKey;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/ssh-keys';
+};
+
+export type CreateSshKeyErrors = {
+    /**
+     * Invalid, unsupported or duplicate key
+     */
+    422: unknown;
+};
+
+export type CreateSshKeyResponses = {
+    201: SshKeyResource;
+};
+
+export type CreateSshKeyResponse = CreateSshKeyResponses[keyof CreateSshKeyResponses];
+
+export type DeleteSshKeyData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/account/ssh-keys/{id}';
+};
+
+export type DeleteSshKeyErrors = {
+    404: unknown;
+};
+
+export type DeleteSshKeyResponses = {
+    204: void;
+};
+
+export type DeleteSshKeyResponse = DeleteSshKeyResponses[keyof DeleteSshKeyResponses];
+
+export type DisableTwoFactorData = {
+    body: DisableTwoFactor;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/two-factor';
+};
+
+export type DisableTwoFactorErrors = {
+    /**
+     * Wrong password
+     */
+    422: unknown;
+};
+
+export type DisableTwoFactorResponses = {
+    204: void;
+};
+
+export type DisableTwoFactorResponse = DisableTwoFactorResponses[keyof DisableTwoFactorResponses];
+
+export type SetupTwoFactorData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/two-factor';
+};
+
+export type SetupTwoFactorErrors = {
+    /**
+     * Already enabled
+     */
+    409: unknown;
+};
+
+export type SetupTwoFactorResponses = {
+    200: TwoFactorSetup;
+};
+
+export type SetupTwoFactorResponse = SetupTwoFactorResponses[keyof SetupTwoFactorResponses];
+
+export type EnableTwoFactorData = {
+    body: EnableTwoFactor;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/two-factor';
+};
+
+export type EnableTwoFactorErrors = {
+    /**
+     * Wrong code or password
+     */
+    422: unknown;
+};
+
+export type EnableTwoFactorResponses = {
+    200: RecoveryCodes;
+};
+
+export type EnableTwoFactorResponse = EnableTwoFactorResponses[keyof EnableTwoFactorResponses];
+
+export type LoginData = {
+    body: Login;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/login';
+};
+
+export type LoginErrors = {
+    /**
+     * Invalid credentials
+     */
+    422: unknown;
+    /**
+     * Too many failed attempts
+     */
+    429: unknown;
+};
+
+export type LoginResponses = {
+    200: LoginResult;
+};
+
+export type LoginResponse = LoginResponses[keyof LoginResponses];
+
+export type LoginCheckpointData = {
+    body: Checkpoint;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/login/checkpoint';
+};
+
+export type LoginCheckpointErrors = {
+    /**
+     * Wrong code, or no sign-in is waiting for one
+     */
+    422: unknown;
+    /**
+     * Too many failed attempts
+     */
+    429: unknown;
+};
+
+export type LoginCheckpointResponses = {
+    200: LoginResult;
+};
+
+export type LoginCheckpointResponse = LoginCheckpointResponses[keyof LoginCheckpointResponses];
+
+export type LogoutData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/logout';
+};
+
+export type LogoutResponses = {
+    204: void;
+};
+
+export type LogoutResponse = LogoutResponses[keyof LogoutResponses];
+
+export type ForgotPasswordData = {
+    body: ForgotPassword;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/password/forgot';
+};
+
+export type ForgotPasswordErrors = {
+    /**
+     * Too many requests
+     */
+    429: unknown;
+};
+
+export type ForgotPasswordResponses = {
+    204: void;
+};
+
+export type ForgotPasswordResponse = ForgotPasswordResponses[keyof ForgotPasswordResponses];
+
+export type ResetPasswordData = {
+    body: ResetPassword;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/password/reset';
+};
+
+export type ResetPasswordErrors = {
+    /**
+     * Invalid or expired token, or a weak password
+     */
+    422: unknown;
+};
+
+export type ResetPasswordResponses = {
+    204: void;
+};
+
+export type ResetPasswordResponse = ResetPasswordResponses[keyof ResetPasswordResponses];
+
+export type GetMetaData = {
     body?: never;
     path?: never;
     query?: never;
     url: '/api/v1/meta';
 };
 
-export type ShowResponses = {
+export type GetMetaResponses = {
     200: Meta;
 };
 
-export type ShowResponse = ShowResponses[keyof ShowResponses];
+export type GetMetaResponse = GetMetaResponses[keyof GetMetaResponses];
 
-export type Show2Data = {
+export type GetOpenApiData = {
     body?: never;
     path?: never;
     query?: never;
     url: '/api/v1/openapi.json';
 };
 
-export type Show2Responses = {
+export type GetOpenApiResponses = {
     /**
      * OpenAPI 3.1 document
      */

@@ -1,9 +1,17 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { fetchAccount } from "#/api/session";
 import { LogoMark } from "#/components/shell/logo";
 import { ThemeMenu } from "#/components/shell/top-bar";
 
 export const Route = createFileRoute("/_guest")({
+	// Already signed in: there is nothing to do on these pages. Asks the
+	// server, since a cached account may belong to a session that just ended.
+	beforeLoad: async ({ context }) => {
+		if (await fetchAccount(context.queryClient, { fresh: true })) {
+			throw redirect({ to: "/" });
+		}
+	},
 	component: GuestLayout,
 });
 
