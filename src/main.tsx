@@ -1,12 +1,22 @@
-import ReactDOM from 'react-dom/client'
-import { RouterProvider } from '@tanstack/react-router'
-import { getRouter } from './router'
+import "./i18n";
+import "./styles.css";
 
-const router = getRouter()
+import { RouterProvider } from "@tanstack/react-router";
+import { StrictMode } from "react";
+import ReactDOM from "react-dom/client";
+import { initTheme } from "./lib/theme";
+import { getRouter } from "./router";
 
-const rootElement = document.getElementById('app')!
+initTheme();
+const router = getRouter();
+
+const rootElement = document.getElementById("app");
+if (!rootElement) throw new Error("Missing #app root element");
 
 if (!rootElement.innerHTML) {
-  const root = ReactDOM.createRoot(rootElement)
-  root.render(<RouterProvider router={router} />)
+	ReactDOM.createRoot(rootElement).render(
+		<StrictMode>
+			<RouterProvider router={router} />
+		</StrictMode>,
+	);
 }

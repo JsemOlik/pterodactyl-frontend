@@ -1,17 +1,243 @@
-
 @import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
-* {
-  box-sizing: border-box;
+/* Dark mode follows the `dark` class on <html> (set by src/lib/theme.ts). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens.
+ *
+ * Raw scales live in @theme. Semantic tokens (surface, fg, border, …) are CSS
+ * variables that flip between light and dark below, and are exposed to
+ * Tailwind through @theme inline so `bg-surface` / `text-fg-muted` work and
+ * respond to the theme. This is also the seam for future custom themes.
+ */
+@theme {
+	--font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+	/* Dense UI type scale: 13px body, 12px meta. */
+	--text-2xs: 0.6875rem;
+	--text-2xs--line-height: 1rem;
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1rem;
+	--text-sm: 0.8125rem;
+	--text-sm--line-height: 1.25rem;
+	--text-base: 0.875rem;
+	--text-base--line-height: 1.375rem;
+
+	/* Neutral: slate-leaning grey, very low chroma so it reads as neutral. */
+	--color-gray-0: oklch(1 0 0);
+	--color-gray-25: oklch(0.988 0.002 255);
+	--color-gray-50: oklch(0.975 0.003 255);
+	--color-gray-100: oklch(0.955 0.004 255);
+	--color-gray-150: oklch(0.93 0.005 255);
+	--color-gray-200: oklch(0.9 0.006 255);
+	--color-gray-300: oklch(0.84 0.008 255);
+	--color-gray-400: oklch(0.71 0.01 255);
+	--color-gray-500: oklch(0.58 0.012 255);
+	--color-gray-600: oklch(0.47 0.012 255);
+	--color-gray-700: oklch(0.37 0.011 255);
+	--color-gray-800: oklch(0.28 0.009 255);
+	--color-gray-850: oklch(0.235 0.008 255);
+	--color-gray-900: oklch(0.205 0.007 255);
+	--color-gray-925: oklch(0.185 0.006 255);
+	--color-gray-950: oklch(0.165 0.005 255);
+	--color-gray-1000: oklch(0.14 0.005 255);
+
+	/* Accent: cobalt. Kept away from the status hues on purpose. */
+	--color-cobalt-50: oklch(0.97 0.018 262);
+	--color-cobalt-100: oklch(0.93 0.04 262);
+	--color-cobalt-200: oklch(0.87 0.075 262);
+	--color-cobalt-300: oklch(0.78 0.12 262);
+	--color-cobalt-400: oklch(0.68 0.17 262);
+	--color-cobalt-500: oklch(0.6 0.2 262);
+	--color-cobalt-600: oklch(0.53 0.2 262);
+	--color-cobalt-700: oklch(0.46 0.18 262);
+	--color-cobalt-800: oklch(0.38 0.14 262);
+	--color-cobalt-900: oklch(0.3 0.1 262);
+
+	--radius-xs: 0.1875rem;
+	--radius-sm: 0.3125rem;
+	--radius-md: 0.4375rem;
+	--radius-lg: 0.625rem;
+	--radius-xl: 0.875rem;
+
+	--ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+	--animate-fade-in: fade-in 120ms var(--ease-snappy);
+
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
 }
 
-html,
-body,
-#app {
-  min-height: 100%;
+:root {
+	color-scheme: light;
+
+	--bg: var(--color-gray-25);
+	--surface: var(--color-gray-0);
+	--surface-raised: var(--color-gray-0);
+	--surface-sunken: var(--color-gray-50);
+	--hover: oklch(0.5 0.01 255 / 0.06);
+	--active: oklch(0.5 0.01 255 / 0.1);
+
+	--fg: var(--color-gray-950);
+	--fg-muted: var(--color-gray-600);
+	--fg-subtle: var(--color-gray-500);
+	--fg-faint: var(--color-gray-400);
+
+	--border: var(--color-gray-150);
+	--border-strong: var(--color-gray-200);
+	--input: var(--color-gray-200);
+
+	--accent: var(--color-cobalt-600);
+	--accent-hover: var(--color-cobalt-700);
+	--accent-fg: oklch(1 0 0);
+	--accent-soft: var(--color-cobalt-50);
+	--accent-soft-fg: var(--color-cobalt-700);
+	--ring: oklch(0.6 0.2 262 / 0.45);
+
+	--success: oklch(0.56 0.14 152);
+	--success-soft: oklch(0.96 0.04 152);
+	--success-soft-fg: oklch(0.42 0.11 152);
+	--warning: oklch(0.7 0.15 70);
+	--warning-soft: oklch(0.96 0.05 85);
+	--warning-soft-fg: oklch(0.47 0.11 60);
+	--danger: oklch(0.57 0.21 25);
+	--danger-hover: oklch(0.51 0.2 25);
+	--danger-soft: oklch(0.96 0.025 20);
+	--danger-soft-fg: oklch(0.48 0.18 25);
+
+	--overlay: oklch(0.2 0.01 255 / 0.32);
+	--shadow-popover:
+		0 0 0 1px oklch(0.2 0.01 255 / 0.06), 0 4px 12px -2px oklch(0.2 0.01 255 / 0.1),
+		0 12px 32px -8px oklch(0.2 0.01 255 / 0.12);
 }
 
-body {
-  margin: 0;
+.dark {
+	color-scheme: dark;
+
+	--bg: var(--color-gray-950);
+	--surface: var(--color-gray-925);
+	--surface-raised: var(--color-gray-900);
+	--surface-sunken: var(--color-gray-1000);
+	--hover: oklch(0.9 0.01 255 / 0.06);
+	--active: oklch(0.9 0.01 255 / 0.1);
+
+	--fg: var(--color-gray-50);
+	--fg-muted: var(--color-gray-400);
+	--fg-subtle: var(--color-gray-500);
+	--fg-faint: var(--color-gray-600);
+
+	--border: oklch(0.9 0.01 255 / 0.08);
+	--border-strong: oklch(0.9 0.01 255 / 0.13);
+	--input: oklch(0.9 0.01 255 / 0.12);
+
+	--accent: var(--color-cobalt-500);
+	--accent-hover: var(--color-cobalt-400);
+	--accent-fg: oklch(1 0 0);
+	--accent-soft: oklch(0.6 0.2 262 / 0.16);
+	--accent-soft-fg: var(--color-cobalt-200);
+	--ring: oklch(0.68 0.17 262 / 0.55);
+
+	--success: oklch(0.7 0.15 152);
+	--success-soft: oklch(0.7 0.15 152 / 0.14);
+	--success-soft-fg: oklch(0.82 0.12 152);
+	--warning: oklch(0.8 0.14 80);
+	--warning-soft: oklch(0.8 0.14 80 / 0.14);
+	--warning-soft-fg: oklch(0.87 0.11 85);
+	--danger: oklch(0.65 0.2 25);
+	--danger-hover: oklch(0.7 0.19 25);
+	--danger-soft: oklch(0.65 0.2 25 / 0.15);
+	--danger-soft-fg: oklch(0.8 0.12 25);
+
+	--overlay: oklch(0 0 0 / 0.55);
+	--shadow-popover:
+		0 0 0 1px oklch(0.9 0.01 255 / 0.1), 0 8px 24px -4px oklch(0 0 0 / 0.5);
 }
 
+@theme inline {
+	--color-bg: var(--bg);
+	--color-surface: var(--surface);
+	--color-surface-raised: var(--surface-raised);
+	--color-surface-sunken: var(--surface-sunken);
+	--color-hover: var(--hover);
+	--color-active: var(--active);
+	--color-fg: var(--fg);
+	--color-fg-muted: var(--fg-muted);
+	--color-fg-subtle: var(--fg-subtle);
+	--color-fg-faint: var(--fg-faint);
+	--color-border: var(--border);
+	--color-border-strong: var(--border-strong);
+	--color-input: var(--input);
+	--color-accent: var(--accent);
+	--color-accent-hover: var(--accent-hover);
+	--color-accent-fg: var(--accent-fg);
+	--color-accent-soft: var(--accent-soft);
+	--color-accent-soft-fg: var(--accent-soft-fg);
+	--color-ring: var(--ring);
+	--color-success: var(--success);
+	--color-success-soft: var(--success-soft);
+	--color-success-soft-fg: var(--success-soft-fg);
+	--color-warning: var(--warning);
+	--color-warning-soft: var(--warning-soft);
+	--color-warning-soft-fg: var(--warning-soft-fg);
+	--color-danger: var(--danger);
+	--color-danger-hover: var(--danger-hover);
+	--color-danger-soft: var(--danger-soft);
+	--color-danger-soft-fg: var(--danger-soft-fg);
+	--color-overlay: var(--overlay);
+	--shadow-popover: var(--shadow-popover);
+}
+
+@layer base {
+	*,
+	::before,
+	::after {
+		border-color: var(--border);
+	}
+
+	html,
+	body,
+	#app {
+		height: 100%;
+	}
+
+	body {
+		background: var(--bg);
+		color: var(--fg);
+		font-family: var(--font-sans);
+		font-size: var(--text-sm);
+		line-height: var(--text-sm--line-height);
+		font-feature-settings: "ss01", "cv11";
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background: var(--accent-soft);
+	}
+
+	/* One focus treatment everywhere; components only opt out with outline-none. */
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 1px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after {
+			animation-duration: 0.01ms !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
