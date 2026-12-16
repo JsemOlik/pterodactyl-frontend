@@ -1,6 +1,7 @@
 import type { LinkOptions } from "@tanstack/react-router";
 import type { TFunction } from "i18next";
 import {
+	Boxes,
 	Egg,
 	FolderSymlink,
 	History,
@@ -98,6 +99,12 @@ export const navSections: NavSection[] = [
 				label: (t) => t("nav.adminOverview"),
 				icon: ShieldCheck,
 				exact: true,
+			},
+			{
+				id: "admin.servers",
+				to: "/admin/servers",
+				label: (t) => t("nav.adminServers"),
+				icon: Boxes,
 			},
 			{
 				id: "admin.locations",
