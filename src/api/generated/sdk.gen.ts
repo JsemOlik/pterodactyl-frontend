@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateAllocationsData, CreateAllocationsErrors, CreateAllocationsResponses, CreateApiKeyData, CreateApiKeyErrors, CreateApiKeyResponses, CreateEggData, CreateEggErrors, CreateEggResponses, CreateEggVariableData, CreateEggVariableErrors, CreateEggVariableResponses, CreateLocationData, CreateLocationErrors, CreateLocationResponses, CreateMountData, CreateMountErrors, CreateMountResponses, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyErrors, CreateNodeDeployKeyResponses, CreateNodeErrors, CreateNodeResponses, CreateSshKeyData, CreateSshKeyErrors, CreateSshKeyResponses, CreateTagData, CreateTagErrors, CreateTagResponses, DeleteAllocationData, DeleteAllocationErrors, DeleteAllocationResponses, DeleteAllocationsData, DeleteAllocationsErrors, DeleteAllocationsResponses, DeleteApiKeyData, DeleteApiKeyErrors, DeleteApiKeyResponses, DeleteEggData, DeleteEggErrors, DeleteEggResponses, DeleteEggVariableData, DeleteEggVariableErrors, DeleteEggVariableResponses, DeleteLocationData, DeleteLocationErrors, DeleteLocationResponses, DeleteMountData, DeleteMountErrors, DeleteMountResponses, DeleteNodeData, DeleteNodeErrors, DeleteNodeResponses, DeleteSshKeyData, DeleteSshKeyErrors, DeleteSshKeyResponses, DeleteTagData, DeleteTagErrors, DeleteTagResponses, DisableTwoFactorData, DisableTwoFactorErrors, DisableTwoFactorResponses, EnableTwoFactorData, EnableTwoFactorErrors, EnableTwoFactorResponses, ExportEggData, ExportEggErrors, ExportEggResponses, ForgotPasswordData, ForgotPasswordErrors, ForgotPasswordResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetEggData, GetEggErrors, GetEggResponses, GetLocationData, GetLocationErrors, GetLocationResponses, GetMetaData, GetMetaResponses, GetMountData, GetMountErrors, GetMountResponses, GetNodeConfigurationData, GetNodeConfigurationErrors, GetNodeConfigurationResponses, GetNodeData, GetNodeErrors, GetNodeResponses, GetNodeSystemInformationData, GetNodeSystemInformationErrors, GetNodeSystemInformationResponses, GetOpenApiData, GetOpenApiResponses, ImportCatalogEggData, ImportCatalogEggErrors, ImportCatalogEggResponses, ImportEggData, ImportEggErrors, ImportEggResponses, ListAccountActivityData, ListAccountActivityResponses, ListAllocationIpsData, ListAllocationIpsErrors, ListAllocationIpsResponses, ListAllocationsData, ListAllocationsErrors, ListAllocationsResponses, ListApiKeysData, ListApiKeysResponses, ListEggCatalogData, ListEggCatalogErrors, ListEggCatalogResponses, ListEggsData, ListEggsResponses, ListLocationsData, ListLocationsResponses, ListMountsData, ListMountsResponses, ListNodesData, ListNodesResponses, ListSshKeysData, ListSshKeysResponses, ListTagsData, ListTagsResponses, LoginCheckpointData, LoginCheckpointErrors, LoginCheckpointResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutResponses, RefreshEggCatalogData, RefreshEggCatalogResponses, ReorderEggVariablesData, ReorderEggVariablesErrors, ReorderEggVariablesResponses, ResetNodeTokenData, ResetNodeTokenErrors, ResetNodeTokenResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, SetMountEggsData, SetMountEggsErrors, SetMountEggsResponses, SetMountNodesData, SetMountNodesErrors, SetMountNodesResponses, SetupTwoFactorData, SetupTwoFactorErrors, SetupTwoFactorResponses, UpdateAllocationData, UpdateAllocationErrors, UpdateAllocationResponses, UpdateEggData, UpdateEggErrors, UpdateEggFromImportData, UpdateEggFromImportErrors, UpdateEggFromImportResponses, UpdateEggResponses, UpdateEggVariableData, UpdateEggVariableErrors, UpdateEggVariableResponses, UpdateEmailData, UpdateEmailErrors, UpdateEmailResponses, UpdateLocationData, UpdateLocationErrors, UpdateLocationResponses, UpdateMountData, UpdateMountErrors, UpdateMountResponses, UpdateNodeData, UpdateNodeErrors, UpdateNodeResponses, UpdatePasswordData, UpdatePasswordErrors, UpdatePasswordResponses, UpdateTagData, UpdateTagErrors, UpdateTagResponses } from './types.gen';
+import type { CreateAllocationsData, CreateAllocationsErrors, CreateAllocationsResponses, CreateApiKeyData, CreateApiKeyErrors, CreateApiKeyResponses, CreateEggData, CreateEggErrors, CreateEggResponses, CreateEggVariableData, CreateEggVariableErrors, CreateEggVariableResponses, CreateLocationData, CreateLocationErrors, CreateLocationResponses, CreateMountData, CreateMountErrors, CreateMountResponses, CreateMyServerAllocationData, CreateMyServerAllocationErrors, CreateMyServerAllocationResponses, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyErrors, CreateNodeDeployKeyResponses, CreateNodeErrors, CreateNodeResponses, CreateServerData, CreateServerErrors, CreateServerResponses, CreateSshKeyData, CreateSshKeyErrors, CreateSshKeyResponses, CreateTagData, CreateTagErrors, CreateTagResponses, DeleteAllocationData, DeleteAllocationErrors, DeleteAllocationResponses, DeleteAllocationsData, DeleteAllocationsErrors, DeleteAllocationsResponses, DeleteApiKeyData, DeleteApiKeyErrors, DeleteApiKeyResponses, DeleteEggData, DeleteEggErrors, DeleteEggResponses, DeleteEggVariableData, DeleteEggVariableErrors, DeleteEggVariableResponses, DeleteLocationData, DeleteLocationErrors, DeleteLocationResponses, DeleteMountData, DeleteMountErrors, DeleteMountResponses, DeleteMyServerAllocationData, DeleteMyServerAllocationErrors, DeleteMyServerAllocationResponses, DeleteNodeData, DeleteNodeErrors, DeleteNodeResponses, DeleteServerData, DeleteServerErrors, DeleteServerResponses, DeleteSshKeyData, DeleteSshKeyErrors, DeleteSshKeyResponses, DeleteTagData, DeleteTagErrors, DeleteTagResponses, DisableTwoFactorData, DisableTwoFactorErrors, DisableTwoFactorResponses, EnableTwoFactorData, EnableTwoFactorErrors, EnableTwoFactorResponses, ExportEggData, ExportEggErrors, ExportEggResponses, ForgotPasswordData, ForgotPasswordErrors, ForgotPasswordResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetEggData, GetEggErrors, GetEggResponses, GetLocationData, GetLocationErrors, GetLocationResponses, GetMetaData, GetMetaResponses, GetMountData, GetMountErrors, GetMountResponses, GetMyServerData, GetMyServerErrors, GetMyServerResourcesData, GetMyServerResourcesErrors, GetMyServerResourcesResponses, GetMyServerResponses, GetMyServerStartupData, GetMyServerStartupErrors, GetMyServerStartupResponses, GetMyServerWebsocketData, GetMyServerWebsocketErrors, GetMyServerWebsocketResponses, GetNodeConfigurationData, GetNodeConfigurationErrors, GetNodeConfigurationResponses, GetNodeData, GetNodeErrors, GetNodeResponses, GetNodeSystemInformationData, GetNodeSystemInformationErrors, GetNodeSystemInformationResponses, GetOpenApiData, GetOpenApiResponses, GetServerData, GetServerErrors, GetServerResponses, ImportCatalogEggData, ImportCatalogEggErrors, ImportCatalogEggResponses, ImportEggData, ImportEggErrors, ImportEggResponses, ListAccountActivityData, ListAccountActivityResponses, ListAllocationIpsData, ListAllocationIpsErrors, ListAllocationIpsResponses, ListAllocationsData, ListAllocationsErrors, ListAllocationsResponses, ListApiKeysData, ListApiKeysResponses, ListEggCatalogData, ListEggCatalogErrors, ListEggCatalogResponses, ListEggsData, ListEggsResponses, ListLocationsData, ListLocationsResponses, ListMountsData, ListMountsResponses, ListMyServerAllocationsData, ListMyServerAllocationsErrors, ListMyServerAllocationsResponses, ListMyServersData, ListMyServersResponses, ListNodesData, ListNodesResponses, ListServersData, ListServersResponses, ListSshKeysData, ListSshKeysResponses, ListTagsData, ListTagsResponses, ListUsersData, ListUsersResponses, LoginCheckpointData, LoginCheckpointErrors, LoginCheckpointResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutResponses, RefreshEggCatalogData, RefreshEggCatalogResponses, ReinstallMyServerData, ReinstallMyServerErrors, ReinstallMyServerResponses, ReinstallServerData, ReinstallServerErrors, ReinstallServerResponses, RenameMyServerData, RenameMyServerErrors, RenameMyServerResponses, ReorderEggVariablesData, ReorderEggVariablesErrors, ReorderEggVariablesResponses, ResetNodeTokenData, ResetNodeTokenErrors, ResetNodeTokenResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, SendMyServerCommandData, SendMyServerCommandErrors, SendMyServerCommandResponses, SendMyServerPowerData, SendMyServerPowerErrors, SendMyServerPowerResponses, SetMountEggsData, SetMountEggsErrors, SetMountEggsResponses, SetMountNodesData, SetMountNodesErrors, SetMountNodesResponses, SetupTwoFactorData, SetupTwoFactorErrors, SetupTwoFactorResponses, SuspendServerData, SuspendServerErrors, SuspendServerResponses, UnsuspendServerData, UnsuspendServerErrors, UnsuspendServerResponses, UpdateAllocationData, UpdateAllocationErrors, UpdateAllocationResponses, UpdateEggData, UpdateEggErrors, UpdateEggFromImportData, UpdateEggFromImportErrors, UpdateEggFromImportResponses, UpdateEggResponses, UpdateEggVariableData, UpdateEggVariableErrors, UpdateEggVariableResponses, UpdateEmailData, UpdateEmailErrors, UpdateEmailResponses, UpdateLocationData, UpdateLocationErrors, UpdateLocationResponses, UpdateMountData, UpdateMountErrors, UpdateMountResponses, UpdateMyServerAllocationData, UpdateMyServerAllocationErrors, UpdateMyServerAllocationResponses, UpdateMyServerImageData, UpdateMyServerImageErrors, UpdateMyServerImageResponses, UpdateMyServerVariableData, UpdateMyServerVariableErrors, UpdateMyServerVariableResponses, UpdateNodeData, UpdateNodeErrors, UpdateNodeResponses, UpdatePasswordData, UpdatePasswordErrors, UpdatePasswordResponses, UpdateServerBuildData, UpdateServerBuildErrors, UpdateServerBuildResponses, UpdateServerDetailsData, UpdateServerDetailsErrors, UpdateServerDetailsResponses, UpdateServerStartupData, UpdateServerStartupErrors, UpdateServerStartupResponses, UpdateTagData, UpdateTagErrors, UpdateTagResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -417,6 +417,78 @@ export const getNodeSystemInformation = <ThrowOnError extends boolean = false>(o
  */
 export const resetNodeToken = <ThrowOnError extends boolean = false>(options: Options<ResetNodeTokenData, ThrowOnError>): RequestResult<ResetNodeTokenResponses, ResetNodeTokenErrors, ThrowOnError> => (options.client ?? client).put<ResetNodeTokenResponses, ResetNodeTokenErrors, ThrowOnError>({ url: '/api/v1/admin/nodes/{node}/token', ...options });
 
+export const listServers = <ThrowOnError extends boolean = false>(options?: Options<ListServersData, ThrowOnError>): RequestResult<ListServersResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListServersResponses, unknown, ThrowOnError>({ url: '/api/v1/admin/servers', ...options });
+
+/**
+ * Create a server, then have Wings install it. When Wings can't be reached, nothing is created.
+ */
+export const createServer = <ThrowOnError extends boolean = false>(options: Options<CreateServerData, ThrowOnError>): RequestResult<CreateServerResponses, CreateServerErrors, ThrowOnError> => (options.client ?? client).post<CreateServerResponses, CreateServerErrors, ThrowOnError>({
+    url: '/api/v1/admin/servers',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a server and its files on the node.
+ */
+export const deleteServer = <ThrowOnError extends boolean = false>(options: Options<DeleteServerData, ThrowOnError>): RequestResult<DeleteServerResponses, DeleteServerErrors, ThrowOnError> => (options.client ?? client).delete<DeleteServerResponses, DeleteServerErrors, ThrowOnError>({ url: '/api/v1/admin/servers/{server}', ...options });
+
+export const getServer = <ThrowOnError extends boolean = false>(options: Options<GetServerData, ThrowOnError>): RequestResult<GetServerResponses, GetServerErrors, ThrowOnError> => (options.client ?? client).get<GetServerResponses, GetServerErrors, ThrowOnError>({ url: '/api/v1/admin/servers/{server}', ...options });
+
+/**
+ * Change a server's name, description, external id, or owner.
+ */
+export const updateServerDetails = <ThrowOnError extends boolean = false>(options: Options<UpdateServerDetailsData, ThrowOnError>): RequestResult<UpdateServerDetailsResponses, UpdateServerDetailsErrors, ThrowOnError> => (options.client ?? client).patch<UpdateServerDetailsResponses, UpdateServerDetailsErrors, ThrowOnError>({
+    url: '/api/v1/admin/servers/{server}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Change a server's limits and allocations.
+ */
+export const updateServerBuild = <ThrowOnError extends boolean = false>(options: Options<UpdateServerBuildData, ThrowOnError>): RequestResult<UpdateServerBuildResponses, UpdateServerBuildErrors, ThrowOnError> => (options.client ?? client).put<UpdateServerBuildResponses, UpdateServerBuildErrors, ThrowOnError>({
+    url: '/api/v1/admin/servers/{server}/build',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Run the egg's install script again. The server's files are kept.
+ */
+export const reinstallServer = <ThrowOnError extends boolean = false>(options: Options<ReinstallServerData, ThrowOnError>): RequestResult<ReinstallServerResponses, ReinstallServerErrors, ThrowOnError> => (options.client ?? client).post<ReinstallServerResponses, ReinstallServerErrors, ThrowOnError>({ url: '/api/v1/admin/servers/{server}/reinstall', ...options });
+
+/**
+ * Change a server's egg, startup command, Docker image, or variables.
+ */
+export const updateServerStartup = <ThrowOnError extends boolean = false>(options: Options<UpdateServerStartupData, ThrowOnError>): RequestResult<UpdateServerStartupResponses, UpdateServerStartupErrors, ThrowOnError> => (options.client ?? client).put<UpdateServerStartupResponses, UpdateServerStartupErrors, ThrowOnError>({
+    url: '/api/v1/admin/servers/{server}/startup',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Unsuspend a server.
+ */
+export const unsuspendServer = <ThrowOnError extends boolean = false>(options: Options<UnsuspendServerData, ThrowOnError>): RequestResult<UnsuspendServerResponses, UnsuspendServerErrors, ThrowOnError> => (options.client ?? client).delete<UnsuspendServerResponses, UnsuspendServerErrors, ThrowOnError>({ url: '/api/v1/admin/servers/{server}/suspension', ...options });
+
+/**
+ * Suspend a server: Wings stops it, and its owner and subusers lose access until it's unsuspended.
+ */
+export const suspendServer = <ThrowOnError extends boolean = false>(options: Options<SuspendServerData, ThrowOnError>): RequestResult<SuspendServerResponses, SuspendServerErrors, ThrowOnError> => (options.client ?? client).put<SuspendServerResponses, SuspendServerErrors, ThrowOnError>({ url: '/api/v1/admin/servers/{server}/suspension', ...options });
+
 /**
  * Every tag, alphabetically.
  */
@@ -447,6 +519,8 @@ export const updateTag = <ThrowOnError extends boolean = false>(options: Options
         ...options.headers
     }
 });
+
+export const listUsers = <ThrowOnError extends boolean = false>(options?: Options<ListUsersData, ThrowOnError>): RequestResult<ListUsersResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListUsersResponses, unknown, ThrowOnError>({ url: '/api/v1/admin/users', ...options });
 
 /**
  * Sign in with a username or email address and a password. Users with two-factor authentication enabled must then
@@ -511,3 +585,106 @@ export const getMeta = <ThrowOnError extends boolean = false>(options?: Options<
  * The OpenAPI document for this API.
  */
 export const getOpenApi = <ThrowOnError extends boolean = false>(options?: Options<GetOpenApiData, ThrowOnError>): RequestResult<GetOpenApiResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetOpenApiResponses, unknown, ThrowOnError>({ url: '/api/v1/openapi.json', ...options });
+
+export const listMyServers = <ThrowOnError extends boolean = false>(options?: Options<ListMyServersData, ThrowOnError>): RequestResult<ListMyServersResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListMyServersResponses, unknown, ThrowOnError>({ url: '/api/v1/servers', ...options });
+
+export const getMyServer = <ThrowOnError extends boolean = false>(options: Options<GetMyServerData, ThrowOnError>): RequestResult<GetMyServerResponses, GetMyServerErrors, ThrowOnError> => (options.client ?? client).get<GetMyServerResponses, GetMyServerErrors, ThrowOnError>({ url: '/api/v1/servers/{server}', ...options });
+
+/**
+ * Rename the server, or change its description.
+ */
+export const renameMyServer = <ThrowOnError extends boolean = false>(options: Options<RenameMyServerData, ThrowOnError>): RequestResult<RenameMyServerResponses, RenameMyServerErrors, ThrowOnError> => (options.client ?? client).patch<RenameMyServerResponses, RenameMyServerErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const listMyServerAllocations = <ThrowOnError extends boolean = false>(options: Options<ListMyServerAllocationsData, ThrowOnError>): RequestResult<ListMyServerAllocationsResponses, ListMyServerAllocationsErrors, ThrowOnError> => (options.client ?? client).get<ListMyServerAllocationsResponses, ListMyServerAllocationsErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/allocations', ...options });
+
+/**
+ * Take a free allocation on the server's node and IP, up to the server's allocation limit.
+ */
+export const createMyServerAllocation = <ThrowOnError extends boolean = false>(options: Options<CreateMyServerAllocationData, ThrowOnError>): RequestResult<CreateMyServerAllocationResponses, CreateMyServerAllocationErrors, ThrowOnError> => (options.client ?? client).post<CreateMyServerAllocationResponses, CreateMyServerAllocationErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/allocations', ...options });
+
+/**
+ * Give an allocation back. The primary one can't be.
+ */
+export const deleteMyServerAllocation = <ThrowOnError extends boolean = false>(options: Options<DeleteMyServerAllocationData, ThrowOnError>): RequestResult<DeleteMyServerAllocationResponses, DeleteMyServerAllocationErrors, ThrowOnError> => (options.client ?? client).delete<DeleteMyServerAllocationResponses, DeleteMyServerAllocationErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/allocations/{allocation}', ...options });
+
+/**
+ * Change an allocation's notes, or make it the primary one.
+ */
+export const updateMyServerAllocation = <ThrowOnError extends boolean = false>(options: Options<UpdateMyServerAllocationData, ThrowOnError>): RequestResult<UpdateMyServerAllocationResponses, UpdateMyServerAllocationErrors, ThrowOnError> => (options.client ?? client).patch<UpdateMyServerAllocationResponses, UpdateMyServerAllocationErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/allocations/{allocation}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Type a command into the server's console.
+ */
+export const sendMyServerCommand = <ThrowOnError extends boolean = false>(options: Options<SendMyServerCommandData, ThrowOnError>): RequestResult<SendMyServerCommandResponses, SendMyServerCommandErrors, ThrowOnError> => (options.client ?? client).post<SendMyServerCommandResponses, SendMyServerCommandErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/command',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Switch to another of the egg's Docker images. It applies the next time the server starts.
+ */
+export const updateMyServerImage = <ThrowOnError extends boolean = false>(options: Options<UpdateMyServerImageData, ThrowOnError>): RequestResult<UpdateMyServerImageResponses, UpdateMyServerImageErrors, ThrowOnError> => (options.client ?? client).put<UpdateMyServerImageResponses, UpdateMyServerImageErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/image',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Start, stop, restart, or kill the server. Wings answers before the server has changed state; the websocket
+ * reports the change.
+ */
+export const sendMyServerPower = <ThrowOnError extends boolean = false>(options: Options<SendMyServerPowerData, ThrowOnError>): RequestResult<SendMyServerPowerResponses, SendMyServerPowerErrors, ThrowOnError> => (options.client ?? client).post<SendMyServerPowerResponses, SendMyServerPowerErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/power',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Run the egg's install script again. The server's files are kept, though the script may overwrite some.
+ */
+export const reinstallMyServer = <ThrowOnError extends boolean = false>(options: Options<ReinstallMyServerData, ThrowOnError>): RequestResult<ReinstallMyServerResponses, ReinstallMyServerErrors, ThrowOnError> => (options.client ?? client).post<ReinstallMyServerResponses, ReinstallMyServerErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/reinstall', ...options });
+
+/**
+ * What the server is doing and using, refreshed at most every 20 seconds.
+ */
+export const getMyServerResources = <ThrowOnError extends boolean = false>(options: Options<GetMyServerResourcesData, ThrowOnError>): RequestResult<GetMyServerResourcesResponses, GetMyServerResourcesErrors, ThrowOnError> => (options.client ?? client).get<GetMyServerResourcesResponses, GetMyServerResourcesErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/resources', ...options });
+
+export const getMyServerStartup = <ThrowOnError extends boolean = false>(options: Options<GetMyServerStartupData, ThrowOnError>): RequestResult<GetMyServerStartupResponses, GetMyServerStartupErrors, ThrowOnError> => (options.client ?? client).get<GetMyServerStartupResponses, GetMyServerStartupErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/startup', ...options });
+
+/**
+ * Change one of the server's variables. It applies the next time the server starts.
+ */
+export const updateMyServerVariable = <ThrowOnError extends boolean = false>(options: Options<UpdateMyServerVariableData, ThrowOnError>): RequestResult<UpdateMyServerVariableResponses, UpdateMyServerVariableErrors, ThrowOnError> => (options.client ?? client).put<UpdateMyServerVariableResponses, UpdateMyServerVariableErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/startup/variable',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getMyServerWebsocket = <ThrowOnError extends boolean = false>(options: Options<GetMyServerWebsocketData, ThrowOnError>): RequestResult<GetMyServerWebsocketResponses, GetMyServerWebsocketErrors, ThrowOnError> => (options.client ?? client).get<GetMyServerWebsocketResponses, GetMyServerWebsocketErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/websocket', ...options });

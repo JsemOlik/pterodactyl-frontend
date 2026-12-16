@@ -3,8 +3,8 @@
 import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { createAllocations, createApiKey, createEgg, createEggVariable, createLocation, createMount, createNode, createNodeDeployKey, createSshKey, createTag, deleteAllocation, deleteAllocations, deleteApiKey, deleteEgg, deleteEggVariable, deleteLocation, deleteMount, deleteNode, deleteSshKey, deleteTag, disableTwoFactor, enableTwoFactor, exportEgg, forgotPassword, getAccount, getEgg, getLocation, getMeta, getMount, getNode, getNodeConfiguration, getNodeSystemInformation, getOpenApi, importCatalogEgg, importEgg, listAccountActivity, listAllocationIps, listAllocations, listApiKeys, listEggCatalog, listEggs, listLocations, listMounts, listNodes, listSshKeys, listTags, login, loginCheckpoint, logout, type Options, refreshEggCatalog, reorderEggVariables, resetNodeToken, resetPassword, setMountEggs, setMountNodes, setupTwoFactor, updateAllocation, updateEgg, updateEggFromImport, updateEggVariable, updateEmail, updateLocation, updateMount, updateNode, updatePassword, updateTag } from '../sdk.gen';
-import type { CreateAllocationsData, CreateAllocationsResponse, CreateApiKeyData, CreateApiKeyResponse, CreateEggData, CreateEggResponse, CreateEggVariableData, CreateEggVariableResponse, CreateLocationData, CreateLocationResponse, CreateMountData, CreateMountResponse, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyResponse, CreateNodeResponse, CreateSshKeyData, CreateSshKeyResponse, CreateTagData, CreateTagResponse, DeleteAllocationData, DeleteAllocationResponse, DeleteAllocationsData, DeleteAllocationsResponse, DeleteApiKeyData, DeleteApiKeyResponse, DeleteEggData, DeleteEggResponse, DeleteEggVariableData, DeleteEggVariableResponse, DeleteLocationData, DeleteLocationResponse, DeleteMountData, DeleteMountResponse, DeleteNodeData, DeleteNodeResponse, DeleteSshKeyData, DeleteSshKeyResponse, DeleteTagData, DeleteTagResponse, DisableTwoFactorData, DisableTwoFactorResponse, EnableTwoFactorData, EnableTwoFactorResponse, ExportEggData, ExportEggResponse, ForgotPasswordData, ForgotPasswordResponse, GetAccountData, GetAccountResponse, GetEggData, GetEggResponse, GetLocationData, GetLocationResponse, GetMetaData, GetMetaResponse, GetMountData, GetMountResponse, GetNodeConfigurationData, GetNodeConfigurationResponse, GetNodeData, GetNodeResponse, GetNodeSystemInformationData, GetNodeSystemInformationResponse, GetOpenApiData, ImportCatalogEggData, ImportCatalogEggResponse, ImportEggData, ImportEggResponse, ListAccountActivityData, ListAccountActivityResponse, ListAllocationIpsData, ListAllocationIpsResponse, ListAllocationsData, ListAllocationsResponse, ListApiKeysData, ListApiKeysResponse, ListEggCatalogData, ListEggCatalogResponse, ListEggsData, ListEggsResponse, ListLocationsData, ListLocationsResponse, ListMountsData, ListMountsResponse, ListNodesData, ListNodesResponse, ListSshKeysData, ListSshKeysResponse, ListTagsData, ListTagsResponse, LoginCheckpointData, LoginCheckpointResponse, LoginData, LoginResponse, LogoutData, LogoutResponse, RefreshEggCatalogData, RefreshEggCatalogResponse, ReorderEggVariablesData, ReorderEggVariablesResponse, ResetNodeTokenData, ResetNodeTokenResponse, ResetPasswordData, ResetPasswordResponse, SetMountEggsData, SetMountEggsResponse, SetMountNodesData, SetMountNodesResponse, SetupTwoFactorData, SetupTwoFactorResponse, UpdateAllocationData, UpdateAllocationResponse, UpdateEggData, UpdateEggFromImportData, UpdateEggFromImportResponse, UpdateEggResponse, UpdateEggVariableData, UpdateEggVariableResponse, UpdateEmailData, UpdateEmailResponse, UpdateLocationData, UpdateLocationResponse, UpdateMountData, UpdateMountResponse, UpdateNodeData, UpdateNodeResponse, UpdatePasswordData, UpdatePasswordResponse, UpdateTagData, UpdateTagResponse } from '../types.gen';
+import { createAllocations, createApiKey, createEgg, createEggVariable, createLocation, createMount, createMyServerAllocation, createNode, createNodeDeployKey, createServer, createSshKey, createTag, deleteAllocation, deleteAllocations, deleteApiKey, deleteEgg, deleteEggVariable, deleteLocation, deleteMount, deleteMyServerAllocation, deleteNode, deleteServer, deleteSshKey, deleteTag, disableTwoFactor, enableTwoFactor, exportEgg, forgotPassword, getAccount, getEgg, getLocation, getMeta, getMount, getMyServer, getMyServerResources, getMyServerStartup, getMyServerWebsocket, getNode, getNodeConfiguration, getNodeSystemInformation, getOpenApi, getServer, importCatalogEgg, importEgg, listAccountActivity, listAllocationIps, listAllocations, listApiKeys, listEggCatalog, listEggs, listLocations, listMounts, listMyServerAllocations, listMyServers, listNodes, listServers, listSshKeys, listTags, listUsers, login, loginCheckpoint, logout, type Options, refreshEggCatalog, reinstallMyServer, reinstallServer, renameMyServer, reorderEggVariables, resetNodeToken, resetPassword, sendMyServerCommand, sendMyServerPower, setMountEggs, setMountNodes, setupTwoFactor, suspendServer, unsuspendServer, updateAllocation, updateEgg, updateEggFromImport, updateEggVariable, updateEmail, updateLocation, updateMount, updateMyServerAllocation, updateMyServerImage, updateMyServerVariable, updateNode, updatePassword, updateServerBuild, updateServerDetails, updateServerStartup, updateTag } from '../sdk.gen';
+import type { CreateAllocationsData, CreateAllocationsResponse, CreateApiKeyData, CreateApiKeyResponse, CreateEggData, CreateEggResponse, CreateEggVariableData, CreateEggVariableResponse, CreateLocationData, CreateLocationResponse, CreateMountData, CreateMountResponse, CreateMyServerAllocationData, CreateMyServerAllocationResponse, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyResponse, CreateNodeResponse, CreateServerData, CreateServerResponse, CreateSshKeyData, CreateSshKeyResponse, CreateTagData, CreateTagResponse, DeleteAllocationData, DeleteAllocationResponse, DeleteAllocationsData, DeleteAllocationsResponse, DeleteApiKeyData, DeleteApiKeyResponse, DeleteEggData, DeleteEggResponse, DeleteEggVariableData, DeleteEggVariableResponse, DeleteLocationData, DeleteLocationResponse, DeleteMountData, DeleteMountResponse, DeleteMyServerAllocationData, DeleteMyServerAllocationResponse, DeleteNodeData, DeleteNodeResponse, DeleteServerData, DeleteServerResponse, DeleteSshKeyData, DeleteSshKeyResponse, DeleteTagData, DeleteTagResponse, DisableTwoFactorData, DisableTwoFactorResponse, EnableTwoFactorData, EnableTwoFactorResponse, ExportEggData, ExportEggResponse, ForgotPasswordData, ForgotPasswordResponse, GetAccountData, GetAccountResponse, GetEggData, GetEggResponse, GetLocationData, GetLocationResponse, GetMetaData, GetMetaResponse, GetMountData, GetMountResponse, GetMyServerData, GetMyServerResourcesData, GetMyServerResourcesResponse, GetMyServerResponse, GetMyServerStartupData, GetMyServerStartupResponse, GetMyServerWebsocketData, GetMyServerWebsocketResponse, GetNodeConfigurationData, GetNodeConfigurationResponse, GetNodeData, GetNodeResponse, GetNodeSystemInformationData, GetNodeSystemInformationResponse, GetOpenApiData, GetServerData, GetServerResponse, ImportCatalogEggData, ImportCatalogEggResponse, ImportEggData, ImportEggResponse, ListAccountActivityData, ListAccountActivityResponse, ListAllocationIpsData, ListAllocationIpsResponse, ListAllocationsData, ListAllocationsResponse, ListApiKeysData, ListApiKeysResponse, ListEggCatalogData, ListEggCatalogResponse, ListEggsData, ListEggsResponse, ListLocationsData, ListLocationsResponse, ListMountsData, ListMountsResponse, ListMyServerAllocationsData, ListMyServerAllocationsResponse, ListMyServersData, ListMyServersResponse, ListNodesData, ListNodesResponse, ListServersData, ListServersResponse, ListSshKeysData, ListSshKeysResponse, ListTagsData, ListTagsResponse, ListUsersData, ListUsersResponse, LoginCheckpointData, LoginCheckpointResponse, LoginData, LoginResponse, LogoutData, LogoutResponse, RefreshEggCatalogData, RefreshEggCatalogResponse, ReinstallMyServerData, ReinstallMyServerResponse, ReinstallServerData, ReinstallServerResponse, RenameMyServerData, RenameMyServerResponse, ReorderEggVariablesData, ReorderEggVariablesResponse, ResetNodeTokenData, ResetNodeTokenResponse, ResetPasswordData, ResetPasswordResponse, SendMyServerCommandData, SendMyServerCommandResponse, SendMyServerPowerData, SendMyServerPowerResponse, SetMountEggsData, SetMountEggsResponse, SetMountNodesData, SetMountNodesResponse, SetupTwoFactorData, SetupTwoFactorResponse, SuspendServerData, SuspendServerResponse, UnsuspendServerData, UnsuspendServerResponse, UpdateAllocationData, UpdateAllocationResponse, UpdateEggData, UpdateEggFromImportData, UpdateEggFromImportResponse, UpdateEggResponse, UpdateEggVariableData, UpdateEggVariableResponse, UpdateEmailData, UpdateEmailResponse, UpdateLocationData, UpdateLocationResponse, UpdateMountData, UpdateMountResponse, UpdateMyServerAllocationData, UpdateMyServerAllocationResponse, UpdateMyServerImageData, UpdateMyServerImageResponse, UpdateMyServerVariableData, UpdateMyServerVariableResponse, UpdateNodeData, UpdateNodeResponse, UpdatePasswordData, UpdatePasswordResponse, UpdateServerBuildData, UpdateServerBuildResponse, UpdateServerDetailsData, UpdateServerDetailsResponse, UpdateServerStartupData, UpdateServerStartupResponse, UpdateTagData, UpdateTagResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -1138,6 +1138,199 @@ export const resetNodeTokenMutation = (options?: Partial<Options<ResetNodeTokenD
     return mutationOptions;
 };
 
+export const listServersQueryKey = (options?: Options<ListServersData>) => createQueryKey('listServers', options);
+
+export const listServersOptions = (options?: Options<ListServersData>) => queryOptions<ListServersResponse, DefaultError, ListServersResponse, ReturnType<typeof listServersQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listServers({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listServersQueryKey(options)
+});
+
+export const listServersInfiniteQueryKey = (options?: Options<ListServersData>): QueryKey<Options<ListServersData>> => createQueryKey('listServers', options, true);
+
+export const listServersInfiniteOptions = (options?: Options<ListServersData>) => {
+    const opts = infiniteQueryOptions<ListServersResponse, DefaultError, InfiniteData<ListServersResponse>, QueryKey<Options<ListServersData>>, number | Pick<QueryKey<Options<ListServersData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListServersData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await listServers({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listServersInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Create a server, then have Wings install it. When Wings can't be reached, nothing is created.
+ */
+export const createServerMutation = (options?: Partial<Options<CreateServerData>>): UseMutationOptions<CreateServerResponse, DefaultError, Options<CreateServerData>> => {
+    const mutationOptions: UseMutationOptions<CreateServerResponse, DefaultError, Options<CreateServerData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createServer({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete a server and its files on the node.
+ */
+export const deleteServerMutation = (options?: Partial<Options<DeleteServerData>>): UseMutationOptions<DeleteServerResponse, DefaultError, Options<DeleteServerData>> => {
+    const mutationOptions: UseMutationOptions<DeleteServerResponse, DefaultError, Options<DeleteServerData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteServer({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getServerQueryKey = (options: Options<GetServerData>) => createQueryKey('getServer', options);
+
+export const getServerOptions = (options: Options<GetServerData>) => queryOptions<GetServerResponse, DefaultError, GetServerResponse, ReturnType<typeof getServerQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getServer({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getServerQueryKey(options)
+});
+
+/**
+ * Change a server's name, description, external id, or owner.
+ */
+export const updateServerDetailsMutation = (options?: Partial<Options<UpdateServerDetailsData>>): UseMutationOptions<UpdateServerDetailsResponse, DefaultError, Options<UpdateServerDetailsData>> => {
+    const mutationOptions: UseMutationOptions<UpdateServerDetailsResponse, DefaultError, Options<UpdateServerDetailsData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateServerDetails({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Change a server's limits and allocations.
+ */
+export const updateServerBuildMutation = (options?: Partial<Options<UpdateServerBuildData>>): UseMutationOptions<UpdateServerBuildResponse, DefaultError, Options<UpdateServerBuildData>> => {
+    const mutationOptions: UseMutationOptions<UpdateServerBuildResponse, DefaultError, Options<UpdateServerBuildData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateServerBuild({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Run the egg's install script again. The server's files are kept.
+ */
+export const reinstallServerMutation = (options?: Partial<Options<ReinstallServerData>>): UseMutationOptions<ReinstallServerResponse, DefaultError, Options<ReinstallServerData>> => {
+    const mutationOptions: UseMutationOptions<ReinstallServerResponse, DefaultError, Options<ReinstallServerData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await reinstallServer({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Change a server's egg, startup command, Docker image, or variables.
+ */
+export const updateServerStartupMutation = (options?: Partial<Options<UpdateServerStartupData>>): UseMutationOptions<UpdateServerStartupResponse, DefaultError, Options<UpdateServerStartupData>> => {
+    const mutationOptions: UseMutationOptions<UpdateServerStartupResponse, DefaultError, Options<UpdateServerStartupData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateServerStartup({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Unsuspend a server.
+ */
+export const unsuspendServerMutation = (options?: Partial<Options<UnsuspendServerData>>): UseMutationOptions<UnsuspendServerResponse, DefaultError, Options<UnsuspendServerData>> => {
+    const mutationOptions: UseMutationOptions<UnsuspendServerResponse, DefaultError, Options<UnsuspendServerData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await unsuspendServer({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Suspend a server: Wings stops it, and its owner and subusers lose access until it's unsuspended.
+ */
+export const suspendServerMutation = (options?: Partial<Options<SuspendServerData>>): UseMutationOptions<SuspendServerResponse, DefaultError, Options<SuspendServerData>> => {
+    const mutationOptions: UseMutationOptions<SuspendServerResponse, DefaultError, Options<SuspendServerData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await suspendServer({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
 export const listTagsQueryKey = (options?: Options<ListTagsData>) => createQueryKey('listTags', options);
 
 /**
@@ -1202,6 +1395,48 @@ export const updateTagMutation = (options?: Partial<Options<UpdateTagData>>): Us
         }
     };
     return mutationOptions;
+};
+
+export const listUsersQueryKey = (options?: Options<ListUsersData>) => createQueryKey('listUsers', options);
+
+export const listUsersOptions = (options?: Options<ListUsersData>) => queryOptions<ListUsersResponse, DefaultError, ListUsersResponse, ReturnType<typeof listUsersQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listUsers({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listUsersQueryKey(options)
+});
+
+export const listUsersInfiniteQueryKey = (options?: Options<ListUsersData>): QueryKey<Options<ListUsersData>> => createQueryKey('listUsers', options, true);
+
+export const listUsersInfiniteOptions = (options?: Options<ListUsersData>) => {
+    const opts = infiniteQueryOptions<ListUsersResponse, DefaultError, InfiniteData<ListUsersResponse>, QueryKey<Options<ListUsersData>>, number | Pick<QueryKey<Options<ListUsersData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListUsersData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await listUsers({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listUsersInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
 };
 
 /**
@@ -1324,4 +1559,278 @@ export const getOpenApiOptions = (options?: Options<GetOpenApiData>) => queryOpt
         return data;
     },
     queryKey: getOpenApiQueryKey(options)
+});
+
+export const listMyServersQueryKey = (options?: Options<ListMyServersData>) => createQueryKey('listMyServers', options);
+
+export const listMyServersOptions = (options?: Options<ListMyServersData>) => queryOptions<ListMyServersResponse, DefaultError, ListMyServersResponse, ReturnType<typeof listMyServersQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listMyServers({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listMyServersQueryKey(options)
+});
+
+export const listMyServersInfiniteQueryKey = (options?: Options<ListMyServersData>): QueryKey<Options<ListMyServersData>> => createQueryKey('listMyServers', options, true);
+
+export const listMyServersInfiniteOptions = (options?: Options<ListMyServersData>) => {
+    const opts = infiniteQueryOptions<ListMyServersResponse, DefaultError, InfiniteData<ListMyServersResponse>, QueryKey<Options<ListMyServersData>>, number | Pick<QueryKey<Options<ListMyServersData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListMyServersData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await listMyServers({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listMyServersInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+export const getMyServerQueryKey = (options: Options<GetMyServerData>) => createQueryKey('getMyServer', options);
+
+export const getMyServerOptions = (options: Options<GetMyServerData>) => queryOptions<GetMyServerResponse, DefaultError, GetMyServerResponse, ReturnType<typeof getMyServerQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getMyServer({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getMyServerQueryKey(options)
+});
+
+/**
+ * Rename the server, or change its description.
+ */
+export const renameMyServerMutation = (options?: Partial<Options<RenameMyServerData>>): UseMutationOptions<RenameMyServerResponse, DefaultError, Options<RenameMyServerData>> => {
+    const mutationOptions: UseMutationOptions<RenameMyServerResponse, DefaultError, Options<RenameMyServerData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await renameMyServer({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listMyServerAllocationsQueryKey = (options: Options<ListMyServerAllocationsData>) => createQueryKey('listMyServerAllocations', options);
+
+export const listMyServerAllocationsOptions = (options: Options<ListMyServerAllocationsData>) => queryOptions<ListMyServerAllocationsResponse, DefaultError, ListMyServerAllocationsResponse, ReturnType<typeof listMyServerAllocationsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listMyServerAllocations({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listMyServerAllocationsQueryKey(options)
+});
+
+/**
+ * Take a free allocation on the server's node and IP, up to the server's allocation limit.
+ */
+export const createMyServerAllocationMutation = (options?: Partial<Options<CreateMyServerAllocationData>>): UseMutationOptions<CreateMyServerAllocationResponse, DefaultError, Options<CreateMyServerAllocationData>> => {
+    const mutationOptions: UseMutationOptions<CreateMyServerAllocationResponse, DefaultError, Options<CreateMyServerAllocationData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createMyServerAllocation({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Give an allocation back. The primary one can't be.
+ */
+export const deleteMyServerAllocationMutation = (options?: Partial<Options<DeleteMyServerAllocationData>>): UseMutationOptions<DeleteMyServerAllocationResponse, DefaultError, Options<DeleteMyServerAllocationData>> => {
+    const mutationOptions: UseMutationOptions<DeleteMyServerAllocationResponse, DefaultError, Options<DeleteMyServerAllocationData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteMyServerAllocation({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Change an allocation's notes, or make it the primary one.
+ */
+export const updateMyServerAllocationMutation = (options?: Partial<Options<UpdateMyServerAllocationData>>): UseMutationOptions<UpdateMyServerAllocationResponse, DefaultError, Options<UpdateMyServerAllocationData>> => {
+    const mutationOptions: UseMutationOptions<UpdateMyServerAllocationResponse, DefaultError, Options<UpdateMyServerAllocationData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateMyServerAllocation({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Type a command into the server's console.
+ */
+export const sendMyServerCommandMutation = (options?: Partial<Options<SendMyServerCommandData>>): UseMutationOptions<SendMyServerCommandResponse, DefaultError, Options<SendMyServerCommandData>> => {
+    const mutationOptions: UseMutationOptions<SendMyServerCommandResponse, DefaultError, Options<SendMyServerCommandData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await sendMyServerCommand({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Switch to another of the egg's Docker images. It applies the next time the server starts.
+ */
+export const updateMyServerImageMutation = (options?: Partial<Options<UpdateMyServerImageData>>): UseMutationOptions<UpdateMyServerImageResponse, DefaultError, Options<UpdateMyServerImageData>> => {
+    const mutationOptions: UseMutationOptions<UpdateMyServerImageResponse, DefaultError, Options<UpdateMyServerImageData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateMyServerImage({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Start, stop, restart, or kill the server. Wings answers before the server has changed state; the websocket
+ * reports the change.
+ */
+export const sendMyServerPowerMutation = (options?: Partial<Options<SendMyServerPowerData>>): UseMutationOptions<SendMyServerPowerResponse, DefaultError, Options<SendMyServerPowerData>> => {
+    const mutationOptions: UseMutationOptions<SendMyServerPowerResponse, DefaultError, Options<SendMyServerPowerData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await sendMyServerPower({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Run the egg's install script again. The server's files are kept, though the script may overwrite some.
+ */
+export const reinstallMyServerMutation = (options?: Partial<Options<ReinstallMyServerData>>): UseMutationOptions<ReinstallMyServerResponse, DefaultError, Options<ReinstallMyServerData>> => {
+    const mutationOptions: UseMutationOptions<ReinstallMyServerResponse, DefaultError, Options<ReinstallMyServerData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await reinstallMyServer({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getMyServerResourcesQueryKey = (options: Options<GetMyServerResourcesData>) => createQueryKey('getMyServerResources', options);
+
+/**
+ * What the server is doing and using, refreshed at most every 20 seconds.
+ */
+export const getMyServerResourcesOptions = (options: Options<GetMyServerResourcesData>) => queryOptions<GetMyServerResourcesResponse, DefaultError, GetMyServerResourcesResponse, ReturnType<typeof getMyServerResourcesQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getMyServerResources({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getMyServerResourcesQueryKey(options)
+});
+
+export const getMyServerStartupQueryKey = (options: Options<GetMyServerStartupData>) => createQueryKey('getMyServerStartup', options);
+
+export const getMyServerStartupOptions = (options: Options<GetMyServerStartupData>) => queryOptions<GetMyServerStartupResponse, DefaultError, GetMyServerStartupResponse, ReturnType<typeof getMyServerStartupQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getMyServerStartup({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getMyServerStartupQueryKey(options)
+});
+
+/**
+ * Change one of the server's variables. It applies the next time the server starts.
+ */
+export const updateMyServerVariableMutation = (options?: Partial<Options<UpdateMyServerVariableData>>): UseMutationOptions<UpdateMyServerVariableResponse, DefaultError, Options<UpdateMyServerVariableData>> => {
+    const mutationOptions: UseMutationOptions<UpdateMyServerVariableResponse, DefaultError, Options<UpdateMyServerVariableData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateMyServerVariable({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getMyServerWebsocketQueryKey = (options: Options<GetMyServerWebsocketData>) => createQueryKey('getMyServerWebsocket', options);
+
+export const getMyServerWebsocketOptions = (options: Options<GetMyServerWebsocketData>) => queryOptions<GetMyServerWebsocketResponse, DefaultError, GetMyServerWebsocketResponse, ReturnType<typeof getMyServerWebsocketQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getMyServerWebsocket({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getMyServerWebsocketQueryKey(options)
 });
