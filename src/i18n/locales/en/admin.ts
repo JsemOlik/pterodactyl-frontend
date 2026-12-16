@@ -487,8 +487,9 @@ export const admin = {
 		oomKiller: "Stop the server when it runs out of memory",
 		oomKillerHint:
 			"Off lets the server go over its memory limit until the node runs short.",
-		allocation_limit: "Extra ports",
-		allocation_limitHint: "How many ports the owner can add themselves.",
+		allocation_limit: "Port limit",
+		allocation_limitHint:
+			"The most ports the owner can have, counting the primary one. 0 stops them adding any.",
 		database_limit: "Databases",
 		backup_limit: "Backups",
 		install: "Install",
