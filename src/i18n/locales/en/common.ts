@@ -1,6 +1,7 @@
 import { account } from "./account";
 import { admin } from "./admin";
 import { auth } from "./auth";
+import { server } from "./server";
 
 // Shell and shared strings. Keys are grouped by where they appear.
 export const common = {
@@ -58,8 +59,16 @@ export const common = {
 		emptyTitle: "No servers yet",
 		emptyBody:
 			"When an administrator creates a server for you, or you are added as a subuser, it will show up here.",
-		emptyAdmin: "Create a server",
+		emptyAllBody: "No servers exist yet. Create one from the admin area.",
+		noResults: "No servers match.",
+		unavailable: "Unavailable",
+		scope: "Which servers to show",
+		scopes: {
+			mine: "Mine",
+			all: "All servers",
+		},
 	},
+	server,
 	account,
 	admin,
 	placeholder: {

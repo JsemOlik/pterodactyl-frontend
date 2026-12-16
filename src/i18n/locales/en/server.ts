@@ -1,0 +1,127 @@
+/** A single server's pages, as its owner (or a subuser) sees them. */
+export const server = {
+	back: "Servers",
+	tabs: {
+		console: "Console",
+		startup: "Startup",
+		network: "Network",
+		settings: "Settings",
+	},
+	state: {
+		running: "Running",
+		starting: "Starting",
+		stopping: "Stopping",
+		offline: "Offline",
+		unknown: "Connecting",
+	},
+	power: {
+		start: "Start",
+		restart: "Restart",
+		stop: "Stop",
+		kill: "Kill",
+	},
+	notice: {
+		installing: {
+			badge: "Installing",
+			title: "This server is being installed",
+			body: "Most of its pages open once the install finishes.",
+		},
+		install_failed: {
+			badge: "Install failed",
+			title: "This server's install failed",
+			body: "Ask an administrator to look at the install log and reinstall it.",
+		},
+		reinstall_failed: {
+			badge: "Reinstall failed",
+			title: "This server's reinstall failed",
+			body: "Ask an administrator to look at the install log, or try reinstalling again.",
+		},
+		suspended: {
+			badge: "Suspended",
+			title: "This server is suspended",
+			body: "It can't be started or changed until an administrator unsuspends it.",
+		},
+		restoring_backup: {
+			badge: "Restoring",
+			title: "A backup is being restored",
+			body: "The server is available again once the restore finishes.",
+		},
+		maintenance: {
+			badge: "Maintenance",
+			title: "This server's node is under maintenance",
+			body: "The server can't be managed until the maintenance is over.",
+		},
+	},
+	console: {
+		output: "Console output",
+		command: "Command",
+		commandPlaceholder: "Type a command…",
+		commandOffline: "Start the server to send commands",
+		connecting: "Connecting to the server…",
+		reconnecting: "Lost the connection to the server. Reconnecting…",
+		failed: "Couldn't connect to the server.",
+		failedBecause: "Couldn't connect to the server: {{error}}",
+	},
+	stats: {
+		uptime: "Uptime",
+		cpu: "CPU",
+		memory: "Memory",
+		disk: "Disk",
+		network: "Network",
+		unlimited: "Unlimited",
+	},
+	startup: {
+		command: "Startup command",
+		commandBody:
+			"What runs when the server starts, with its variables filled in.",
+		image: "Docker image",
+		imageHint:
+			"The runtime the server starts in. Takes effect on the next start.",
+		imageFixed:
+			"An administrator chose this image, so it can't be changed here.",
+		imageOnly: "This server's egg comes with only this image.",
+		imageSaved: "Docker image changed. Restart the server to use it.",
+		variables: "Variables",
+		variablesBody:
+			"Settings the server's egg reads when it starts. Each saves when you leave the field.",
+		noVariables: "This server has no variables.",
+		readOnly: "Read-only",
+		variableSaved: "{{name}} saved.",
+	},
+	network: {
+		title: "Ports",
+		body: "The ports this server listens on. Players connect to the primary one.",
+		usage: "{{used}} of {{limit}} ports in use",
+		add: "Add port",
+		added: "Port added.",
+		primary: "Primary",
+		makePrimary: "Make primary",
+		madePrimary: "{{address}} is now the primary port.",
+		remove: "Remove",
+		removed: "Port removed.",
+		removeTitle: "Remove {{address}}?",
+		removeBody: "The server stops listening on it the next time it starts.",
+		notesFor: "Notes for {{address}}",
+		notesPlaceholder: "Add a note",
+		notesSaved: "Notes saved.",
+	},
+	settings: {
+		details: "Details",
+		detailsBody: "What the server is called on your server list.",
+		name: "Name",
+		description: "Description",
+		renamed: "Server renamed.",
+		sftp: "SFTP",
+		sftpBody: "Connect an SFTP client to manage the server's files.",
+		sftpAddress: "Address",
+		sftpUsername: "Username",
+		sftpPassword: "Your password is the one you sign in to the panel with.",
+		reinstall: "Reinstall server",
+		reinstallBody:
+			"Stops the server and runs its install script again. Files are kept, but the script may overwrite some.",
+		reinstallConfirmTitle: "Reinstall this server?",
+		reinstallConfirmBody:
+			"The server stops, and the install script runs again. Some files may be overwritten.",
+		reinstalling: "Reinstalling. The server is back once the install finishes.",
+	},
+};

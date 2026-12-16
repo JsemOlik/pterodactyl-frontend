@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { getServerOptions } from "#/api/generated/@tanstack/react-query.gen";
 import { ServerStatusBadge } from "#/components/admin/server-status";
 import { Page, PageHeader } from "#/components/shell/page";
-import { cn } from "#/lib/utils";
+import { TabNav, tabLinkClass } from "#/components/shell/tab-nav";
 
 export const Route = createFileRoute("/_app/admin/servers/$serverId")({
 	params: {
@@ -56,23 +56,19 @@ function ServerLayout() {
 				}
 				description={`${server.egg.name} · ${server.node.name} · ${server.owner.username}`}
 			/>
-			<nav className="flex items-center gap-1 overflow-x-auto border-b border-border">
+			<TabNav>
 				{tabs.map((tab) => (
 					<Link
 						key={tab.to}
 						to={tab.to}
 						params={{ serverId: server.id }}
 						activeOptions={{ exact: "exact" in tab }}
-						className={cn(
-							"-mb-px inline-flex h-9 items-center border-b-2 border-transparent px-2 text-sm whitespace-nowrap text-fg-muted outline-none hover:text-fg",
-							"focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-ring",
-							"data-[status=active]:border-fg data-[status=active]:text-fg",
-						)}
+						className={tabLinkClass}
 					>
 						{t(`admin.server.tabs.${tab.label}`)}
 					</Link>
 				))}
-			</nav>
+			</TabNav>
 			<Outlet />
 		</Page>
 	);
