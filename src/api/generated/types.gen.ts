@@ -105,8 +105,31 @@ export type Checkpoint = {
     recovery_code?: string | null;
 };
 
+export type ChmodFiles = {
+    files: Array<FileMode>;
+    /**
+     * The directory the files are in (default `/`).
+     */
+    root?: string | null;
+};
+
 export type CommandInput = {
     command: string;
+};
+
+export type CopyFile = {
+    /**
+     * The file to copy. The copy goes next to it, named like `name copy.ext`.
+     */
+    location: string;
+};
+
+export type CreateFolder = {
+    name: string;
+    /**
+     * The directory to create it in (default `/`).
+     */
+    root?: string | null;
 };
 
 export type CreatedAllocations = {
@@ -298,10 +321,71 @@ export type EnableTwoFactor = {
     password: string;
 };
 
+export type ExtractArchive = {
+    /**
+     * The archive's name.
+     */
+    file: string;
+    /**
+     * The directory the archive is in, and where it's extracted (default `/`).
+     */
+    root?: string | null;
+};
+
 export type FeatureLimits = {
     allocations: number;
     backups: number;
     databases: number;
+};
+
+export type FileMode = {
+    file: string;
+    /**
+     * The permission bits in octal, like `644` or `0755`.
+     */
+    mode: string;
+};
+
+/**
+ * A file or directory, as Wings describes it.
+ */
+export type FileObject = {
+    /**
+     * When the file was created (RFC 3339).
+     */
+    created: string;
+    directory: boolean;
+    file: boolean;
+    mime: string;
+    /**
+     * The mode as `ls -l` shows it, like `-rw-r--r--`.
+     */
+    mode: string;
+    /**
+     * The permission bits in octal, like `644`.
+     */
+    mode_bits: string;
+    /**
+     * When the file was last changed (RFC 3339).
+     */
+    modified: string;
+    name: string;
+    /**
+     * The size in bytes.
+     */
+    size: number;
+    symlink: boolean;
+};
+
+/**
+ * Files in one directory.
+ */
+export type FileSelection = {
+    files: Array<string>;
+    /**
+     * The directory the files are in (default `/`).
+     */
+    root?: string | null;
 };
 
 export type ForgotPassword = {
@@ -881,6 +965,26 @@ export type PrimaryAllocation = {
     port: number;
 };
 
+export type PullFile = {
+    /**
+     * Where to put it (default `/`).
+     */
+    directory?: string | null;
+    /**
+     * The name to save it as. Without one, Wings takes it from the URL, or from the response when `use_header` is set.
+     */
+    filename?: string | null;
+    /**
+     * Wait for the download to finish before answering.
+     */
+    foreground?: boolean;
+    /**
+     * What to download. Wings refuses addresses on private networks.
+     */
+    url: string;
+    use_header?: boolean;
+};
+
 export type RecoveryCodes = {
     /**
      * Shown once. Each code signs the user in a single time if they lose their authenticator.
@@ -894,6 +998,19 @@ export type Rename = {
      */
     description?: string | null;
     name: string;
+};
+
+export type RenameFile = {
+    from: string;
+    to: string;
+};
+
+export type RenameFiles = {
+    files: Array<RenameFile>;
+    /**
+     * The directory `from` and `to` are relative to (default `/`).
+     */
+    root?: string | null;
 };
 
 export type ResetPassword = {
@@ -1065,6 +1182,13 @@ export type Sftp = {
 };
 
 export type Signal = 'start' | 'stop' | 'restart' | 'kill';
+
+/**
+ * A URL the browser uses with Wings directly. It works once, within fifteen minutes.
+ */
+export type SignedUrl = {
+    url: string;
+};
 
 export type SshKeyResource = {
     created_at: string;
@@ -3153,6 +3277,42 @@ export type RenameMyServerResponses = {
 
 export type RenameMyServerResponse = RenameMyServerResponses[keyof RenameMyServerResponses];
 
+export type ListMyServerActivityData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: {
+        /**
+         * Page number, from 1
+         */
+        page?: number;
+        /**
+         * Entries per page, 1 to 100 (default 25)
+         */
+        per_page?: number;
+        /**
+         * Only entries with exactly this event
+         */
+        event?: string;
+    };
+    url: '/api/v1/servers/{server}/activity';
+};
+
+export type ListMyServerActivityErrors = {
+    403: unknown;
+    404: unknown;
+};
+
+export type ListMyServerActivityResponses = {
+    200: PageActivityResource;
+};
+
+export type ListMyServerActivityResponse = ListMyServerActivityResponses[keyof ListMyServerActivityResponses];
+
 export type ListMyServerAllocationsData = {
     body?: never;
     path: {
@@ -3282,6 +3442,379 @@ export type SendMyServerCommandResponses = {
 };
 
 export type SendMyServerCommandResponse = SendMyServerCommandResponses[keyof SendMyServerCommandResponses];
+
+export type ChmodMyServerFilesData = {
+    body: ChmodFiles;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/files/chmod';
+};
+
+export type ChmodMyServerFilesErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type ChmodMyServerFilesResponses = {
+    204: void;
+};
+
+export type ChmodMyServerFilesResponse = ChmodMyServerFilesResponses[keyof ChmodMyServerFilesResponses];
+
+export type CompressMyServerFilesData = {
+    body: FileSelection;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/files/compress';
+};
+
+export type CompressMyServerFilesErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The server is busy, or out of disk space
+     */
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type CompressMyServerFilesResponses = {
+    /**
+     * The new archive
+     */
+    200: FileObject;
+};
+
+export type CompressMyServerFilesResponse = CompressMyServerFilesResponses[keyof CompressMyServerFilesResponses];
+
+export type GetMyServerFileContentsData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query: {
+        /**
+         * The file to read
+         */
+        file: string;
+    };
+    url: '/api/v1/servers/{server}/files/contents';
+};
+
+export type GetMyServerFileContentsErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    /**
+     * The file is larger than the editor opens (4 MiB)
+     */
+    413: unknown;
+    /**
+     * The path is a directory, or isn't a regular file
+     */
+    422: unknown;
+    502: unknown;
+};
+
+export type GetMyServerFileContentsResponses = {
+    200: string;
+};
+
+export type GetMyServerFileContentsResponse = GetMyServerFileContentsResponses[keyof GetMyServerFileContentsResponses];
+
+export type CopyMyServerFileData = {
+    body: CopyFile;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/files/copy';
+};
+
+export type CopyMyServerFileErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type CopyMyServerFileResponses = {
+    204: void;
+};
+
+export type CopyMyServerFileResponse = CopyMyServerFileResponses[keyof CopyMyServerFileResponses];
+
+export type CreateMyServerFolderData = {
+    body: CreateFolder;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/files/create-folder';
+};
+
+export type CreateMyServerFolderErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type CreateMyServerFolderResponses = {
+    204: void;
+};
+
+export type CreateMyServerFolderResponse = CreateMyServerFolderResponses[keyof CreateMyServerFolderResponses];
+
+export type DecompressMyServerFileData = {
+    body: ExtractArchive;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/files/decompress';
+};
+
+export type DecompressMyServerFileErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type DecompressMyServerFileResponses = {
+    204: void;
+};
+
+export type DecompressMyServerFileResponse = DecompressMyServerFileResponses[keyof DecompressMyServerFileResponses];
+
+export type DeleteMyServerFilesData = {
+    body: FileSelection;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/files/delete';
+};
+
+export type DeleteMyServerFilesErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type DeleteMyServerFilesResponses = {
+    204: void;
+};
+
+export type DeleteMyServerFilesResponse = DeleteMyServerFilesResponses[keyof DeleteMyServerFilesResponses];
+
+export type GetMyServerFileDownloadData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query: {
+        /**
+         * The file to download
+         */
+        file: string;
+    };
+    url: '/api/v1/servers/{server}/files/download';
+};
+
+export type GetMyServerFileDownloadErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type GetMyServerFileDownloadResponses = {
+    200: SignedUrl;
+};
+
+export type GetMyServerFileDownloadResponse = GetMyServerFileDownloadResponses[keyof GetMyServerFileDownloadResponses];
+
+export type ListMyServerFilesData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: {
+        /**
+         * The directory to list (default `/`)
+         */
+        directory?: string;
+    };
+    url: '/api/v1/servers/{server}/files/list';
+};
+
+export type ListMyServerFilesErrors = {
+    403: unknown;
+    /**
+     * No such server, or no such directory
+     */
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type ListMyServerFilesResponses = {
+    200: Array<FileObject>;
+};
+
+export type ListMyServerFilesResponse = ListMyServerFilesResponses[keyof ListMyServerFilesResponses];
+
+export type PullMyServerFileData = {
+    body: PullFile;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/files/pull';
+};
+
+export type PullMyServerFileErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+    /**
+     * Five pulls per ten minutes
+     */
+    429: unknown;
+    502: unknown;
+};
+
+export type PullMyServerFileResponses = {
+    204: void;
+};
+
+export type PullMyServerFileResponse = PullMyServerFileResponses[keyof PullMyServerFileResponses];
+
+export type RenameMyServerFilesData = {
+    body: RenameFiles;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/files/rename';
+};
+
+export type RenameMyServerFilesErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type RenameMyServerFilesResponses = {
+    204: void;
+};
+
+export type RenameMyServerFilesResponse = RenameMyServerFilesResponses[keyof RenameMyServerFilesResponses];
+
+export type GetMyServerFileUploadData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/files/upload';
+};
+
+export type GetMyServerFileUploadErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type GetMyServerFileUploadResponses = {
+    200: SignedUrl;
+};
+
+export type GetMyServerFileUploadResponse = GetMyServerFileUploadResponses[keyof GetMyServerFileUploadResponses];
+
+export type WriteMyServerFileData = {
+    body: string;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query: {
+        /**
+         * The file to write
+         */
+        file: string;
+    };
+    url: '/api/v1/servers/{server}/files/write';
+};
+
+export type WriteMyServerFileErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type WriteMyServerFileResponses = {
+    204: void;
+};
+
+export type WriteMyServerFileResponse = WriteMyServerFileResponses[keyof WriteMyServerFileResponses];
 
 export type UpdateMyServerImageData = {
     body: UpdateImage;

@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateAllocationsData, CreateAllocationsErrors, CreateAllocationsResponses, CreateApiKeyData, CreateApiKeyErrors, CreateApiKeyResponses, CreateEggData, CreateEggErrors, CreateEggResponses, CreateEggVariableData, CreateEggVariableErrors, CreateEggVariableResponses, CreateLocationData, CreateLocationErrors, CreateLocationResponses, CreateMountData, CreateMountErrors, CreateMountResponses, CreateMyServerAllocationData, CreateMyServerAllocationErrors, CreateMyServerAllocationResponses, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyErrors, CreateNodeDeployKeyResponses, CreateNodeErrors, CreateNodeResponses, CreateServerData, CreateServerErrors, CreateServerResponses, CreateSshKeyData, CreateSshKeyErrors, CreateSshKeyResponses, CreateTagData, CreateTagErrors, CreateTagResponses, DeleteAllocationData, DeleteAllocationErrors, DeleteAllocationResponses, DeleteAllocationsData, DeleteAllocationsErrors, DeleteAllocationsResponses, DeleteApiKeyData, DeleteApiKeyErrors, DeleteApiKeyResponses, DeleteEggData, DeleteEggErrors, DeleteEggResponses, DeleteEggVariableData, DeleteEggVariableErrors, DeleteEggVariableResponses, DeleteLocationData, DeleteLocationErrors, DeleteLocationResponses, DeleteMountData, DeleteMountErrors, DeleteMountResponses, DeleteMyServerAllocationData, DeleteMyServerAllocationErrors, DeleteMyServerAllocationResponses, DeleteNodeData, DeleteNodeErrors, DeleteNodeResponses, DeleteServerData, DeleteServerErrors, DeleteServerResponses, DeleteSshKeyData, DeleteSshKeyErrors, DeleteSshKeyResponses, DeleteTagData, DeleteTagErrors, DeleteTagResponses, DisableTwoFactorData, DisableTwoFactorErrors, DisableTwoFactorResponses, EnableTwoFactorData, EnableTwoFactorErrors, EnableTwoFactorResponses, ExportEggData, ExportEggErrors, ExportEggResponses, ForgotPasswordData, ForgotPasswordErrors, ForgotPasswordResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetEggData, GetEggErrors, GetEggResponses, GetLocationData, GetLocationErrors, GetLocationResponses, GetMetaData, GetMetaResponses, GetMountData, GetMountErrors, GetMountResponses, GetMyServerData, GetMyServerErrors, GetMyServerResourcesData, GetMyServerResourcesErrors, GetMyServerResourcesResponses, GetMyServerResponses, GetMyServerStartupData, GetMyServerStartupErrors, GetMyServerStartupResponses, GetMyServerWebsocketData, GetMyServerWebsocketErrors, GetMyServerWebsocketResponses, GetNodeConfigurationData, GetNodeConfigurationErrors, GetNodeConfigurationResponses, GetNodeData, GetNodeErrors, GetNodeResponses, GetNodeSystemInformationData, GetNodeSystemInformationErrors, GetNodeSystemInformationResponses, GetOpenApiData, GetOpenApiResponses, GetServerData, GetServerErrors, GetServerResponses, ImportCatalogEggData, ImportCatalogEggErrors, ImportCatalogEggResponses, ImportEggData, ImportEggErrors, ImportEggResponses, ListAccountActivityData, ListAccountActivityResponses, ListAllocationIpsData, ListAllocationIpsErrors, ListAllocationIpsResponses, ListAllocationsData, ListAllocationsErrors, ListAllocationsResponses, ListApiKeysData, ListApiKeysResponses, ListEggCatalogData, ListEggCatalogErrors, ListEggCatalogResponses, ListEggsData, ListEggsResponses, ListLocationsData, ListLocationsResponses, ListMountsData, ListMountsResponses, ListMyServerAllocationsData, ListMyServerAllocationsErrors, ListMyServerAllocationsResponses, ListMyServersData, ListMyServersResponses, ListNodesData, ListNodesResponses, ListServersData, ListServersResponses, ListSshKeysData, ListSshKeysResponses, ListTagsData, ListTagsResponses, ListUsersData, ListUsersResponses, LoginCheckpointData, LoginCheckpointErrors, LoginCheckpointResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutResponses, RefreshEggCatalogData, RefreshEggCatalogResponses, ReinstallMyServerData, ReinstallMyServerErrors, ReinstallMyServerResponses, ReinstallServerData, ReinstallServerErrors, ReinstallServerResponses, RenameMyServerData, RenameMyServerErrors, RenameMyServerResponses, ReorderEggVariablesData, ReorderEggVariablesErrors, ReorderEggVariablesResponses, ResetNodeTokenData, ResetNodeTokenErrors, ResetNodeTokenResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, SendMyServerCommandData, SendMyServerCommandErrors, SendMyServerCommandResponses, SendMyServerPowerData, SendMyServerPowerErrors, SendMyServerPowerResponses, SetMountEggsData, SetMountEggsErrors, SetMountEggsResponses, SetMountNodesData, SetMountNodesErrors, SetMountNodesResponses, SetupTwoFactorData, SetupTwoFactorErrors, SetupTwoFactorResponses, SuspendServerData, SuspendServerErrors, SuspendServerResponses, UnsuspendServerData, UnsuspendServerErrors, UnsuspendServerResponses, UpdateAllocationData, UpdateAllocationErrors, UpdateAllocationResponses, UpdateEggData, UpdateEggErrors, UpdateEggFromImportData, UpdateEggFromImportErrors, UpdateEggFromImportResponses, UpdateEggResponses, UpdateEggVariableData, UpdateEggVariableErrors, UpdateEggVariableResponses, UpdateEmailData, UpdateEmailErrors, UpdateEmailResponses, UpdateLocationData, UpdateLocationErrors, UpdateLocationResponses, UpdateMountData, UpdateMountErrors, UpdateMountResponses, UpdateMyServerAllocationData, UpdateMyServerAllocationErrors, UpdateMyServerAllocationResponses, UpdateMyServerImageData, UpdateMyServerImageErrors, UpdateMyServerImageResponses, UpdateMyServerVariableData, UpdateMyServerVariableErrors, UpdateMyServerVariableResponses, UpdateNodeData, UpdateNodeErrors, UpdateNodeResponses, UpdatePasswordData, UpdatePasswordErrors, UpdatePasswordResponses, UpdateServerBuildData, UpdateServerBuildErrors, UpdateServerBuildResponses, UpdateServerDetailsData, UpdateServerDetailsErrors, UpdateServerDetailsResponses, UpdateServerStartupData, UpdateServerStartupErrors, UpdateServerStartupResponses, UpdateTagData, UpdateTagErrors, UpdateTagResponses } from './types.gen';
+import type { ChmodMyServerFilesData, ChmodMyServerFilesErrors, ChmodMyServerFilesResponses, CompressMyServerFilesData, CompressMyServerFilesErrors, CompressMyServerFilesResponses, CopyMyServerFileData, CopyMyServerFileErrors, CopyMyServerFileResponses, CreateAllocationsData, CreateAllocationsErrors, CreateAllocationsResponses, CreateApiKeyData, CreateApiKeyErrors, CreateApiKeyResponses, CreateEggData, CreateEggErrors, CreateEggResponses, CreateEggVariableData, CreateEggVariableErrors, CreateEggVariableResponses, CreateLocationData, CreateLocationErrors, CreateLocationResponses, CreateMountData, CreateMountErrors, CreateMountResponses, CreateMyServerAllocationData, CreateMyServerAllocationErrors, CreateMyServerAllocationResponses, CreateMyServerFolderData, CreateMyServerFolderErrors, CreateMyServerFolderResponses, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyErrors, CreateNodeDeployKeyResponses, CreateNodeErrors, CreateNodeResponses, CreateServerData, CreateServerErrors, CreateServerResponses, CreateSshKeyData, CreateSshKeyErrors, CreateSshKeyResponses, CreateTagData, CreateTagErrors, CreateTagResponses, DecompressMyServerFileData, DecompressMyServerFileErrors, DecompressMyServerFileResponses, DeleteAllocationData, DeleteAllocationErrors, DeleteAllocationResponses, DeleteAllocationsData, DeleteAllocationsErrors, DeleteAllocationsResponses, DeleteApiKeyData, DeleteApiKeyErrors, DeleteApiKeyResponses, DeleteEggData, DeleteEggErrors, DeleteEggResponses, DeleteEggVariableData, DeleteEggVariableErrors, DeleteEggVariableResponses, DeleteLocationData, DeleteLocationErrors, DeleteLocationResponses, DeleteMountData, DeleteMountErrors, DeleteMountResponses, DeleteMyServerAllocationData, DeleteMyServerAllocationErrors, DeleteMyServerAllocationResponses, DeleteMyServerFilesData, DeleteMyServerFilesErrors, DeleteMyServerFilesResponses, DeleteNodeData, DeleteNodeErrors, DeleteNodeResponses, DeleteServerData, DeleteServerErrors, DeleteServerResponses, DeleteSshKeyData, DeleteSshKeyErrors, DeleteSshKeyResponses, DeleteTagData, DeleteTagErrors, DeleteTagResponses, DisableTwoFactorData, DisableTwoFactorErrors, DisableTwoFactorResponses, EnableTwoFactorData, EnableTwoFactorErrors, EnableTwoFactorResponses, ExportEggData, ExportEggErrors, ExportEggResponses, ForgotPasswordData, ForgotPasswordErrors, ForgotPasswordResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetEggData, GetEggErrors, GetEggResponses, GetLocationData, GetLocationErrors, GetLocationResponses, GetMetaData, GetMetaResponses, GetMountData, GetMountErrors, GetMountResponses, GetMyServerData, GetMyServerErrors, GetMyServerFileContentsData, GetMyServerFileContentsErrors, GetMyServerFileContentsResponses, GetMyServerFileDownloadData, GetMyServerFileDownloadErrors, GetMyServerFileDownloadResponses, GetMyServerFileUploadData, GetMyServerFileUploadErrors, GetMyServerFileUploadResponses, GetMyServerResourcesData, GetMyServerResourcesErrors, GetMyServerResourcesResponses, GetMyServerResponses, GetMyServerStartupData, GetMyServerStartupErrors, GetMyServerStartupResponses, GetMyServerWebsocketData, GetMyServerWebsocketErrors, GetMyServerWebsocketResponses, GetNodeConfigurationData, GetNodeConfigurationErrors, GetNodeConfigurationResponses, GetNodeData, GetNodeErrors, GetNodeResponses, GetNodeSystemInformationData, GetNodeSystemInformationErrors, GetNodeSystemInformationResponses, GetOpenApiData, GetOpenApiResponses, GetServerData, GetServerErrors, GetServerResponses, ImportCatalogEggData, ImportCatalogEggErrors, ImportCatalogEggResponses, ImportEggData, ImportEggErrors, ImportEggResponses, ListAccountActivityData, ListAccountActivityResponses, ListAllocationIpsData, ListAllocationIpsErrors, ListAllocationIpsResponses, ListAllocationsData, ListAllocationsErrors, ListAllocationsResponses, ListApiKeysData, ListApiKeysResponses, ListEggCatalogData, ListEggCatalogErrors, ListEggCatalogResponses, ListEggsData, ListEggsResponses, ListLocationsData, ListLocationsResponses, ListMountsData, ListMountsResponses, ListMyServerActivityData, ListMyServerActivityErrors, ListMyServerActivityResponses, ListMyServerAllocationsData, ListMyServerAllocationsErrors, ListMyServerAllocationsResponses, ListMyServerFilesData, ListMyServerFilesErrors, ListMyServerFilesResponses, ListMyServersData, ListMyServersResponses, ListNodesData, ListNodesResponses, ListServersData, ListServersResponses, ListSshKeysData, ListSshKeysResponses, ListTagsData, ListTagsResponses, ListUsersData, ListUsersResponses, LoginCheckpointData, LoginCheckpointErrors, LoginCheckpointResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutResponses, PullMyServerFileData, PullMyServerFileErrors, PullMyServerFileResponses, RefreshEggCatalogData, RefreshEggCatalogResponses, ReinstallMyServerData, ReinstallMyServerErrors, ReinstallMyServerResponses, ReinstallServerData, ReinstallServerErrors, ReinstallServerResponses, RenameMyServerData, RenameMyServerErrors, RenameMyServerFilesData, RenameMyServerFilesErrors, RenameMyServerFilesResponses, RenameMyServerResponses, ReorderEggVariablesData, ReorderEggVariablesErrors, ReorderEggVariablesResponses, ResetNodeTokenData, ResetNodeTokenErrors, ResetNodeTokenResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, SendMyServerCommandData, SendMyServerCommandErrors, SendMyServerCommandResponses, SendMyServerPowerData, SendMyServerPowerErrors, SendMyServerPowerResponses, SetMountEggsData, SetMountEggsErrors, SetMountEggsResponses, SetMountNodesData, SetMountNodesErrors, SetMountNodesResponses, SetupTwoFactorData, SetupTwoFactorErrors, SetupTwoFactorResponses, SuspendServerData, SuspendServerErrors, SuspendServerResponses, UnsuspendServerData, UnsuspendServerErrors, UnsuspendServerResponses, UpdateAllocationData, UpdateAllocationErrors, UpdateAllocationResponses, UpdateEggData, UpdateEggErrors, UpdateEggFromImportData, UpdateEggFromImportErrors, UpdateEggFromImportResponses, UpdateEggResponses, UpdateEggVariableData, UpdateEggVariableErrors, UpdateEggVariableResponses, UpdateEmailData, UpdateEmailErrors, UpdateEmailResponses, UpdateLocationData, UpdateLocationErrors, UpdateLocationResponses, UpdateMountData, UpdateMountErrors, UpdateMountResponses, UpdateMyServerAllocationData, UpdateMyServerAllocationErrors, UpdateMyServerAllocationResponses, UpdateMyServerImageData, UpdateMyServerImageErrors, UpdateMyServerImageResponses, UpdateMyServerVariableData, UpdateMyServerVariableErrors, UpdateMyServerVariableResponses, UpdateNodeData, UpdateNodeErrors, UpdateNodeResponses, UpdatePasswordData, UpdatePasswordErrors, UpdatePasswordResponses, UpdateServerBuildData, UpdateServerBuildErrors, UpdateServerBuildResponses, UpdateServerDetailsData, UpdateServerDetailsErrors, UpdateServerDetailsResponses, UpdateServerStartupData, UpdateServerStartupErrors, UpdateServerStartupResponses, UpdateTagData, UpdateTagErrors, UpdateTagResponses, WriteMyServerFileData, WriteMyServerFileErrors, WriteMyServerFileResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -602,6 +602,11 @@ export const renameMyServer = <ThrowOnError extends boolean = false>(options: Op
     }
 });
 
+/**
+ * What's been done on the server, from the panel and from Wings (SFTP, console), newest first.
+ */
+export const listMyServerActivity = <ThrowOnError extends boolean = false>(options: Options<ListMyServerActivityData, ThrowOnError>): RequestResult<ListMyServerActivityResponses, ListMyServerActivityErrors, ThrowOnError> => (options.client ?? client).get<ListMyServerActivityResponses, ListMyServerActivityErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/activity', ...options });
+
 export const listMyServerAllocations = <ThrowOnError extends boolean = false>(options: Options<ListMyServerAllocationsData, ThrowOnError>): RequestResult<ListMyServerAllocationsResponses, ListMyServerAllocationsErrors, ThrowOnError> => (options.client ?? client).get<ListMyServerAllocationsResponses, ListMyServerAllocationsErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/allocations', ...options });
 
 /**
@@ -634,6 +639,136 @@ export const sendMyServerCommand = <ThrowOnError extends boolean = false>(option
     ...options,
     headers: {
         'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Change files' permission bits.
+ */
+export const chmodMyServerFiles = <ThrowOnError extends boolean = false>(options: Options<ChmodMyServerFilesData, ThrowOnError>): RequestResult<ChmodMyServerFilesResponses, ChmodMyServerFilesErrors, ThrowOnError> => (options.client ?? client).post<ChmodMyServerFilesResponses, ChmodMyServerFilesErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/files/chmod',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Archive files into a new `.tar.gz` in the same directory.
+ */
+export const compressMyServerFiles = <ThrowOnError extends boolean = false>(options: Options<CompressMyServerFilesData, ThrowOnError>): RequestResult<CompressMyServerFilesResponses, CompressMyServerFilesErrors, ThrowOnError> => (options.client ?? client).post<CompressMyServerFilesResponses, CompressMyServerFilesErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/files/compress',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Read a file, for the editor.
+ */
+export const getMyServerFileContents = <ThrowOnError extends boolean = false>(options: Options<GetMyServerFileContentsData, ThrowOnError>): RequestResult<GetMyServerFileContentsResponses, GetMyServerFileContentsErrors, ThrowOnError> => (options.client ?? client).get<GetMyServerFileContentsResponses, GetMyServerFileContentsErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/files/contents', ...options });
+
+/**
+ * Copy a file.
+ */
+export const copyMyServerFile = <ThrowOnError extends boolean = false>(options: Options<CopyMyServerFileData, ThrowOnError>): RequestResult<CopyMyServerFileResponses, CopyMyServerFileErrors, ThrowOnError> => (options.client ?? client).post<CopyMyServerFileResponses, CopyMyServerFileErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/files/copy',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Create a folder.
+ */
+export const createMyServerFolder = <ThrowOnError extends boolean = false>(options: Options<CreateMyServerFolderData, ThrowOnError>): RequestResult<CreateMyServerFolderResponses, CreateMyServerFolderErrors, ThrowOnError> => (options.client ?? client).post<CreateMyServerFolderResponses, CreateMyServerFolderErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/files/create-folder',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Extract an archive into its directory.
+ */
+export const decompressMyServerFile = <ThrowOnError extends boolean = false>(options: Options<DecompressMyServerFileData, ThrowOnError>): RequestResult<DecompressMyServerFileResponses, DecompressMyServerFileErrors, ThrowOnError> => (options.client ?? client).post<DecompressMyServerFileResponses, DecompressMyServerFileErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/files/decompress',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete files and folders.
+ */
+export const deleteMyServerFiles = <ThrowOnError extends boolean = false>(options: Options<DeleteMyServerFilesData, ThrowOnError>): RequestResult<DeleteMyServerFilesResponses, DeleteMyServerFilesErrors, ThrowOnError> => (options.client ?? client).post<DeleteMyServerFilesResponses, DeleteMyServerFilesErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/files/delete',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get a one-time URL to download a file from Wings.
+ */
+export const getMyServerFileDownload = <ThrowOnError extends boolean = false>(options: Options<GetMyServerFileDownloadData, ThrowOnError>): RequestResult<GetMyServerFileDownloadResponses, GetMyServerFileDownloadErrors, ThrowOnError> => (options.client ?? client).get<GetMyServerFileDownloadResponses, GetMyServerFileDownloadErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/files/download', ...options });
+
+/**
+ * List a directory.
+ */
+export const listMyServerFiles = <ThrowOnError extends boolean = false>(options: Options<ListMyServerFilesData, ThrowOnError>): RequestResult<ListMyServerFilesResponses, ListMyServerFilesErrors, ThrowOnError> => (options.client ?? client).get<ListMyServerFilesResponses, ListMyServerFilesErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/files/list', ...options });
+
+/**
+ * Have Wings download a file from the internet into the server.
+ */
+export const pullMyServerFile = <ThrowOnError extends boolean = false>(options: Options<PullMyServerFileData, ThrowOnError>): RequestResult<PullMyServerFileResponses, PullMyServerFileErrors, ThrowOnError> => (options.client ?? client).post<PullMyServerFileResponses, PullMyServerFileErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/files/pull',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Rename or move files. A `to` with a directory in it moves the file there.
+ */
+export const renameMyServerFiles = <ThrowOnError extends boolean = false>(options: Options<RenameMyServerFilesData, ThrowOnError>): RequestResult<RenameMyServerFilesResponses, RenameMyServerFilesErrors, ThrowOnError> => (options.client ?? client).put<RenameMyServerFilesResponses, RenameMyServerFilesErrors, ThrowOnError>({
+    url: '/api/v1/servers/{server}/files/rename',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get a one-time URL to upload files to Wings. The browser posts them as `files` in a multipart form, with the
+ * target directory as a `directory` query parameter.
+ */
+export const getMyServerFileUpload = <ThrowOnError extends boolean = false>(options: Options<GetMyServerFileUploadData, ThrowOnError>): RequestResult<GetMyServerFileUploadResponses, GetMyServerFileUploadErrors, ThrowOnError> => (options.client ?? client).get<GetMyServerFileUploadResponses, GetMyServerFileUploadErrors, ThrowOnError>({ url: '/api/v1/servers/{server}/files/upload', ...options });
+
+/**
+ * Write a file, creating it if it isn't there. The request body is the file's new contents, as is.
+ */
+export const writeMyServerFile = <ThrowOnError extends boolean = false>(options: Options<WriteMyServerFileData, ThrowOnError>): RequestResult<WriteMyServerFileResponses, WriteMyServerFileErrors, ThrowOnError> => (options.client ?? client).post<WriteMyServerFileResponses, WriteMyServerFileErrors, ThrowOnError>({
+    bodySerializer: null,
+    url: '/api/v1/servers/{server}/files/write',
+    ...options,
+    headers: {
+        'Content-Type': 'text/plain',
         ...options.headers
     }
 });

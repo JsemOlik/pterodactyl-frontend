@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { CommandInput, ConsoleOutput } from "#/components/server/console";
+import { EulaPrompt } from "#/components/server/eula-prompt";
 import { useServerSocket } from "#/components/server/socket";
 import { can, PowerButtons, StatCards } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
@@ -31,6 +32,7 @@ function ConsolePage() {
 				</div>
 				<StatCards server={server} />
 			</div>
+			<EulaPrompt server={server} />
 			<p className="sr-only" aria-live="polite">
 				{state ? t(`server.state.${state}`) : null}
 			</p>

@@ -62,6 +62,15 @@ export const server = {
 		failed: "Couldn't connect to the server.",
 		failedBecause: "Couldn't connect to the server: {{error}}",
 	},
+	eula: {
+		title: "Accept the Minecraft EULA?",
+		body: "This server won't start until the Minecraft End User License Agreement is accepted. Accepting saves eula=true in eula.txt and starts the server.",
+		notAllowed:
+			"This server won't start until the Minecraft End User License Agreement is accepted. Your account can't change files or start the server, so ask the server's owner.",
+		read: "Read the EULA",
+		accept: "I accept the EULA",
+		accepted: "EULA accepted. Starting the server…",
+	},
 	stats: {
 		uptime: "Uptime",
 		cpu: "CPU",
