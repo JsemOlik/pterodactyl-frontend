@@ -1,6 +1,7 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import {
 	Archive,
+	CalendarClock,
 	ChevronLeft,
 	FolderOpen,
 	History,
@@ -142,6 +143,16 @@ function Tabs({ server }: { server: MyServer }) {
 				>
 					<Archive />
 					{t("server.tabs.backups")}
+				</Link>
+			) : null}
+			{can(server, "schedule.read") ? (
+				<Link
+					to="/server/$server/schedules"
+					params={params}
+					className={tabLinkClass}
+				>
+					<CalendarClock />
+					{t("server.tabs.schedules")}
 				</Link>
 			) : null}
 			{can(server, "startup.read") ? (

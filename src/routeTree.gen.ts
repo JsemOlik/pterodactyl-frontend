@@ -57,6 +57,8 @@ import { Route as AppAdminServersServerIdManageRouteImport } from './routes/_app
 import { Route as AppAdminServersServerIdStartupRouteImport } from './routes/_app/admin/servers/$serverId/startup'
 import { Route as AppServerServerFilesIndexRouteImport } from './routes/_app/server/$server/files/index'
 import { Route as AppServerServerFilesEditRouteImport } from './routes/_app/server/$server/files/edit'
+import { Route as AppServerServerSchedulesIndexRouteImport } from './routes/_app/server/$server/schedules/index'
+import { Route as AppServerServerSchedulesScheduleRouteImport } from './routes/_app/server/$server/schedules/$schedule'
 import { Route as AppServerServerUsersIndexRouteImport } from './routes/_app/server/$server/users/index'
 import { Route as AppServerServerUsersUserRouteImport } from './routes/_app/server/$server/users/$user'
 import { Route as AppServerServerUsersNewRouteImport } from './routes/_app/server/$server/users/new'
@@ -312,6 +314,18 @@ const AppServerServerFilesEditRoute =
     path: '/files/edit',
     getParentRoute: () => AppServerServerRouteRoute,
   } as any)
+const AppServerServerSchedulesIndexRoute =
+  AppServerServerSchedulesIndexRouteImport.update({
+    id: '/schedules/',
+    path: '/schedules/',
+    getParentRoute: () => AppServerServerRouteRoute,
+  } as any)
+const AppServerServerSchedulesScheduleRoute =
+  AppServerServerSchedulesScheduleRouteImport.update({
+    id: '/schedules/$schedule',
+    path: '/schedules/$schedule',
+    getParentRoute: () => AppServerServerRouteRoute,
+  } as any)
 const AppServerServerUsersIndexRoute =
   AppServerServerUsersIndexRouteImport.update({
     id: '/users/',
@@ -373,12 +387,14 @@ export interface FileRoutesByFullPath {
   '/admin/servers/$serverId/manage': typeof AppAdminServersServerIdManageRoute
   '/admin/servers/$serverId/startup': typeof AppAdminServersServerIdStartupRoute
   '/server/$server/files/edit': typeof AppServerServerFilesEditRoute
+  '/server/$server/schedules/$schedule': typeof AppServerServerSchedulesScheduleRoute
   '/server/$server/users/$user': typeof AppServerServerUsersUserRoute
   '/server/$server/users/new': typeof AppServerServerUsersNewRoute
   '/admin/eggs/$eggId/': typeof AppAdminEggsEggIdIndexRoute
   '/admin/nodes/$nodeId/': typeof AppAdminNodesNodeIdIndexRoute
   '/admin/servers/$serverId/': typeof AppAdminServersServerIdIndexRoute
   '/server/$server/files/': typeof AppServerServerFilesIndexRoute
+  '/server/$server/schedules/': typeof AppServerServerSchedulesIndexRoute
   '/server/$server/users/': typeof AppServerServerUsersIndexRoute
 }
 export interface FileRoutesByTo {
@@ -419,12 +435,14 @@ export interface FileRoutesByTo {
   '/admin/servers/$serverId/manage': typeof AppAdminServersServerIdManageRoute
   '/admin/servers/$serverId/startup': typeof AppAdminServersServerIdStartupRoute
   '/server/$server/files/edit': typeof AppServerServerFilesEditRoute
+  '/server/$server/schedules/$schedule': typeof AppServerServerSchedulesScheduleRoute
   '/server/$server/users/$user': typeof AppServerServerUsersUserRoute
   '/server/$server/users/new': typeof AppServerServerUsersNewRoute
   '/admin/eggs/$eggId': typeof AppAdminEggsEggIdIndexRoute
   '/admin/nodes/$nodeId': typeof AppAdminNodesNodeIdIndexRoute
   '/admin/servers/$serverId': typeof AppAdminServersServerIdIndexRoute
   '/server/$server/files': typeof AppServerServerFilesIndexRoute
+  '/server/$server/schedules': typeof AppServerServerSchedulesIndexRoute
   '/server/$server/users': typeof AppServerServerUsersIndexRoute
 }
 export interface FileRoutesById {
@@ -473,12 +491,14 @@ export interface FileRoutesById {
   '/_app/admin/servers/$serverId/manage': typeof AppAdminServersServerIdManageRoute
   '/_app/admin/servers/$serverId/startup': typeof AppAdminServersServerIdStartupRoute
   '/_app/server/$server/files/edit': typeof AppServerServerFilesEditRoute
+  '/_app/server/$server/schedules/$schedule': typeof AppServerServerSchedulesScheduleRoute
   '/_app/server/$server/users/$user': typeof AppServerServerUsersUserRoute
   '/_app/server/$server/users/new': typeof AppServerServerUsersNewRoute
   '/_app/admin/eggs/$eggId/': typeof AppAdminEggsEggIdIndexRoute
   '/_app/admin/nodes/$nodeId/': typeof AppAdminNodesNodeIdIndexRoute
   '/_app/admin/servers/$serverId/': typeof AppAdminServersServerIdIndexRoute
   '/_app/server/$server/files/': typeof AppServerServerFilesIndexRoute
+  '/_app/server/$server/schedules/': typeof AppServerServerSchedulesIndexRoute
   '/_app/server/$server/users/': typeof AppServerServerUsersIndexRoute
 }
 export interface FileRouteTypes {
@@ -526,12 +546,14 @@ export interface FileRouteTypes {
     | '/admin/servers/$serverId/manage'
     | '/admin/servers/$serverId/startup'
     | '/server/$server/files/edit'
+    | '/server/$server/schedules/$schedule'
     | '/server/$server/users/$user'
     | '/server/$server/users/new'
     | '/admin/eggs/$eggId/'
     | '/admin/nodes/$nodeId/'
     | '/admin/servers/$serverId/'
     | '/server/$server/files/'
+    | '/server/$server/schedules/'
     | '/server/$server/users/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -572,12 +594,14 @@ export interface FileRouteTypes {
     | '/admin/servers/$serverId/manage'
     | '/admin/servers/$serverId/startup'
     | '/server/$server/files/edit'
+    | '/server/$server/schedules/$schedule'
     | '/server/$server/users/$user'
     | '/server/$server/users/new'
     | '/admin/eggs/$eggId'
     | '/admin/nodes/$nodeId'
     | '/admin/servers/$serverId'
     | '/server/$server/files'
+    | '/server/$server/schedules'
     | '/server/$server/users'
   id:
     | '__root__'
@@ -625,12 +649,14 @@ export interface FileRouteTypes {
     | '/_app/admin/servers/$serverId/manage'
     | '/_app/admin/servers/$serverId/startup'
     | '/_app/server/$server/files/edit'
+    | '/_app/server/$server/schedules/$schedule'
     | '/_app/server/$server/users/$user'
     | '/_app/server/$server/users/new'
     | '/_app/admin/eggs/$eggId/'
     | '/_app/admin/nodes/$nodeId/'
     | '/_app/admin/servers/$serverId/'
     | '/_app/server/$server/files/'
+    | '/_app/server/$server/schedules/'
     | '/_app/server/$server/users/'
   fileRoutesById: FileRoutesById
 }
@@ -977,6 +1003,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppServerServerFilesEditRouteImport
       parentRoute: typeof AppServerServerRouteRoute
     }
+    '/_app/server/$server/schedules/': {
+      id: '/_app/server/$server/schedules/'
+      path: '/schedules'
+      fullPath: '/server/$server/schedules/'
+      preLoaderRoute: typeof AppServerServerSchedulesIndexRouteImport
+      parentRoute: typeof AppServerServerRouteRoute
+    }
+    '/_app/server/$server/schedules/$schedule': {
+      id: '/_app/server/$server/schedules/$schedule'
+      path: '/schedules/$schedule'
+      fullPath: '/server/$server/schedules/$schedule'
+      preLoaderRoute: typeof AppServerServerSchedulesScheduleRouteImport
+      parentRoute: typeof AppServerServerRouteRoute
+    }
     '/_app/server/$server/users/': {
       id: '/_app/server/$server/users/'
       path: '/users'
@@ -1111,9 +1151,11 @@ interface AppServerServerRouteRouteChildren {
   AppServerServerStartupRoute: typeof AppServerServerStartupRoute
   AppServerServerIndexRoute: typeof AppServerServerIndexRoute
   AppServerServerFilesEditRoute: typeof AppServerServerFilesEditRoute
+  AppServerServerSchedulesScheduleRoute: typeof AppServerServerSchedulesScheduleRoute
   AppServerServerUsersUserRoute: typeof AppServerServerUsersUserRoute
   AppServerServerUsersNewRoute: typeof AppServerServerUsersNewRoute
   AppServerServerFilesIndexRoute: typeof AppServerServerFilesIndexRoute
+  AppServerServerSchedulesIndexRoute: typeof AppServerServerSchedulesIndexRoute
   AppServerServerUsersIndexRoute: typeof AppServerServerUsersIndexRoute
 }
 
@@ -1125,9 +1167,11 @@ const AppServerServerRouteRouteChildren: AppServerServerRouteRouteChildren = {
   AppServerServerStartupRoute: AppServerServerStartupRoute,
   AppServerServerIndexRoute: AppServerServerIndexRoute,
   AppServerServerFilesEditRoute: AppServerServerFilesEditRoute,
+  AppServerServerSchedulesScheduleRoute: AppServerServerSchedulesScheduleRoute,
   AppServerServerUsersUserRoute: AppServerServerUsersUserRoute,
   AppServerServerUsersNewRoute: AppServerServerUsersNewRoute,
   AppServerServerFilesIndexRoute: AppServerServerFilesIndexRoute,
+  AppServerServerSchedulesIndexRoute: AppServerServerSchedulesIndexRoute,
   AppServerServerUsersIndexRoute: AppServerServerUsersIndexRoute,
 }
 
