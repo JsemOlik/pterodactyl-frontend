@@ -55,6 +55,10 @@ describe("serverEventKey", () => {
 			"power.restart",
 			"power.start",
 			"power.stop",
+			"schedule.create",
+			"schedule.delete",
+			"schedule.execute",
+			"schedule.update",
 			"settings.reinstall",
 			"settings.rename",
 			"sftp.create",
@@ -68,6 +72,9 @@ describe("serverEventKey", () => {
 			"subuser.create",
 			"subuser.delete",
 			"subuser.update",
+			"task.create",
+			"task.delete",
+			"task.update",
 		];
 		expect(
 			events.filter((e) => serverEventKey(`server:${e}`) === null),
@@ -75,7 +82,7 @@ describe("serverEventKey", () => {
 	});
 
 	it("returns null for anything else", () => {
-		expect(serverEventKey("server:schedule.create")).toBeNull();
+		expect(serverEventKey("server:database.create")).toBeNull();
 		expect(serverEventKey("user:account.email-changed")).toBeNull();
 	});
 });
