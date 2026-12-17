@@ -563,6 +563,17 @@ export type MyServerAllocation = {
     port: number;
 };
 
+export type NewSubuser = {
+    /**
+     * Someone without an account gets one, and an email to choose a password.
+     */
+    email: string;
+    /**
+     * `websocket.connect` is always included, since the console needs it.
+     */
+    permissions: Array<Permission>;
+};
+
 export type NodeConfigurationResource = {
     /**
      * The panel's part of Wings' `/etc/pterodactyl/config.yml`, token included.
@@ -955,6 +966,8 @@ export type PageUserSummary = {
     total: number;
 };
 
+export type Permission = 'websocket.connect' | 'control.console' | 'control.start' | 'control.stop' | 'control.restart' | 'user.create' | 'user.read' | 'user.update' | 'user.delete' | 'file.create' | 'file.read' | 'file.read-content' | 'file.update' | 'file.delete' | 'file.archive' | 'file.sftp' | 'backup.create' | 'backup.read' | 'backup.delete' | 'backup.download' | 'backup.restore' | 'allocation.read' | 'allocation.create' | 'allocation.update' | 'allocation.delete' | 'startup.read' | 'startup.update' | 'startup.docker-image' | 'database.create' | 'database.read' | 'database.update' | 'database.delete' | 'database.view_password' | 'schedule.create' | 'schedule.read' | 'schedule.update' | 'schedule.delete' | 'settings.rename' | 'settings.reinstall' | 'activity.read';
+
 export type PowerInput = {
     signal: Signal;
 };
@@ -1346,6 +1359,18 @@ export type StoreSshKey = {
     public_key: string;
 };
 
+export type Subuser = {
+    created_at: string;
+    email: string;
+    permissions: Array<Permission>;
+    two_factor_enabled: boolean;
+    username: string;
+    /**
+     * The user's UUID, which identifies the subuser in URLs.
+     */
+    uuid: string;
+};
+
 /**
  * What `GET /api/system` reports about the machine Wings runs on.
  */
@@ -1496,6 +1521,13 @@ export type UpdateStartup = {
     image: string;
     skip_scripts?: boolean;
     startup: string;
+};
+
+export type UpdateSubuser = {
+    /**
+     * The full new set. `websocket.connect` is always included.
+     */
+    permissions: Array<Permission>;
 };
 
 export type UpdateVariable = {
@@ -3975,6 +4007,153 @@ export type UpdateMyServerVariableResponses = {
 };
 
 export type UpdateMyServerVariableResponse = UpdateMyServerVariableResponses[keyof UpdateMyServerVariableResponses];
+
+export type ListMySubusersData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/users';
+};
+
+export type ListMySubusersErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type ListMySubusersResponses = {
+    200: Array<Subuser>;
+};
+
+export type ListMySubusersResponse = ListMySubusersResponses[keyof ListMySubusersResponses];
+
+export type CreateMySubuserData = {
+    body: NewSubuser;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/users';
+};
+
+export type CreateMySubuserErrors = {
+    /**
+     * Missing `user.create`, or giving a permission you don't have
+     */
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    /**
+     * The email is the owner's, or already a subuser's
+     */
+    422: unknown;
+    429: unknown;
+};
+
+export type CreateMySubuserResponses = {
+    201: Subuser;
+};
+
+export type CreateMySubuserResponse = CreateMySubuserResponses[keyof CreateMySubuserResponses];
+
+export type DeleteMySubuserData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The subuser's user UUID
+         */
+        user: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/users/{user}';
+};
+
+export type DeleteMySubuserErrors = {
+    /**
+     * Missing `user.delete`, or removing yourself
+     */
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type DeleteMySubuserResponses = {
+    204: void;
+};
+
+export type DeleteMySubuserResponse = DeleteMySubuserResponses[keyof DeleteMySubuserResponses];
+
+export type GetMySubuserData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The subuser's user UUID
+         */
+        user: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/users/{user}';
+};
+
+export type GetMySubuserErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type GetMySubuserResponses = {
+    200: Subuser;
+};
+
+export type GetMySubuserResponse = GetMySubuserResponses[keyof GetMySubuserResponses];
+
+export type UpdateMySubuserData = {
+    body: UpdateSubuser;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The subuser's user UUID
+         */
+        user: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/users/{user}';
+};
+
+export type UpdateMySubuserErrors = {
+    /**
+     * Missing `user.update`, editing yourself, or giving a permission you don't have
+     */
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+};
+
+export type UpdateMySubuserResponses = {
+    200: Subuser;
+};
+
+export type UpdateMySubuserResponse = UpdateMySubuserResponses[keyof UpdateMySubuserResponses];
 
 export type GetMyServerWebsocketData = {
     body?: never;
