@@ -2,6 +2,7 @@ import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import {
 	ChevronLeft,
 	FolderOpen,
+	History,
 	Network,
 	Settings,
 	SlidersHorizontal,
@@ -150,6 +151,16 @@ function Tabs({ server }: { server: MyServer }) {
 				>
 					<Network />
 					{t("server.tabs.network")}
+				</Link>
+			) : null}
+			{can(server, "activity.read") ? (
+				<Link
+					to="/server/$server/activity"
+					params={params}
+					className={tabLinkClass}
+				>
+					<History />
+					{t("server.tabs.activity")}
 				</Link>
 			) : null}
 			{can(server, "settings.rename") || can(server, "settings.reinstall") ? (
