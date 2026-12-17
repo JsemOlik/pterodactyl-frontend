@@ -377,7 +377,7 @@ export const admin = {
 	},
 	settings: {
 		title: "Settings",
-		description: "The panel's name and how it sends email.",
+		description: "The panel's name, logo and how it sends email.",
 		save: "Save",
 		saved: "Settings saved.",
 		general: {
@@ -386,6 +386,18 @@ export const admin = {
 			name: "Panel name",
 			nameHint:
 				"Shown in the browser tab, the sidebar, emails and authenticator apps.",
+		},
+		branding: {
+			title: "Branding",
+			description:
+				"The logo in the sidebar, on the sign-in pages, as the browser tab icon and in emails.",
+			current: "Current logo",
+			upload: "Upload logo",
+			replace: "Replace",
+			remove: "Remove",
+			uploaded: "Logo updated.",
+			removed: "Logo removed.",
+			hint: "SVG, PNG, JPEG, WebP, AVIF, GIF or ICO, up to 2 MB. Square images look best. Emails show PNG, JPEG and GIF logos.",
 		},
 		mail: {
 			title: "Mail",

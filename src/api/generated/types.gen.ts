@@ -118,6 +118,13 @@ export type BackupDisk = 'wings' | 's3';
 
 export type BackupState = 'pending' | 'complete' | 'failed';
 
+export type BrandingResource = {
+    /**
+     * The uploaded logo, or none for the default mark.
+     */
+    logo_url?: string | null;
+};
+
 export type Catalog = {
     data: Array<CatalogEgg>;
 };
@@ -647,6 +654,10 @@ export type MailResource = {
 };
 
 export type Meta = {
+    /**
+     * The uploaded logo, for the sidebar, sign-in pages and favicon. None means the default mark.
+     */
+    logo_url?: string | null;
     name: string;
     version: string;
 };
@@ -1550,6 +1561,7 @@ export type ServerVariableResource = {
 };
 
 export type SettingsResource = {
+    branding: BrandingResource;
     general: GeneralResource;
     mail: MailResource;
 };
@@ -1999,6 +2011,13 @@ export type UpdatedServer = {
      * time the server starts.
      */
     wings_synced: boolean;
+};
+
+export type UploadLogo = {
+    /**
+     * An SVG, PNG, JPEG, WebP, AVIF, GIF or ICO image of at most 2 MiB.
+     */
+    logo: Blob | File;
 };
 
 export type Usage = {
@@ -3677,6 +3696,36 @@ export type UpdateGeneralSettingsResponses = {
 
 export type UpdateGeneralSettingsResponse = UpdateGeneralSettingsResponses[keyof UpdateGeneralSettingsResponses];
 
+export type DeleteLogoData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/settings/logo';
+};
+
+export type DeleteLogoResponses = {
+    200: SettingsResource;
+};
+
+export type DeleteLogoResponse = DeleteLogoResponses[keyof DeleteLogoResponses];
+
+export type UploadLogoData = {
+    body: UploadLogo;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/settings/logo';
+};
+
+export type UploadLogoErrors = {
+    422: unknown;
+};
+
+export type UploadLogoResponses = {
+    200: SettingsResource;
+};
+
+export type UploadLogoResponse = UploadLogoResponses[keyof UploadLogoResponses];
+
 export type UpdateMailSettingsData = {
     body: UpdateMail;
     path?: never;
@@ -3913,6 +3962,26 @@ export type ResetPasswordResponses = {
 };
 
 export type ResetPasswordResponse = ResetPasswordResponses[keyof ResetPasswordResponses];
+
+export type GetLogoData = {
+    body?: never;
+    path: {
+        file: string;
+    };
+    query?: never;
+    url: '/api/v1/branding/{file}';
+};
+
+export type GetLogoErrors = {
+    404: unknown;
+};
+
+export type GetLogoResponses = {
+    /**
+     * The image
+     */
+    200: unknown;
+};
 
 export type GetMetaData = {
     body?: never;

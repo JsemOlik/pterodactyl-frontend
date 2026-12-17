@@ -4,15 +4,17 @@ import {
 	useSuspenseQuery,
 } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Info, Send } from "lucide-react";
-import { useState } from "react";
+import { Info, Send, Trash2, Upload } from "lucide-react";
+import { useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import {
+	deleteLogoMutation,
 	getSettingsOptions,
 	getSettingsQueryKey,
 	sendTestEmailMutation,
 	updateGeneralSettingsMutation,
 	updateMailSettingsMutation,
+	uploadLogoMutation,
 } from "#/api/generated/@tanstack/react-query.gen";
 import type { SettingsResource } from "#/api/generated/types.gen";
 import { useAccount } from "#/api/use-account";
@@ -23,6 +25,7 @@ import {
 	FormField,
 	useServerErrors,
 } from "#/components/form/field";
+import { LogoMark } from "#/components/shell/logo";
 import { Page, PageHeader } from "#/components/shell/page";
 import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
@@ -52,6 +55,7 @@ function SettingsPage() {
 			/>
 			<div className="flex flex-col gap-6">
 				<GeneralForm settings={settings} />
+				<BrandingForm settings={settings} />
 				<MailForm settings={settings} />
 			</div>
 		</Page>
@@ -119,6 +123,98 @@ function GeneralForm({ settings }: { settings: SettingsResource }) {
 					</Button>
 				</div>
 			</form>
+		</SettingsSection>
+	);
+}
+
+function BrandingForm({ settings }: { settings: SettingsResource }) {
+	const { t } = useTranslation();
+	const input = useRef<HTMLInputElement>(null);
+	const errors = useServerErrors();
+	const upload = useMutation(uploadLogoMutation());
+	const remove = useMutation(deleteLogoMutation());
+	const saved = useSaved();
+	const logo = settings.branding.logo_url;
+	const pending = upload.isPending || remove.isPending;
+
+	return (
+		<SettingsSection
+			title={t("admin.settings.branding.title")}
+			description={t("admin.settings.branding.description")}
+		>
+			<div className="flex flex-col gap-3">
+				<div className="flex items-center gap-4">
+					<div className="flex size-16 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-sunken p-2">
+						{logo ? (
+							<img
+								src={logo}
+								alt={t("admin.settings.branding.current")}
+								className="max-h-full max-w-full object-contain"
+							/>
+						) : (
+							<LogoMark className="size-10" />
+						)}
+					</div>
+					<div className="flex flex-wrap gap-2">
+						<input
+							ref={input}
+							type="file"
+							className="sr-only"
+							tabIndex={-1}
+							aria-hidden
+							accept="image/svg+xml,image/png,image/jpeg,image/webp,image/avif,image/gif,image/x-icon,.ico"
+							onChange={async (event) => {
+								const file = event.target.files?.[0];
+								event.target.value = "";
+								if (!file) return;
+								errors.clear();
+								try {
+									await saved(
+										await upload.mutateAsync({ body: { logo: file } }),
+									);
+									toast.success(t("admin.settings.branding.uploaded"));
+								} catch (error) {
+									if (!errors.capture(error)) throw error;
+								}
+							}}
+						/>
+						<Button
+							type="button"
+							variant="secondary"
+							disabled={pending}
+							onClick={() => input.current?.click()}
+						>
+							<Upload />
+							{logo
+								? t("admin.settings.branding.replace")
+								: t("admin.settings.branding.upload")}
+						</Button>
+						{logo ? (
+							<Button
+								type="button"
+								variant="ghost"
+								disabled={pending}
+								onClick={async () => {
+									errors.clear();
+									await saved(await remove.mutateAsync({}));
+									toast.success(t("admin.settings.branding.removed"));
+								}}
+							>
+								<Trash2 />
+								{t("admin.settings.branding.remove")}
+							</Button>
+						) : null}
+					</div>
+				</div>
+				{errors.message("logo") ? (
+					<p role="alert" className="text-sm text-danger">
+						{errors.message("logo")}
+					</p>
+				) : null}
+				<p className="text-xs text-fg-subtle">
+					{t("admin.settings.branding.hint")}
+				</p>
+			</div>
 		</SettingsSection>
 	);
 }
