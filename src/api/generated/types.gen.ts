@@ -195,6 +195,69 @@ export type CronInput = {
     month: string;
 };
 
+/**
+ * Where to connect.
+ */
+export type DatabaseAddress = {
+    address: string;
+    port: number;
+};
+
+/**
+ * A database host with its databases.
+ */
+export type DatabaseHostDetails = DatabaseHostResource & {
+    databases: Array<HostDatabase>;
+};
+
+export type DatabaseHostInput = {
+    /**
+     * A hostname or IP address the panel can reach.
+     */
+    host: string;
+    name: string;
+    /**
+     * Servers on this node get their databases here. Leave it out for a host any node may use.
+     */
+    node_id?: number | null;
+    /**
+     * Leave it out when changing a host to keep the current one.
+     */
+    password?: string | null;
+    port: number;
+    /**
+     * An account that may create databases and users, and grant on them.
+     */
+    username: string;
+};
+
+/**
+ * A database host. Its password is never shown.
+ */
+export type DatabaseHostResource = {
+    created_at: string;
+    databases_count: number;
+    host: string;
+    id: number;
+    name: string;
+    node?: HostNode | null;
+    port: number;
+    updated_at: string;
+    username: string;
+};
+
+export type DatabaseInput = {
+    /**
+     * Letters, digits, dashes and underscores. The host's name for it starts with the server's prefix, like
+     * `s12_`.
+     */
+    database: string;
+    /**
+     * Where the user may connect from: `%` for anywhere (the default), an address, or a pattern like `10.0.0.%`.
+     */
+    remote?: string | null;
+};
+
 export type DeletedAllocations = {
     deleted: number;
 };
@@ -438,6 +501,28 @@ export type FileSelection = {
 
 export type ForgotPassword = {
     email: string;
+};
+
+/**
+ * A database on a host, and the server it belongs to.
+ */
+export type HostDatabase = {
+    id: number;
+    name: string;
+    remote: string;
+    server: HostServer;
+    username: string;
+};
+
+export type HostNode = {
+    id: number;
+    name: string;
+};
+
+export type HostServer = {
+    id: number;
+    name: string;
+    short_id: string;
 };
 
 export type ImportCatalogEgg = {
@@ -1186,6 +1271,29 @@ export type ServerAllocation = {
      * The allocation players connect to.
      */
     primary: boolean;
+};
+
+export type ServerDatabase = {
+    created_at: string;
+    host: DatabaseAddress;
+    id: number;
+    /**
+     * Connections the user may hold at once; none means no limit.
+     */
+    max_connections?: number | null;
+    /**
+     * Its name on the host.
+     */
+    name: string;
+    /**
+     * Only for users who may see it.
+     */
+    password?: string | null;
+    /**
+     * Where the user may connect from: `%` for anywhere, an address, or a pattern like `10.0.0.%`.
+     */
+    remote: string;
+    username: string;
 };
 
 export type ServerEgg = {
@@ -2037,6 +2145,98 @@ export type EnableTwoFactorResponses = {
 };
 
 export type EnableTwoFactorResponse = EnableTwoFactorResponses[keyof EnableTwoFactorResponses];
+
+export type ListDatabaseHostsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/database-hosts';
+};
+
+export type ListDatabaseHostsResponses = {
+    200: Array<DatabaseHostResource>;
+};
+
+export type ListDatabaseHostsResponse = ListDatabaseHostsResponses[keyof ListDatabaseHostsResponses];
+
+export type CreateDatabaseHostData = {
+    body: DatabaseHostInput;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/database-hosts';
+};
+
+export type CreateDatabaseHostErrors = {
+    422: unknown;
+};
+
+export type CreateDatabaseHostResponses = {
+    201: DatabaseHostDetails;
+};
+
+export type CreateDatabaseHostResponse = CreateDatabaseHostResponses[keyof CreateDatabaseHostResponses];
+
+export type DeleteDatabaseHostData = {
+    body?: never;
+    path: {
+        database_host: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/database-hosts/{database_host}';
+};
+
+export type DeleteDatabaseHostErrors = {
+    404: unknown;
+    /**
+     * It has databases
+     */
+    409: unknown;
+};
+
+export type DeleteDatabaseHostResponses = {
+    204: void;
+};
+
+export type DeleteDatabaseHostResponse = DeleteDatabaseHostResponses[keyof DeleteDatabaseHostResponses];
+
+export type GetDatabaseHostData = {
+    body?: never;
+    path: {
+        database_host: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/database-hosts/{database_host}';
+};
+
+export type GetDatabaseHostErrors = {
+    404: unknown;
+};
+
+export type GetDatabaseHostResponses = {
+    200: DatabaseHostDetails;
+};
+
+export type GetDatabaseHostResponse = GetDatabaseHostResponses[keyof GetDatabaseHostResponses];
+
+export type UpdateDatabaseHostData = {
+    body: DatabaseHostInput;
+    path: {
+        database_host: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/database-hosts/{database_host}';
+};
+
+export type UpdateDatabaseHostErrors = {
+    404: unknown;
+    422: unknown;
+};
+
+export type UpdateDatabaseHostResponses = {
+    200: DatabaseHostDetails;
+};
+
+export type UpdateDatabaseHostResponse = UpdateDatabaseHostResponses[keyof UpdateDatabaseHostResponses];
 
 export type ListEggsData = {
     body?: never;
@@ -3877,6 +4077,125 @@ export type SendMyServerCommandResponses = {
 };
 
 export type SendMyServerCommandResponse = SendMyServerCommandResponses[keyof SendMyServerCommandResponses];
+
+export type ListMyServerDatabasesData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/databases';
+};
+
+export type ListMyServerDatabasesErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type ListMyServerDatabasesResponses = {
+    200: Array<ServerDatabase>;
+};
+
+export type ListMyServerDatabasesResponse = ListMyServerDatabasesResponses[keyof ListMyServerDatabasesResponses];
+
+export type CreateMyServerDatabaseData = {
+    body: DatabaseInput;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/databases';
+};
+
+export type CreateMyServerDatabaseErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The server has as many databases as it can
+     */
+    409: unknown;
+    422: unknown;
+    429: unknown;
+    /**
+     * The database host couldn't make it
+     */
+    502: unknown;
+    /**
+     * There's no database host for this server
+     */
+    503: unknown;
+};
+
+export type CreateMyServerDatabaseResponses = {
+    201: ServerDatabase;
+};
+
+export type CreateMyServerDatabaseResponse = CreateMyServerDatabaseResponses[keyof CreateMyServerDatabaseResponses];
+
+export type DeleteMyServerDatabaseData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The database's id
+         */
+        database: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/databases/{database}';
+};
+
+export type DeleteMyServerDatabaseErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type DeleteMyServerDatabaseResponses = {
+    204: void;
+};
+
+export type DeleteMyServerDatabaseResponse = DeleteMyServerDatabaseResponses[keyof DeleteMyServerDatabaseResponses];
+
+export type RotateMyServerDatabasePasswordData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The database's id
+         */
+        database: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/databases/{database}/password';
+};
+
+export type RotateMyServerDatabasePasswordErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type RotateMyServerDatabasePasswordResponses = {
+    200: ServerDatabase;
+};
+
+export type RotateMyServerDatabasePasswordResponse = RotateMyServerDatabasePasswordResponses[keyof RotateMyServerDatabasePasswordResponses];
 
 export type ChmodMyServerFilesData = {
     body: ChmodFiles;

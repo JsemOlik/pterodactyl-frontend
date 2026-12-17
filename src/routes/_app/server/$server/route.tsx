@@ -3,6 +3,7 @@ import {
 	Archive,
 	CalendarClock,
 	ChevronLeft,
+	Database,
 	FolderOpen,
 	History,
 	Network,
@@ -143,6 +144,16 @@ function Tabs({ server }: { server: MyServer }) {
 				>
 					<Archive />
 					{t("server.tabs.backups")}
+				</Link>
+			) : null}
+			{can(server, "database.read") ? (
+				<Link
+					to="/server/$server/databases"
+					params={params}
+					className={tabLinkClass}
+				>
+					<Database />
+					{t("server.tabs.databases")}
 				</Link>
 			) : null}
 			{can(server, "schedule.read") ? (
