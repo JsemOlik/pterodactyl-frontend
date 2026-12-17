@@ -55,6 +55,9 @@ import { Route as AppAdminServersServerIdManageRouteImport } from './routes/_app
 import { Route as AppAdminServersServerIdStartupRouteImport } from './routes/_app/admin/servers/$serverId/startup'
 import { Route as AppServerServerFilesIndexRouteImport } from './routes/_app/server/$server/files/index'
 import { Route as AppServerServerFilesEditRouteImport } from './routes/_app/server/$server/files/edit'
+import { Route as AppServerServerUsersIndexRouteImport } from './routes/_app/server/$server/users/index'
+import { Route as AppServerServerUsersUserRouteImport } from './routes/_app/server/$server/users/$user'
+import { Route as AppServerServerUsersNewRouteImport } from './routes/_app/server/$server/users/new'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -297,6 +300,23 @@ const AppServerServerFilesEditRoute =
     path: '/files/edit',
     getParentRoute: () => AppServerServerRouteRoute,
   } as any)
+const AppServerServerUsersIndexRoute =
+  AppServerServerUsersIndexRouteImport.update({
+    id: '/users/',
+    path: '/users/',
+    getParentRoute: () => AppServerServerRouteRoute,
+  } as any)
+const AppServerServerUsersUserRoute =
+  AppServerServerUsersUserRouteImport.update({
+    id: '/users/$user',
+    path: '/users/$user',
+    getParentRoute: () => AppServerServerRouteRoute,
+  } as any)
+const AppServerServerUsersNewRoute = AppServerServerUsersNewRouteImport.update({
+  id: '/users/new',
+  path: '/users/new',
+  getParentRoute: () => AppServerServerRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
@@ -339,10 +359,13 @@ export interface FileRoutesByFullPath {
   '/admin/servers/$serverId/manage': typeof AppAdminServersServerIdManageRoute
   '/admin/servers/$serverId/startup': typeof AppAdminServersServerIdStartupRoute
   '/server/$server/files/edit': typeof AppServerServerFilesEditRoute
+  '/server/$server/users/$user': typeof AppServerServerUsersUserRoute
+  '/server/$server/users/new': typeof AppServerServerUsersNewRoute
   '/admin/eggs/$eggId/': typeof AppAdminEggsEggIdIndexRoute
   '/admin/nodes/$nodeId/': typeof AppAdminNodesNodeIdIndexRoute
   '/admin/servers/$serverId/': typeof AppAdminServersServerIdIndexRoute
   '/server/$server/files/': typeof AppServerServerFilesIndexRoute
+  '/server/$server/users/': typeof AppServerServerUsersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
@@ -380,10 +403,13 @@ export interface FileRoutesByTo {
   '/admin/servers/$serverId/manage': typeof AppAdminServersServerIdManageRoute
   '/admin/servers/$serverId/startup': typeof AppAdminServersServerIdStartupRoute
   '/server/$server/files/edit': typeof AppServerServerFilesEditRoute
+  '/server/$server/users/$user': typeof AppServerServerUsersUserRoute
+  '/server/$server/users/new': typeof AppServerServerUsersNewRoute
   '/admin/eggs/$eggId': typeof AppAdminEggsEggIdIndexRoute
   '/admin/nodes/$nodeId': typeof AppAdminNodesNodeIdIndexRoute
   '/admin/servers/$serverId': typeof AppAdminServersServerIdIndexRoute
   '/server/$server/files': typeof AppServerServerFilesIndexRoute
+  '/server/$server/users': typeof AppServerServerUsersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -429,10 +455,13 @@ export interface FileRoutesById {
   '/_app/admin/servers/$serverId/manage': typeof AppAdminServersServerIdManageRoute
   '/_app/admin/servers/$serverId/startup': typeof AppAdminServersServerIdStartupRoute
   '/_app/server/$server/files/edit': typeof AppServerServerFilesEditRoute
+  '/_app/server/$server/users/$user': typeof AppServerServerUsersUserRoute
+  '/_app/server/$server/users/new': typeof AppServerServerUsersNewRoute
   '/_app/admin/eggs/$eggId/': typeof AppAdminEggsEggIdIndexRoute
   '/_app/admin/nodes/$nodeId/': typeof AppAdminNodesNodeIdIndexRoute
   '/_app/admin/servers/$serverId/': typeof AppAdminServersServerIdIndexRoute
   '/_app/server/$server/files/': typeof AppServerServerFilesIndexRoute
+  '/_app/server/$server/users/': typeof AppServerServerUsersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -477,10 +506,13 @@ export interface FileRouteTypes {
     | '/admin/servers/$serverId/manage'
     | '/admin/servers/$serverId/startup'
     | '/server/$server/files/edit'
+    | '/server/$server/users/$user'
+    | '/server/$server/users/new'
     | '/admin/eggs/$eggId/'
     | '/admin/nodes/$nodeId/'
     | '/admin/servers/$serverId/'
     | '/server/$server/files/'
+    | '/server/$server/users/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -518,10 +550,13 @@ export interface FileRouteTypes {
     | '/admin/servers/$serverId/manage'
     | '/admin/servers/$serverId/startup'
     | '/server/$server/files/edit'
+    | '/server/$server/users/$user'
+    | '/server/$server/users/new'
     | '/admin/eggs/$eggId'
     | '/admin/nodes/$nodeId'
     | '/admin/servers/$serverId'
     | '/server/$server/files'
+    | '/server/$server/users'
   id:
     | '__root__'
     | '/_app'
@@ -566,10 +601,13 @@ export interface FileRouteTypes {
     | '/_app/admin/servers/$serverId/manage'
     | '/_app/admin/servers/$serverId/startup'
     | '/_app/server/$server/files/edit'
+    | '/_app/server/$server/users/$user'
+    | '/_app/server/$server/users/new'
     | '/_app/admin/eggs/$eggId/'
     | '/_app/admin/nodes/$nodeId/'
     | '/_app/admin/servers/$serverId/'
     | '/_app/server/$server/files/'
+    | '/_app/server/$server/users/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -901,6 +939,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppServerServerFilesEditRouteImport
       parentRoute: typeof AppServerServerRouteRoute
     }
+    '/_app/server/$server/users/': {
+      id: '/_app/server/$server/users/'
+      path: '/users'
+      fullPath: '/server/$server/users/'
+      preLoaderRoute: typeof AppServerServerUsersIndexRouteImport
+      parentRoute: typeof AppServerServerRouteRoute
+    }
+    '/_app/server/$server/users/$user': {
+      id: '/_app/server/$server/users/$user'
+      path: '/users/$user'
+      fullPath: '/server/$server/users/$user'
+      preLoaderRoute: typeof AppServerServerUsersUserRouteImport
+      parentRoute: typeof AppServerServerRouteRoute
+    }
+    '/_app/server/$server/users/new': {
+      id: '/_app/server/$server/users/new'
+      path: '/users/new'
+      fullPath: '/server/$server/users/new'
+      preLoaderRoute: typeof AppServerServerUsersNewRouteImport
+      parentRoute: typeof AppServerServerRouteRoute
+    }
   }
 }
 
@@ -1012,7 +1071,10 @@ interface AppServerServerRouteRouteChildren {
   AppServerServerStartupRoute: typeof AppServerServerStartupRoute
   AppServerServerIndexRoute: typeof AppServerServerIndexRoute
   AppServerServerFilesEditRoute: typeof AppServerServerFilesEditRoute
+  AppServerServerUsersUserRoute: typeof AppServerServerUsersUserRoute
+  AppServerServerUsersNewRoute: typeof AppServerServerUsersNewRoute
   AppServerServerFilesIndexRoute: typeof AppServerServerFilesIndexRoute
+  AppServerServerUsersIndexRoute: typeof AppServerServerUsersIndexRoute
 }
 
 const AppServerServerRouteRouteChildren: AppServerServerRouteRouteChildren = {
@@ -1021,7 +1083,10 @@ const AppServerServerRouteRouteChildren: AppServerServerRouteRouteChildren = {
   AppServerServerStartupRoute: AppServerServerStartupRoute,
   AppServerServerIndexRoute: AppServerServerIndexRoute,
   AppServerServerFilesEditRoute: AppServerServerFilesEditRoute,
+  AppServerServerUsersUserRoute: AppServerServerUsersUserRoute,
+  AppServerServerUsersNewRoute: AppServerServerUsersNewRoute,
   AppServerServerFilesIndexRoute: AppServerServerFilesIndexRoute,
+  AppServerServerUsersIndexRoute: AppServerServerUsersIndexRoute,
 }
 
 const AppServerServerRouteRouteWithChildren =

@@ -4,6 +4,7 @@ export const server = {
 	tabs: {
 		console: "Console",
 		files: "Files",
+		users: "Users",
 		startup: "Startup",
 		network: "Network",
 		settings: "Settings",
@@ -62,6 +63,241 @@ export const server = {
 		reconnecting: "Lost the connection to the server. Reconnecting…",
 		failed: "Couldn't connect to the server.",
 		failedBecause: "Couldn't connect to the server: {{error}}",
+	},
+	users: {
+		title: "Users",
+		body: "People you let use this server, and what each of them can do.",
+		add: "Add user",
+		addTitle: "Add a user",
+		addBody:
+			"Choose what they can do. Someone without an account gets an email to set a password.",
+		back: "Users",
+		email: "Email",
+		emailHint: "If they don't have an account yet, one is made for them.",
+		permissions: "Permissions",
+		permissionsHint: "The console connection is always included.",
+		permissionsHintSubuser:
+			"You can only give permissions you have yourself. The console connection is always included.",
+		permissionsReadOnly:
+			"You can see this user's permissions but not change them.",
+		selectAll: "Select all",
+		selectNone: "Select none",
+		added: "Added {{email}}.",
+		saved: "Permissions saved.",
+		you: "You",
+		twoFactor: "2FA",
+		permissionCount_one: "{{count}} permission",
+		permissionCount_other: "{{count}} permissions",
+		emptyTitle: "No other users yet",
+		emptyBody:
+			"Add someone to let them use this server with the permissions you pick.",
+		openNamed: "Open {{name}}",
+		removeNamed: "Remove {{name}}",
+		remove: "Remove",
+		removeTitle: "Remove {{name}}?",
+		removeBody:
+			"They lose access right away, and their open console and SFTP sessions are closed.",
+		removed: "User removed.",
+		notFound: "This user doesn't have access to this server.",
+		groups: {
+			control: {
+				title: "Console and power",
+				description: "Run commands and start or stop the server.",
+				console: {
+					label: "Send commands",
+					description: "Type commands into the server console.",
+				},
+				start: {
+					label: "Start",
+					description: "Start the server when it's offline.",
+				},
+				stop: {
+					label: "Stop",
+					description: "Stop the server, or kill it while it's stopping.",
+				},
+				restart: {
+					label: "Restart",
+					description: "Restart the server.",
+				},
+			},
+			user: {
+				title: "Users",
+				description: "Manage who else can use this server.",
+				create: {
+					label: "Add users",
+					description: "Invite people. They can only get permissions you have.",
+				},
+				read: {
+					label: "See users",
+					description: "See who has access and what they can do.",
+				},
+				update: {
+					label: "Change permissions",
+					description: "Change what other users can do.",
+				},
+				delete: {
+					label: "Remove users",
+					description: "Take away someone's access.",
+				},
+			},
+			file: {
+				title: "Files",
+				description: "Work with the server's files.",
+				create: {
+					label: "Create",
+					description: "Create files and folders, and upload.",
+				},
+				read: {
+					label: "Browse",
+					description: "List files and folders.",
+				},
+				"read-content": {
+					label: "Open and download",
+					description: "Read files' contents and download them.",
+				},
+				update: {
+					label: "Edit",
+					description: "Change files, rename, move and set permissions.",
+				},
+				delete: {
+					label: "Delete",
+					description: "Delete files and folders.",
+				},
+				archive: {
+					label: "Archives",
+					description: "Compress files and extract archives.",
+				},
+				sftp: {
+					label: "SFTP",
+					description:
+						"Sign in over SFTP. What they can do there follows the permissions above.",
+				},
+			},
+			backup: {
+				title: "Backups",
+				description: "Make and restore backups.",
+				create: {
+					label: "Create",
+					description: "Make new backups.",
+				},
+				read: {
+					label: "See",
+					description: "See the list of backups.",
+				},
+				delete: {
+					label: "Delete",
+					description: "Delete backups.",
+				},
+				download: {
+					label: "Download",
+					description: "Download backups.",
+				},
+				restore: {
+					label: "Restore",
+					description: "Restore a backup, replacing the server's files.",
+				},
+			},
+			allocation: {
+				title: "Network",
+				description: "The server's IP addresses and ports.",
+				read: {
+					label: "See",
+					description: "See the server's addresses and ports.",
+				},
+				create: {
+					label: "Add",
+					description: "Add ports, up to the server's limit.",
+				},
+				update: {
+					label: "Change",
+					description: "Change notes and the primary address.",
+				},
+				delete: {
+					label: "Remove",
+					description: "Remove ports.",
+				},
+			},
+			startup: {
+				title: "Startup",
+				description: "How the server starts.",
+				read: {
+					label: "See",
+					description: "See the startup command and variables.",
+				},
+				update: {
+					label: "Change variables",
+					description: "Change the startup variables.",
+				},
+				"docker-image": {
+					label: "Change image",
+					description: "Pick another of the egg's Docker images.",
+				},
+			},
+			database: {
+				title: "Databases",
+				description: "The server's databases.",
+				create: {
+					label: "Create",
+					description: "Create databases.",
+				},
+				read: {
+					label: "See",
+					description: "See the server's databases.",
+				},
+				update: {
+					label: "Rotate passwords",
+					description: "Reset database passwords.",
+				},
+				delete: {
+					label: "Delete",
+					description: "Delete databases.",
+				},
+				view_password: {
+					label: "See passwords",
+					description: "See database passwords.",
+				},
+			},
+			schedule: {
+				title: "Schedules",
+				description: "Tasks that run on a schedule.",
+				create: {
+					label: "Create",
+					description: "Create schedules.",
+				},
+				read: {
+					label: "See",
+					description: "See schedules and their tasks.",
+				},
+				update: {
+					label: "Change",
+					description: "Change schedules and their tasks.",
+				},
+				delete: {
+					label: "Delete",
+					description: "Delete schedules.",
+				},
+			},
+			settings: {
+				title: "Settings",
+				description: "The server's settings.",
+				rename: {
+					label: "Rename",
+					description: "Change the server's name and description.",
+				},
+				reinstall: {
+					label: "Reinstall",
+					description: "Run the egg's install script again.",
+				},
+			},
+			activity: {
+				title: "Activity",
+				description: "What's been done on this server.",
+				read: {
+					label: "See activity",
+					description: "See the server's activity log.",
+				},
+			},
+		},
 	},
 	files: {
 		location: "Folder",
