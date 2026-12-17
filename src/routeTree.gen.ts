@@ -24,6 +24,9 @@ import { Route as AppAdminLocationsRouteImport } from './routes/_app/admin/locat
 import { Route as AppAdminTagsRouteImport } from './routes/_app/admin/tags'
 import { Route as AppServerServerRouteRouteImport } from './routes/_app/server/$server/route'
 import { Route as GuestPasswordForgotRouteImport } from './routes/_guest/password/forgot'
+import { Route as AppAdminDatabaseHostsIndexRouteImport } from './routes/_app/admin/database-hosts/index'
+import { Route as AppAdminDatabaseHostsHostIdRouteImport } from './routes/_app/admin/database-hosts/$hostId'
+import { Route as AppAdminDatabaseHostsNewRouteImport } from './routes/_app/admin/database-hosts/new'
 import { Route as AppAdminEggsIndexRouteImport } from './routes/_app/admin/eggs/index'
 import { Route as AppAdminEggsEggIdRouteRouteImport } from './routes/_app/admin/eggs/$eggId/route'
 import { Route as AppAdminEggsCatalogRouteImport } from './routes/_app/admin/eggs/catalog'
@@ -137,6 +140,24 @@ const GuestPasswordForgotRoute = GuestPasswordForgotRouteImport.update({
   path: '/password/forgot',
   getParentRoute: () => GuestRoute,
 } as any)
+const AppAdminDatabaseHostsIndexRoute =
+  AppAdminDatabaseHostsIndexRouteImport.update({
+    id: '/database-hosts/',
+    path: '/database-hosts/',
+    getParentRoute: () => AppAdminRouteRoute,
+  } as any)
+const AppAdminDatabaseHostsHostIdRoute =
+  AppAdminDatabaseHostsHostIdRouteImport.update({
+    id: '/database-hosts/$hostId',
+    path: '/database-hosts/$hostId',
+    getParentRoute: () => AppAdminRouteRoute,
+  } as any)
+const AppAdminDatabaseHostsNewRoute =
+  AppAdminDatabaseHostsNewRouteImport.update({
+    id: '/database-hosts/new',
+    path: '/database-hosts/new',
+    getParentRoute: () => AppAdminRouteRoute,
+  } as any)
 const AppAdminEggsIndexRoute = AppAdminEggsIndexRouteImport.update({
   id: '/eggs/',
   path: '/eggs/',
@@ -368,6 +389,8 @@ export interface FileRoutesByFullPath {
   '/admin/eggs/$eggId': typeof AppAdminEggsEggIdRouteRouteWithChildren
   '/admin/nodes/$nodeId': typeof AppAdminNodesNodeIdRouteRouteWithChildren
   '/admin/servers/$serverId': typeof AppAdminServersServerIdRouteRouteWithChildren
+  '/admin/database-hosts/$hostId': typeof AppAdminDatabaseHostsHostIdRoute
+  '/admin/database-hosts/new': typeof AppAdminDatabaseHostsNewRoute
   '/admin/eggs/catalog': typeof AppAdminEggsCatalogRoute
   '/admin/eggs/new': typeof AppAdminEggsNewRoute
   '/admin/mounts/$mountId': typeof AppAdminMountsMountIdRoute
@@ -381,6 +404,7 @@ export interface FileRoutesByFullPath {
   '/server/$server/settings': typeof AppServerServerSettingsRoute
   '/server/$server/startup': typeof AppServerServerStartupRoute
   '/password/reset/$token': typeof GuestPasswordResetTokenRoute
+  '/admin/database-hosts/': typeof AppAdminDatabaseHostsIndexRoute
   '/admin/eggs/': typeof AppAdminEggsIndexRoute
   '/admin/mounts/': typeof AppAdminMountsIndexRoute
   '/admin/nodes/': typeof AppAdminNodesIndexRoute
@@ -417,6 +441,8 @@ export interface FileRoutesByTo {
   '/password/forgot': typeof GuestPasswordForgotRoute
   '/account': typeof AppAccountIndexRoute
   '/admin': typeof AppAdminIndexRoute
+  '/admin/database-hosts/$hostId': typeof AppAdminDatabaseHostsHostIdRoute
+  '/admin/database-hosts/new': typeof AppAdminDatabaseHostsNewRoute
   '/admin/eggs/catalog': typeof AppAdminEggsCatalogRoute
   '/admin/eggs/new': typeof AppAdminEggsNewRoute
   '/admin/mounts/$mountId': typeof AppAdminMountsMountIdRoute
@@ -430,6 +456,7 @@ export interface FileRoutesByTo {
   '/server/$server/settings': typeof AppServerServerSettingsRoute
   '/server/$server/startup': typeof AppServerServerStartupRoute
   '/password/reset/$token': typeof GuestPasswordResetTokenRoute
+  '/admin/database-hosts': typeof AppAdminDatabaseHostsIndexRoute
   '/admin/eggs': typeof AppAdminEggsIndexRoute
   '/admin/mounts': typeof AppAdminMountsIndexRoute
   '/admin/nodes': typeof AppAdminNodesIndexRoute
@@ -474,6 +501,8 @@ export interface FileRoutesById {
   '/_app/admin/eggs/$eggId': typeof AppAdminEggsEggIdRouteRouteWithChildren
   '/_app/admin/nodes/$nodeId': typeof AppAdminNodesNodeIdRouteRouteWithChildren
   '/_app/admin/servers/$serverId': typeof AppAdminServersServerIdRouteRouteWithChildren
+  '/_app/admin/database-hosts/$hostId': typeof AppAdminDatabaseHostsHostIdRoute
+  '/_app/admin/database-hosts/new': typeof AppAdminDatabaseHostsNewRoute
   '/_app/admin/eggs/catalog': typeof AppAdminEggsCatalogRoute
   '/_app/admin/eggs/new': typeof AppAdminEggsNewRoute
   '/_app/admin/mounts/$mountId': typeof AppAdminMountsMountIdRoute
@@ -487,6 +516,7 @@ export interface FileRoutesById {
   '/_app/server/$server/settings': typeof AppServerServerSettingsRoute
   '/_app/server/$server/startup': typeof AppServerServerStartupRoute
   '/_guest/password/reset/$token': typeof GuestPasswordResetTokenRoute
+  '/_app/admin/database-hosts/': typeof AppAdminDatabaseHostsIndexRoute
   '/_app/admin/eggs/': typeof AppAdminEggsIndexRoute
   '/_app/admin/mounts/': typeof AppAdminMountsIndexRoute
   '/_app/admin/nodes/': typeof AppAdminNodesIndexRoute
@@ -530,6 +560,8 @@ export interface FileRouteTypes {
     | '/admin/eggs/$eggId'
     | '/admin/nodes/$nodeId'
     | '/admin/servers/$serverId'
+    | '/admin/database-hosts/$hostId'
+    | '/admin/database-hosts/new'
     | '/admin/eggs/catalog'
     | '/admin/eggs/new'
     | '/admin/mounts/$mountId'
@@ -543,6 +575,7 @@ export interface FileRouteTypes {
     | '/server/$server/settings'
     | '/server/$server/startup'
     | '/password/reset/$token'
+    | '/admin/database-hosts/'
     | '/admin/eggs/'
     | '/admin/mounts/'
     | '/admin/nodes/'
@@ -579,6 +612,8 @@ export interface FileRouteTypes {
     | '/password/forgot'
     | '/account'
     | '/admin'
+    | '/admin/database-hosts/$hostId'
+    | '/admin/database-hosts/new'
     | '/admin/eggs/catalog'
     | '/admin/eggs/new'
     | '/admin/mounts/$mountId'
@@ -592,6 +627,7 @@ export interface FileRouteTypes {
     | '/server/$server/settings'
     | '/server/$server/startup'
     | '/password/reset/$token'
+    | '/admin/database-hosts'
     | '/admin/eggs'
     | '/admin/mounts'
     | '/admin/nodes'
@@ -635,6 +671,8 @@ export interface FileRouteTypes {
     | '/_app/admin/eggs/$eggId'
     | '/_app/admin/nodes/$nodeId'
     | '/_app/admin/servers/$serverId'
+    | '/_app/admin/database-hosts/$hostId'
+    | '/_app/admin/database-hosts/new'
     | '/_app/admin/eggs/catalog'
     | '/_app/admin/eggs/new'
     | '/_app/admin/mounts/$mountId'
@@ -648,6 +686,7 @@ export interface FileRouteTypes {
     | '/_app/server/$server/settings'
     | '/_app/server/$server/startup'
     | '/_guest/password/reset/$token'
+    | '/_app/admin/database-hosts/'
     | '/_app/admin/eggs/'
     | '/_app/admin/mounts/'
     | '/_app/admin/nodes/'
@@ -784,6 +823,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/password/forgot'
       preLoaderRoute: typeof GuestPasswordForgotRouteImport
       parentRoute: typeof GuestRoute
+    }
+    '/_app/admin/database-hosts/': {
+      id: '/_app/admin/database-hosts/'
+      path: '/database-hosts'
+      fullPath: '/admin/database-hosts/'
+      preLoaderRoute: typeof AppAdminDatabaseHostsIndexRouteImport
+      parentRoute: typeof AppAdminRouteRoute
+    }
+    '/_app/admin/database-hosts/$hostId': {
+      id: '/_app/admin/database-hosts/$hostId'
+      path: '/database-hosts/$hostId'
+      fullPath: '/admin/database-hosts/$hostId'
+      preLoaderRoute: typeof AppAdminDatabaseHostsHostIdRouteImport
+      parentRoute: typeof AppAdminRouteRoute
+    }
+    '/_app/admin/database-hosts/new': {
+      id: '/_app/admin/database-hosts/new'
+      path: '/database-hosts/new'
+      fullPath: '/admin/database-hosts/new'
+      preLoaderRoute: typeof AppAdminDatabaseHostsNewRouteImport
+      parentRoute: typeof AppAdminRouteRoute
     }
     '/_app/admin/eggs/': {
       id: '/_app/admin/eggs/'
@@ -1127,12 +1187,15 @@ interface AppAdminRouteRouteChildren {
   AppAdminEggsEggIdRouteRoute: typeof AppAdminEggsEggIdRouteRouteWithChildren
   AppAdminNodesNodeIdRouteRoute: typeof AppAdminNodesNodeIdRouteRouteWithChildren
   AppAdminServersServerIdRouteRoute: typeof AppAdminServersServerIdRouteRouteWithChildren
+  AppAdminDatabaseHostsHostIdRoute: typeof AppAdminDatabaseHostsHostIdRoute
+  AppAdminDatabaseHostsNewRoute: typeof AppAdminDatabaseHostsNewRoute
   AppAdminEggsCatalogRoute: typeof AppAdminEggsCatalogRoute
   AppAdminEggsNewRoute: typeof AppAdminEggsNewRoute
   AppAdminMountsMountIdRoute: typeof AppAdminMountsMountIdRoute
   AppAdminMountsNewRoute: typeof AppAdminMountsNewRoute
   AppAdminNodesNewRoute: typeof AppAdminNodesNewRoute
   AppAdminServersNewRoute: typeof AppAdminServersNewRoute
+  AppAdminDatabaseHostsIndexRoute: typeof AppAdminDatabaseHostsIndexRoute
   AppAdminEggsIndexRoute: typeof AppAdminEggsIndexRoute
   AppAdminMountsIndexRoute: typeof AppAdminMountsIndexRoute
   AppAdminNodesIndexRoute: typeof AppAdminNodesIndexRoute
@@ -1147,12 +1210,15 @@ const AppAdminRouteRouteChildren: AppAdminRouteRouteChildren = {
   AppAdminNodesNodeIdRouteRoute: AppAdminNodesNodeIdRouteRouteWithChildren,
   AppAdminServersServerIdRouteRoute:
     AppAdminServersServerIdRouteRouteWithChildren,
+  AppAdminDatabaseHostsHostIdRoute: AppAdminDatabaseHostsHostIdRoute,
+  AppAdminDatabaseHostsNewRoute: AppAdminDatabaseHostsNewRoute,
   AppAdminEggsCatalogRoute: AppAdminEggsCatalogRoute,
   AppAdminEggsNewRoute: AppAdminEggsNewRoute,
   AppAdminMountsMountIdRoute: AppAdminMountsMountIdRoute,
   AppAdminMountsNewRoute: AppAdminMountsNewRoute,
   AppAdminNodesNewRoute: AppAdminNodesNewRoute,
   AppAdminServersNewRoute: AppAdminServersNewRoute,
+  AppAdminDatabaseHostsIndexRoute: AppAdminDatabaseHostsIndexRoute,
   AppAdminEggsIndexRoute: AppAdminEggsIndexRoute,
   AppAdminMountsIndexRoute: AppAdminMountsIndexRoute,
   AppAdminNodesIndexRoute: AppAdminNodesIndexRoute,

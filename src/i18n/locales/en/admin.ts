@@ -415,6 +415,53 @@ export const admin = {
 		readOnlyBadge: "Read-only",
 		userBadge: "User-mountable",
 	},
+	databaseHosts: {
+		title: "Database hosts",
+		description:
+			"MySQL and MariaDB servers where the panel makes databases for game servers.",
+		create: "New host",
+		createTitle: "New database host",
+		name: "Name",
+		address: "Address",
+		host: "Host",
+		hostHint: "A hostname or IP address the panel and game servers can reach.",
+		port: "Port",
+		username: "Username",
+		usernameHint:
+			"An account that can create databases and users, and grant on them.",
+		password: "Password",
+		passwordKeep: "Leave it blank to keep the current password.",
+		node: "Node",
+		nodeHint:
+			"Servers on this node get their databases here. Any node uses it when a node has no host of its own.",
+		anyNode: "Any node",
+		databases: "Databases",
+		checked: "The panel signs in to the host before saving it.",
+		checking: "Checking the host…",
+		emptyTitle: "No database hosts yet",
+		emptyBody:
+			"Add a MySQL or MariaDB server so server owners can make databases for their plugins and mods.",
+		created: "Database host added.",
+		saved: "Database host saved.",
+		deleted: "Database host deleted.",
+		back: "Database hosts",
+		settings: "Settings",
+		settingsBody:
+			"How the panel signs in to the host, and which servers use it.",
+		databasesTitle: "Databases",
+		databasesBody: "The databases servers have on this host.",
+		database: "Database",
+		remote: "Connections from",
+		server: "Server",
+		noDatabases: "No server has a database here yet.",
+		deleteTitle: "Delete this host",
+		deleteBody: "The panel stops using it. Nothing on the host is changed.",
+		deleteInUse:
+			"Servers still have databases on this host. Delete those first.",
+		deleteConfirmTitle: "Delete {{name}}?",
+		deleteConfirmBody:
+			"The host is removed from the panel. Nothing on the host itself is deleted.",
+	},
 	servers: {
 		title: "Servers",
 		description: "Every server on the panel, on every node.",
