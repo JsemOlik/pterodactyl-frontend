@@ -1,7 +1,18 @@
+import { usePanelLogo } from "#/api/use-panel-name";
 import { cn } from "#/lib/utils";
 
-/** Placeholder mark: a folded wing. Replace with the final brand asset. */
+/** The panel's uploaded logo, or the default mark: a folded wing. */
 export function LogoMark({ className }: { className?: string }) {
+	const logo = usePanelLogo();
+	if (logo) {
+		return (
+			<img
+				src={logo}
+				alt=""
+				className={cn("size-5 shrink-0 rounded object-contain", className)}
+			/>
+		);
+	}
 	return (
 		// biome-ignore lint/a11y/noSvgWithoutTitle: decorative; the brand name is always rendered next to it or as an aria-label.
 		<svg
