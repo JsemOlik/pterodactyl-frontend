@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { usePanelName } from "#/api/use-panel-name";
 import { Sheet, SheetContent, SheetTitle } from "#/components/ui/sheet";
 import { Tooltip } from "#/components/ui/tooltip";
 import { cn } from "#/lib/utils";
@@ -9,7 +10,7 @@ import { useNavSections } from "./nav";
 import { modKey, useShell } from "./shell-state";
 
 function Brand({ collapsed }: { collapsed: boolean }) {
-	const { t } = useTranslation();
+	const panelName = usePanelName();
 	return (
 		<Link
 			to="/"
@@ -20,7 +21,7 @@ function Brand({ collapsed }: { collapsed: boolean }) {
 		>
 			<LogoMark />
 			<span className={cn("truncate text-sm", collapsed && "sr-only")}>
-				{t("app.name")}
+				{panelName}
 			</span>
 		</Link>
 	);

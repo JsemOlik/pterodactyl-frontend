@@ -533,6 +533,13 @@ export type ForgotPassword = {
     email: string;
 };
 
+export type GeneralResource = {
+    /**
+     * Shown in the browser tab, emails and authenticator apps.
+     */
+    name: string;
+};
+
 /**
  * A database on a host, and the server it belongs to.
  */
@@ -613,6 +620,30 @@ export type Login = {
 export type LoginResult = {
     account?: AccountResource | null;
     two_factor_required: boolean;
+};
+
+/**
+ * What the panel sends email with. The values are the saved settings, or `.env`'s until they're saved.
+ */
+export type MailResource = {
+    editable: boolean;
+    /**
+     * `tls`, `starttls` or `none`.
+     */
+    encryption: string;
+    from_address: string;
+    from_name: string;
+    /**
+     * Whether a password is set. The password itself is never returned.
+     */
+    has_password: boolean;
+    host?: string | null;
+    /**
+     * `MAIL_MAILER`. The SMTP settings below can only be changed when it's `smtp`.
+     */
+    mailer: string;
+    port?: number | null;
+    username?: string | null;
 };
 
 export type Meta = {
@@ -1518,6 +1549,11 @@ export type ServerVariableResource = {
     value: string;
 };
 
+export type SettingsResource = {
+    general: GeneralResource;
+    mail: MailResource;
+};
+
 export type Sftp = {
     host: string;
     port: number;
@@ -1861,6 +1897,10 @@ export type UpdateEmail = {
     password: string;
 };
 
+export type UpdateGeneral = {
+    name: string;
+};
+
 export type UpdateImage = {
     /**
      * One of the egg's images.
@@ -1871,6 +1911,22 @@ export type UpdateImage = {
 export type UpdateLocation = {
     long?: string | null;
     short: string;
+};
+
+export type UpdateMail = {
+    /**
+     * `tls` (usually port 465), `starttls` (587) or `none` (only for local relays).
+     */
+    encryption: string;
+    from_address: string;
+    from_name: string;
+    host: string;
+    /**
+     * Left out, the saved password is kept. Empty or `null` removes it.
+     */
+    password?: string | null;
+    port: number;
+    username?: string | null;
 };
 
 export type UpdateMyServerAllocation = {
@@ -3590,6 +3646,77 @@ export type StartServerTransferResponses = {
 };
 
 export type StartServerTransferResponse = StartServerTransferResponses[keyof StartServerTransferResponses];
+
+export type GetSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/settings';
+};
+
+export type GetSettingsResponses = {
+    200: SettingsResource;
+};
+
+export type GetSettingsResponse = GetSettingsResponses[keyof GetSettingsResponses];
+
+export type UpdateGeneralSettingsData = {
+    body: UpdateGeneral;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/settings/general';
+};
+
+export type UpdateGeneralSettingsErrors = {
+    422: unknown;
+};
+
+export type UpdateGeneralSettingsResponses = {
+    200: SettingsResource;
+};
+
+export type UpdateGeneralSettingsResponse = UpdateGeneralSettingsResponses[keyof UpdateGeneralSettingsResponses];
+
+export type UpdateMailSettingsData = {
+    body: UpdateMail;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/settings/mail';
+};
+
+export type UpdateMailSettingsErrors = {
+    /**
+     * The panel doesn't send email over SMTP
+     */
+    409: unknown;
+    422: unknown;
+};
+
+export type UpdateMailSettingsResponses = {
+    200: SettingsResource;
+};
+
+export type UpdateMailSettingsResponse = UpdateMailSettingsResponses[keyof UpdateMailSettingsResponses];
+
+export type SendTestEmailData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/settings/mail/test';
+};
+
+export type SendTestEmailErrors = {
+    /**
+     * The mail server couldn't be reached or refused the email
+     */
+    502: unknown;
+};
+
+export type SendTestEmailResponses = {
+    204: void;
+};
+
+export type SendTestEmailResponse = SendTestEmailResponses[keyof SendTestEmailResponses];
 
 export type ListTagsData = {
     body?: never;
