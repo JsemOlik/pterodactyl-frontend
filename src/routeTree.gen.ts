@@ -20,6 +20,7 @@ import { Route as AppAccountApiKeysRouteImport } from './routes/_app/account/api
 import { Route as AppAccountSecurityRouteImport } from './routes/_app/account/security'
 import { Route as AppAccountSshKeysRouteImport } from './routes/_app/account/ssh-keys'
 import { Route as AppAdminIndexRouteImport } from './routes/_app/admin/index'
+import { Route as AppAdminApplicationKeysRouteImport } from './routes/_app/admin/application-keys'
 import { Route as AppAdminLocationsRouteImport } from './routes/_app/admin/locations'
 import { Route as AppAdminTagsRouteImport } from './routes/_app/admin/tags'
 import { Route as AppServerServerRouteRouteImport } from './routes/_app/server/$server/route'
@@ -118,6 +119,11 @@ const AppAccountSshKeysRoute = AppAccountSshKeysRouteImport.update({
 const AppAdminIndexRoute = AppAdminIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppAdminRouteRoute,
+} as any)
+const AppAdminApplicationKeysRoute = AppAdminApplicationKeysRouteImport.update({
+  id: '/application-keys',
+  path: '/application-keys',
   getParentRoute: () => AppAdminRouteRoute,
 } as any)
 const AppAdminLocationsRoute = AppAdminLocationsRouteImport.update({
@@ -381,6 +387,7 @@ export interface FileRoutesByFullPath {
   '/account/api-keys': typeof AppAccountApiKeysRoute
   '/account/security': typeof AppAccountSecurityRoute
   '/account/ssh-keys': typeof AppAccountSshKeysRoute
+  '/admin/application-keys': typeof AppAdminApplicationKeysRoute
   '/admin/locations': typeof AppAdminLocationsRoute
   '/admin/tags': typeof AppAdminTagsRoute
   '/password/forgot': typeof GuestPasswordForgotRoute
@@ -436,6 +443,7 @@ export interface FileRoutesByTo {
   '/account/api-keys': typeof AppAccountApiKeysRoute
   '/account/security': typeof AppAccountSecurityRoute
   '/account/ssh-keys': typeof AppAccountSshKeysRoute
+  '/admin/application-keys': typeof AppAdminApplicationKeysRoute
   '/admin/locations': typeof AppAdminLocationsRoute
   '/admin/tags': typeof AppAdminTagsRoute
   '/password/forgot': typeof GuestPasswordForgotRoute
@@ -493,6 +501,7 @@ export interface FileRoutesById {
   '/_app/account/api-keys': typeof AppAccountApiKeysRoute
   '/_app/account/security': typeof AppAccountSecurityRoute
   '/_app/account/ssh-keys': typeof AppAccountSshKeysRoute
+  '/_app/admin/application-keys': typeof AppAdminApplicationKeysRoute
   '/_app/admin/locations': typeof AppAdminLocationsRoute
   '/_app/admin/tags': typeof AppAdminTagsRoute
   '/_guest/password/forgot': typeof GuestPasswordForgotRoute
@@ -552,6 +561,7 @@ export interface FileRouteTypes {
     | '/account/api-keys'
     | '/account/security'
     | '/account/ssh-keys'
+    | '/admin/application-keys'
     | '/admin/locations'
     | '/admin/tags'
     | '/password/forgot'
@@ -607,6 +617,7 @@ export interface FileRouteTypes {
     | '/account/api-keys'
     | '/account/security'
     | '/account/ssh-keys'
+    | '/admin/application-keys'
     | '/admin/locations'
     | '/admin/tags'
     | '/password/forgot'
@@ -663,6 +674,7 @@ export interface FileRouteTypes {
     | '/_app/account/api-keys'
     | '/_app/account/security'
     | '/_app/account/ssh-keys'
+    | '/_app/admin/application-keys'
     | '/_app/admin/locations'
     | '/_app/admin/tags'
     | '/_guest/password/forgot'
@@ -794,6 +806,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AppAdminIndexRouteImport
+      parentRoute: typeof AppAdminRouteRoute
+    }
+    '/_app/admin/application-keys': {
+      id: '/_app/admin/application-keys'
+      path: '/application-keys'
+      fullPath: '/admin/application-keys'
+      preLoaderRoute: typeof AppAdminApplicationKeysRouteImport
       parentRoute: typeof AppAdminRouteRoute
     }
     '/_app/admin/locations': {
@@ -1181,6 +1200,7 @@ const AppAdminServersServerIdRouteRouteWithChildren =
   )
 
 interface AppAdminRouteRouteChildren {
+  AppAdminApplicationKeysRoute: typeof AppAdminApplicationKeysRoute
   AppAdminLocationsRoute: typeof AppAdminLocationsRoute
   AppAdminTagsRoute: typeof AppAdminTagsRoute
   AppAdminIndexRoute: typeof AppAdminIndexRoute
@@ -1203,6 +1223,7 @@ interface AppAdminRouteRouteChildren {
 }
 
 const AppAdminRouteRouteChildren: AppAdminRouteRouteChildren = {
+  AppAdminApplicationKeysRoute: AppAdminApplicationKeysRoute,
   AppAdminLocationsRoute: AppAdminLocationsRoute,
   AppAdminTagsRoute: AppAdminTagsRoute,
   AppAdminIndexRoute: AppAdminIndexRoute,

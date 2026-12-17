@@ -3,7 +3,7 @@ import {
 	Link,
 	type LinkOptions,
 } from "@tanstack/react-router";
-import { Egg, FolderSymlink, MapPin, Server, Tags } from "lucide-react";
+import { Egg, FolderSymlink, MapPin, Plug, Server, Tags } from "lucide-react";
 import type * as React from "react";
 import { useTranslation } from "react-i18next";
 import { Page, PageHeader } from "#/components/shell/page";
@@ -51,6 +51,12 @@ function AdminPage() {
 					icon={<FolderSymlink />}
 					title={t("admin.overview.mounts")}
 					body={t("admin.overview.mountsBody")}
+				/>
+				<Section
+					to="/admin/application-keys"
+					icon={<Plug />}
+					title={t("admin.overview.applicationKeys")}
+					body={t("admin.overview.applicationKeysBody")}
 				/>
 			</div>
 		</Page>
