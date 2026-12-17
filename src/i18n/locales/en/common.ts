@@ -27,6 +27,7 @@ export const common = {
 		adminMounts: "Mounts",
 		adminDatabaseHosts: "Database hosts",
 		adminApplicationKeys: "Application keys",
+		adminSettings: "Settings",
 		collapse: "Collapse sidebar",
 		expand: "Expand sidebar",
 		openMenu: "Open menu",

@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { useTranslation } from "react-i18next";
 import { fetchAccount } from "#/api/session";
+import { usePanelName } from "#/api/use-panel-name";
 import { LogoMark } from "#/components/shell/logo";
 import { ThemeMenu } from "#/components/shell/top-bar";
 
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_guest")({
 });
 
 function GuestLayout() {
-	const { t } = useTranslation();
+	const panelName = usePanelName();
 	return (
 		<div className="relative flex min-h-dvh flex-col bg-bg">
 			{/* Faint dot grid: the only decoration on the auth screens. */}
@@ -27,7 +27,7 @@ function GuestLayout() {
 			<header className="relative flex h-14 items-center justify-between px-4 sm:px-6">
 				<span className="flex items-center gap-2 text-sm font-semibold tracking-tight">
 					<LogoMark />
-					{t("app.name")}
+					{panelName}
 				</span>
 				<ThemeMenu />
 			</header>

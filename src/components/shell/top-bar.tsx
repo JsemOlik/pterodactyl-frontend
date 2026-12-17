@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAccount } from "#/api/use-account";
+import { usePanelName } from "#/api/use-panel-name";
 import { useSignOut } from "#/api/use-sign-out";
 import { Button } from "#/components/ui/button";
 import {
@@ -137,6 +138,7 @@ function UserMenu() {
 
 export function TopBar() {
 	const { t } = useTranslation();
+	const panelName = usePanelName();
 	const { setMobileNavOpen } = useShell();
 	return (
 		<header className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-2 border-b border-border bg-bg/85 px-3 backdrop-blur-md sm:px-4">
@@ -149,7 +151,7 @@ export function TopBar() {
 			>
 				<Menu />
 			</Button>
-			<Link to="/" className="md:hidden" aria-label={t("app.name")}>
+			<Link to="/" className="md:hidden" aria-label={panelName}>
 				<LogoMark />
 			</Link>
 			<div className="flex min-w-0 flex-1 justify-center md:justify-start">

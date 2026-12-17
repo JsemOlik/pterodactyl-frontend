@@ -3,6 +3,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { PanelTitle } from "#/api/use-panel-name";
 import { NotFound, RouteError } from "#/components/shell/route-states";
 import { Toaster } from "#/components/ui/toaster";
 import { TooltipProvider } from "#/components/ui/tooltip";
@@ -20,6 +21,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 function RootComponent() {
 	return (
 		<TooltipProvider>
+			<PanelTitle />
 			<Outlet />
 			<Toaster />
 			{/* Stripped from production builds by @tanstack/devtools-vite. */}
