@@ -6,6 +6,7 @@ import {
 	Settings,
 	SlidersHorizontal,
 	SquareTerminal,
+	Users,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getMyServerOptions } from "#/api/generated/@tanstack/react-query.gen";
@@ -119,6 +120,16 @@ function Tabs({ server }: { server: MyServer }) {
 				>
 					<FolderOpen />
 					{t("server.tabs.files")}
+				</Link>
+			) : null}
+			{can(server, "user.read") ? (
+				<Link
+					to="/server/$server/users"
+					params={params}
+					className={tabLinkClass}
+				>
+					<Users />
+					{t("server.tabs.users")}
 				</Link>
 			) : null}
 			{can(server, "startup.read") ? (
