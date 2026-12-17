@@ -118,7 +118,12 @@ function ServersPage() {
 function ServerRow({ server }: { server: MyServer }) {
 	const { t } = useTranslation();
 	const blocked =
-		server.status ?? (server.is_node_under_maintenance ? "maintenance" : null);
+		server.status ??
+		(server.is_node_under_maintenance
+			? "maintenance"
+			: server.is_transferring
+				? "transferring"
+				: null);
 	const { data: resources, isError } = useQuery({
 		...getMyServerResourcesOptions({ path: { server: server.uuid } }),
 		enabled: !blocked,
@@ -143,7 +148,13 @@ function ServerRow({ server }: { server: MyServer }) {
 					</p>
 				</div>
 				{blocked ? (
-					<Badge variant={blocked === "installing" ? "warning" : "danger"}>
+					<Badge
+						variant={
+							blocked === "installing" || blocked === "transferring"
+								? "warning"
+								: "danger"
+						}
+					>
 						{t(`server.notice.${blocked}.badge`)}
 					</Badge>
 				) : (

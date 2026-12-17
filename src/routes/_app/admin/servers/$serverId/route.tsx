@@ -4,6 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getServerOptions } from "#/api/generated/@tanstack/react-query.gen";
 import { ServerStatusBadge } from "#/components/admin/server-status";
+import { TransferBanner } from "#/components/admin/transfer-banner";
 import { Page, PageHeader } from "#/components/shell/page";
 import { TabNav, tabLinkClass } from "#/components/shell/tab-nav";
 
@@ -23,8 +24,11 @@ export const Route = createFileRoute("/_app/admin/servers/$serverId")({
 /** The server, kept fresh by the layout's loader for every tab. */
 export function useServer() {
 	const { serverId } = Route.useParams();
-	return useSuspenseQuery(getServerOptions({ path: { server: serverId } }))
-		.data;
+	return useSuspenseQuery({
+		...getServerOptions({ path: { server: serverId } }),
+		// A move ends on its own; check on it until it has.
+		refetchInterval: (query) => (query.state.data?.transfer ? 5_000 : false),
+	}).data;
 }
 
 const tabs = [
@@ -56,6 +60,7 @@ function ServerLayout() {
 				}
 				description={`${server.egg.name} · ${server.node.name} · ${server.owner.username}`}
 			/>
+			<TransferBanner server={server} />
 			<TabNav>
 				{tabs.map((tab) => (
 					<Link

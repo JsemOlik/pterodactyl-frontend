@@ -8,11 +8,13 @@ import {
 	getServerQueryKey,
 	listServersQueryKey,
 	reinstallServerMutation,
+	startServerTransferMutation,
 	suspendServerMutation,
 	unsuspendServerMutation,
 } from "#/api/generated/@tanstack/react-query.gen";
 import type { ServerResource } from "#/api/generated/types.gen";
 import { SettingsSection } from "#/components/account/section";
+import { TransferDialog } from "#/components/admin/transfer-dialog";
 import { ConfirmDialog } from "#/components/confirm-dialog";
 import { Button } from "#/components/ui/button";
 import { toast } from "#/components/ui/toaster";
@@ -22,7 +24,13 @@ export const Route = createFileRoute("/_app/admin/servers/$serverId/manage")({
 	component: ServerManage,
 });
 
-type Confirming = "suspend" | "unsuspend" | "reinstall" | "delete" | "force";
+type Confirming =
+	| "suspend"
+	| "unsuspend"
+	| "reinstall"
+	| "transfer"
+	| "delete"
+	| "force";
 
 function ServerManage() {
 	const { t } = useTranslation();
@@ -50,6 +58,10 @@ function ServerManage() {
 		...reinstallServerMutation(),
 		onSuccess: (saved) => store(saved, t("admin.server.reinstalling")),
 	});
+	const transfer = useMutation({
+		...startServerTransferMutation(),
+		onSuccess: (saved) => store(saved, t("admin.transfer.startedToast")),
+	});
 	const remove = useMutation({
 		...deleteServerMutation(),
 		onSuccess: async () => {
@@ -65,8 +77,11 @@ function ServerManage() {
 	});
 
 	const suspended = server.status === "suspended";
+	const moving = server.transfer != null;
 	const busy =
-		server.status === "installing" || server.status === "restoring_backup";
+		server.status === "installing" ||
+		server.status === "restoring_backup" ||
+		moving;
 
 	return (
 		<div className="flex flex-col gap-6">
@@ -106,10 +121,31 @@ function ServerManage() {
 				) : null}
 			</SettingsSection>
 			<SettingsSection
+				title={t("admin.transfer.sectionTitle")}
+				description={t("admin.transfer.sectionBody")}
+			>
+				<Button
+					variant="secondary"
+					disabled={busy || server.installed_at == null}
+					onClick={() => setConfirming("transfer")}
+				>
+					{t("admin.transfer.open")}
+				</Button>
+				{moving ? (
+					<p className="mt-2 text-xs text-fg-subtle">
+						{t("admin.transfer.alreadyMoving")}
+					</p>
+				) : null}
+			</SettingsSection>
+			<SettingsSection
 				title={t("admin.server.deleteTitle")}
 				description={t("admin.server.deleteBody")}
 			>
-				<Button variant="danger" onClick={() => setConfirming("delete")}>
+				<Button
+					variant="danger"
+					disabled={moving}
+					onClick={() => setConfirming("delete")}
+				>
 					{t("common.delete")}
 				</Button>
 			</SettingsSection>
@@ -141,6 +177,13 @@ function ServerManage() {
 				pending={reinstall.isPending}
 				onConfirm={() => reinstall.mutateAsync({ path })}
 			/>
+			{confirming === "transfer" ? (
+				<TransferDialog
+					server={server}
+					onClose={() => setConfirming(null)}
+					onSubmit={(body) => transfer.mutateAsync({ path, body })}
+				/>
+			) : null}
 			<ConfirmDialog
 				open={confirming === "delete"}
 				onOpenChange={(open) => !open && setConfirming(null)}

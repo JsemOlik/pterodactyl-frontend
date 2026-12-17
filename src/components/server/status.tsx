@@ -63,12 +63,13 @@ export function PowerStateIndicator({
 export function PowerButtons({ server }: { server: MyServer }) {
 	const { t } = useTranslation();
 	const { status, state, send } = useServerSocket();
-	// Wings refuses power actions while installing, suspended or restoring.
+	// Wings refuses power actions while installing, suspended, restoring or moving.
 	const ready =
 		status === "connected" &&
 		state !== null &&
 		!server.status &&
-		!server.is_node_under_maintenance;
+		!server.is_node_under_maintenance &&
+		!server.is_transferring;
 	const power = (action: string) => send("set state", action);
 
 	return (

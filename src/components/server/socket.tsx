@@ -114,12 +114,17 @@ export function ServerSocketProvider({
 					case "daemon error":
 						for (const text of args) push({ kind: "error", text });
 						return;
+					// Root admins see the move's progress while the server goes to another node.
+					case "transfer logs":
+						for (const text of args) push({ kind: "daemon", text });
+						return;
 					case "jwt error":
 						setError(args[0] ?? null);
 						return;
 					case "install started":
 					case "install completed":
 					case "backup restore completed":
+					case "transfer status":
 						void refetchServer();
 						return;
 				}

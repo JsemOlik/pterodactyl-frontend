@@ -85,7 +85,9 @@ function Notice({ server }: { server: MyServer }) {
 	const { t } = useTranslation();
 	const reason = server.is_node_under_maintenance
 		? "maintenance"
-		: server.status;
+		: server.is_transferring
+			? "transferring"
+			: server.status;
 	if (!reason) return null;
 	const danger = reason === "suspended" || reason.endsWith("failed");
 	return (
