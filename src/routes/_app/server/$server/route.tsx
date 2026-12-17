@@ -1,5 +1,6 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import {
+	Archive,
 	ChevronLeft,
 	FolderOpen,
 	History,
@@ -131,6 +132,16 @@ function Tabs({ server }: { server: MyServer }) {
 				>
 					<Users />
 					{t("server.tabs.users")}
+				</Link>
+			) : null}
+			{can(server, "backup.read") ? (
+				<Link
+					to="/server/$server/backups"
+					params={params}
+					className={tabLinkClass}
+				>
+					<Archive />
+					{t("server.tabs.backups")}
 				</Link>
 			) : null}
 			{can(server, "startup.read") ? (

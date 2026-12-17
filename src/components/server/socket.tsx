@@ -9,6 +9,7 @@ import {
 	useState,
 } from "react";
 import { getMyServerWebsocket } from "#/api/generated";
+import { listMyServerBackupsQueryKey } from "#/api/generated/@tanstack/react-query.gen";
 import {
 	type PowerState,
 	parseStats,
@@ -118,8 +119,15 @@ export function ServerSocketProvider({
 						return;
 					case "install started":
 					case "install completed":
+					case "backup restore completed":
 						void refetchServer();
 						return;
+				}
+				// Sent as "backup completed:<uuid>", after Wings has told the panel.
+				if (event.startsWith("backup completed")) {
+					void queryClient.invalidateQueries({
+						queryKey: listMyServerBackupsQueryKey({ path: { server } }),
+					});
 				}
 			},
 		});
