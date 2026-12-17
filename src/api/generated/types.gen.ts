@@ -668,6 +668,10 @@ export type MyServer = {
     image: string;
     is_node_under_maintenance: boolean;
     is_owner: boolean;
+    /**
+     * Moving to another node. Only root admins can use it meanwhile, to watch.
+     */
+    is_transferring: boolean;
     limits: Limits;
     name: string;
     node: string;
@@ -974,6 +978,10 @@ export type PageMyServer = {
         image: string;
         is_node_under_maintenance: boolean;
         is_owner: boolean;
+        /**
+         * Moving to another node. Only root admins can use it meanwhile, to watch.
+         */
+        is_transferring: boolean;
         limits: Limits;
         name: string;
         node: string;
@@ -1371,6 +1379,7 @@ export type ServerResource = {
      * The CPU threads it may use, like `0-1,3`. Empty for any.
      */
     threads?: string | null;
+    transfer?: ServerTransferResource | null;
     updated_at: string;
     uuid: string;
     variables: Array<ServerVariableResource>;
@@ -1422,6 +1431,16 @@ export type ServerSummary = {
 };
 
 /**
+ * A move to another node that's still going.
+ */
+export type ServerTransferResource = {
+    id: number;
+    new_node: ServerNode;
+    old_node: ServerNode;
+    started_at: string;
+};
+
+/**
  * One of the egg's variables, with the server's value.
  */
 export type ServerVariableResource = {
@@ -1459,6 +1478,21 @@ export type SshKeyResource = {
     id: number;
     name: string;
     public_key: string;
+};
+
+export type StartTransfer = {
+    /**
+     * More free allocations there to give it.
+     */
+    additional_allocation_ids?: Array<number>;
+    /**
+     * The server's primary allocation there. It must be free.
+     */
+    allocation_id: number;
+    /**
+     * The node to move to.
+     */
+    node_id: number;
 };
 
 export type Startup = {
@@ -3210,6 +3244,10 @@ export type DeleteServerData = {
 export type DeleteServerErrors = {
     404: unknown;
     /**
+     * The server is moving to another node; cancel that first
+     */
+    409: unknown;
+    /**
      * Wings couldn't be reached; retry with force
      */
     502: unknown;
@@ -3376,6 +3414,57 @@ export type SuspendServerResponses = {
 };
 
 export type SuspendServerResponse = SuspendServerResponses[keyof SuspendServerResponses];
+
+export type CancelServerTransferData = {
+    body?: never;
+    path: {
+        server: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/servers/{server}/transfer';
+};
+
+export type CancelServerTransferErrors = {
+    404: unknown;
+    /**
+     * The server isn't being moved
+     */
+    409: unknown;
+};
+
+export type CancelServerTransferResponses = {
+    200: ServerResource;
+};
+
+export type CancelServerTransferResponse = CancelServerTransferResponses[keyof CancelServerTransferResponses];
+
+export type StartServerTransferData = {
+    body: StartTransfer;
+    path: {
+        server: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/servers/{server}/transfer';
+};
+
+export type StartServerTransferErrors = {
+    404: unknown;
+    /**
+     * The server is installing, restoring a backup, or already moving
+     */
+    409: unknown;
+    422: unknown;
+    /**
+     * The old node's Wings couldn't start sending, so nothing changed
+     */
+    502: unknown;
+};
+
+export type StartServerTransferResponses = {
+    202: ServerResource;
+};
+
+export type StartServerTransferResponse = StartServerTransferResponses[keyof StartServerTransferResponses];
 
 export type ListTagsData = {
     body?: never;

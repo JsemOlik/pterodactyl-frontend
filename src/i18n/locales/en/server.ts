@@ -57,6 +57,11 @@ export const server = {
 			title: "This server's node is under maintenance",
 			body: "The server can't be managed until the maintenance is over.",
 		},
+		transferring: {
+			badge: "Moving",
+			title: "This server is moving to another node",
+			body: "It can't be used until it's there. Its files are on their way.",
+		},
 	},
 	console: {
 		output: "Console output",

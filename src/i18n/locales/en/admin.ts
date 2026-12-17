@@ -546,6 +546,39 @@ export const admin = {
 		skipScriptsHint: "For servers whose files you'll put in place yourself.",
 		creating: "Creating…",
 	},
+	transfer: {
+		sectionTitle: "Move to another node",
+		sectionBody:
+			"Stops the server and sends its files to another node. It starts there when you start it again.",
+		open: "Move server",
+		alreadyMoving: "The server is moving now.",
+		title: "Move {{name}}",
+		body: "It's on {{node}} now. Pick where it goes, and the addresses it gets there.",
+		node: "Node",
+		inMaintenance: "{{name}} (in maintenance)",
+		noNodes: "There's no other node to move it to.",
+		allocation: "Primary allocation",
+		noAllocations: "This node has no free allocations. Add some to it first.",
+		additional: "Additional allocations",
+		additionalHint_one: "It has {{count}} more allocation now.",
+		additionalHint_other: "It has {{count}} more allocations now.",
+		stops:
+			"The server stops while its files move, and users can't use it until it's there.",
+		start: "Move server",
+		startedToast: "Moving the server.",
+		moving: "Moving",
+		to: "to",
+		started: "Started {{date}}.",
+		watch: "Its console shows the progress.",
+		cancel: "Cancel move",
+		cancelTitle: "Stop moving {{name}}?",
+		cancelBody:
+			"It stays on {{node}}, and whatever reached the other node is thrown away.",
+		cancelled: "Move cancelled. The server stays where it was.",
+		done: "The server is now on {{node}}.",
+		failed:
+			"The server couldn't be moved to {{node}}, so it stays where it was.",
+	},
 	server: {
 		back: "Servers",
 		tabs: {
