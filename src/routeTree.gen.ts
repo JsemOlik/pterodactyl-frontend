@@ -40,6 +40,7 @@ import { Route as AppAdminServersNewRouteImport } from './routes/_app/admin/serv
 import { Route as AppServerServerIndexRouteImport } from './routes/_app/server/$server/index'
 import { Route as AppServerServerActivityRouteImport } from './routes/_app/server/$server/activity'
 import { Route as AppServerServerBackupsRouteImport } from './routes/_app/server/$server/backups'
+import { Route as AppServerServerDatabasesRouteImport } from './routes/_app/server/$server/databases'
 import { Route as AppServerServerNetworkRouteImport } from './routes/_app/server/$server/network'
 import { Route as AppServerServerSettingsRouteImport } from './routes/_app/server/$server/settings'
 import { Route as AppServerServerStartupRouteImport } from './routes/_app/server/$server/startup'
@@ -218,6 +219,12 @@ const AppServerServerBackupsRoute = AppServerServerBackupsRouteImport.update({
   path: '/backups',
   getParentRoute: () => AppServerServerRouteRoute,
 } as any)
+const AppServerServerDatabasesRoute =
+  AppServerServerDatabasesRouteImport.update({
+    id: '/databases',
+    path: '/databases',
+    getParentRoute: () => AppServerServerRouteRoute,
+  } as any)
 const AppServerServerNetworkRoute = AppServerServerNetworkRouteImport.update({
   id: '/network',
   path: '/network',
@@ -369,6 +376,7 @@ export interface FileRoutesByFullPath {
   '/admin/servers/new': typeof AppAdminServersNewRoute
   '/server/$server/activity': typeof AppServerServerActivityRoute
   '/server/$server/backups': typeof AppServerServerBackupsRoute
+  '/server/$server/databases': typeof AppServerServerDatabasesRoute
   '/server/$server/network': typeof AppServerServerNetworkRoute
   '/server/$server/settings': typeof AppServerServerSettingsRoute
   '/server/$server/startup': typeof AppServerServerStartupRoute
@@ -417,6 +425,7 @@ export interface FileRoutesByTo {
   '/admin/servers/new': typeof AppAdminServersNewRoute
   '/server/$server/activity': typeof AppServerServerActivityRoute
   '/server/$server/backups': typeof AppServerServerBackupsRoute
+  '/server/$server/databases': typeof AppServerServerDatabasesRoute
   '/server/$server/network': typeof AppServerServerNetworkRoute
   '/server/$server/settings': typeof AppServerServerSettingsRoute
   '/server/$server/startup': typeof AppServerServerStartupRoute
@@ -473,6 +482,7 @@ export interface FileRoutesById {
   '/_app/admin/servers/new': typeof AppAdminServersNewRoute
   '/_app/server/$server/activity': typeof AppServerServerActivityRoute
   '/_app/server/$server/backups': typeof AppServerServerBackupsRoute
+  '/_app/server/$server/databases': typeof AppServerServerDatabasesRoute
   '/_app/server/$server/network': typeof AppServerServerNetworkRoute
   '/_app/server/$server/settings': typeof AppServerServerSettingsRoute
   '/_app/server/$server/startup': typeof AppServerServerStartupRoute
@@ -528,6 +538,7 @@ export interface FileRouteTypes {
     | '/admin/servers/new'
     | '/server/$server/activity'
     | '/server/$server/backups'
+    | '/server/$server/databases'
     | '/server/$server/network'
     | '/server/$server/settings'
     | '/server/$server/startup'
@@ -576,6 +587,7 @@ export interface FileRouteTypes {
     | '/admin/servers/new'
     | '/server/$server/activity'
     | '/server/$server/backups'
+    | '/server/$server/databases'
     | '/server/$server/network'
     | '/server/$server/settings'
     | '/server/$server/startup'
@@ -631,6 +643,7 @@ export interface FileRouteTypes {
     | '/_app/admin/servers/new'
     | '/_app/server/$server/activity'
     | '/_app/server/$server/backups'
+    | '/_app/server/$server/databases'
     | '/_app/server/$server/network'
     | '/_app/server/$server/settings'
     | '/_app/server/$server/startup'
@@ -882,6 +895,13 @@ declare module '@tanstack/react-router' {
       path: '/backups'
       fullPath: '/server/$server/backups'
       preLoaderRoute: typeof AppServerServerBackupsRouteImport
+      parentRoute: typeof AppServerServerRouteRoute
+    }
+    '/_app/server/$server/databases': {
+      id: '/_app/server/$server/databases'
+      path: '/databases'
+      fullPath: '/server/$server/databases'
+      preLoaderRoute: typeof AppServerServerDatabasesRouteImport
       parentRoute: typeof AppServerServerRouteRoute
     }
     '/_app/server/$server/network': {
@@ -1146,6 +1166,7 @@ const AppAdminRouteRouteWithChildren = AppAdminRouteRoute._addFileChildren(
 interface AppServerServerRouteRouteChildren {
   AppServerServerActivityRoute: typeof AppServerServerActivityRoute
   AppServerServerBackupsRoute: typeof AppServerServerBackupsRoute
+  AppServerServerDatabasesRoute: typeof AppServerServerDatabasesRoute
   AppServerServerNetworkRoute: typeof AppServerServerNetworkRoute
   AppServerServerSettingsRoute: typeof AppServerServerSettingsRoute
   AppServerServerStartupRoute: typeof AppServerServerStartupRoute
@@ -1162,6 +1183,7 @@ interface AppServerServerRouteRouteChildren {
 const AppServerServerRouteRouteChildren: AppServerServerRouteRouteChildren = {
   AppServerServerActivityRoute: AppServerServerActivityRoute,
   AppServerServerBackupsRoute: AppServerServerBackupsRoute,
+  AppServerServerDatabasesRoute: AppServerServerDatabasesRoute,
   AppServerServerNetworkRoute: AppServerServerNetworkRoute,
   AppServerServerSettingsRoute: AppServerServerSettingsRoute,
   AppServerServerStartupRoute: AppServerServerStartupRoute,

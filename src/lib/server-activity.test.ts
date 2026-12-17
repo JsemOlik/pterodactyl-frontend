@@ -39,6 +39,9 @@ describe("serverEventKey", () => {
 			"allocation.notes",
 			"allocation.primary",
 			"console.command",
+			"database.create",
+			"database.delete",
+			"database.rotate-password",
 			"file.chmod",
 			"file.compress",
 			"file.copy",
@@ -82,7 +85,7 @@ describe("serverEventKey", () => {
 	});
 
 	it("returns null for anything else", () => {
-		expect(serverEventKey("server:database.create")).toBeNull();
+		expect(serverEventKey("server:transfer.start")).toBeNull();
 		expect(serverEventKey("user:account.email-changed")).toBeNull();
 	});
 });
