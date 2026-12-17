@@ -3,8 +3,8 @@
 import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { chmodMyServerFiles, compressMyServerFiles, copyMyServerFile, createAllocations, createApiKey, createEgg, createEggVariable, createLocation, createMount, createMyServerAllocation, createMyServerFolder, createMySubuser, createNode, createNodeDeployKey, createServer, createSshKey, createTag, decompressMyServerFile, deleteAllocation, deleteAllocations, deleteApiKey, deleteEgg, deleteEggVariable, deleteLocation, deleteMount, deleteMyServerAllocation, deleteMyServerFiles, deleteMySubuser, deleteNode, deleteServer, deleteSshKey, deleteTag, disableTwoFactor, enableTwoFactor, exportEgg, forgotPassword, getAccount, getEgg, getLocation, getMeta, getMount, getMyServer, getMyServerFileContents, getMyServerFileDownload, getMyServerFileUpload, getMyServerResources, getMyServerStartup, getMyServerWebsocket, getMySubuser, getNode, getNodeConfiguration, getNodeSystemInformation, getOpenApi, getServer, importCatalogEgg, importEgg, listAccountActivity, listAllocationIps, listAllocations, listApiKeys, listEggCatalog, listEggs, listLocations, listMounts, listMyServerActivity, listMyServerAllocations, listMyServerFiles, listMyServers, listMySubusers, listNodes, listServers, listSshKeys, listTags, listUsers, login, loginCheckpoint, logout, type Options, pullMyServerFile, refreshEggCatalog, reinstallMyServer, reinstallServer, renameMyServer, renameMyServerFiles, reorderEggVariables, resetNodeToken, resetPassword, sendMyServerCommand, sendMyServerPower, setMountEggs, setMountNodes, setupTwoFactor, suspendServer, unsuspendServer, updateAllocation, updateEgg, updateEggFromImport, updateEggVariable, updateEmail, updateLocation, updateMount, updateMyServerAllocation, updateMyServerImage, updateMyServerVariable, updateMySubuser, updateNode, updatePassword, updateServerBuild, updateServerDetails, updateServerStartup, updateTag, writeMyServerFile } from '../sdk.gen';
-import type { ChmodMyServerFilesData, ChmodMyServerFilesResponse, CompressMyServerFilesData, CompressMyServerFilesResponse, CopyMyServerFileData, CopyMyServerFileResponse, CreateAllocationsData, CreateAllocationsResponse, CreateApiKeyData, CreateApiKeyResponse, CreateEggData, CreateEggResponse, CreateEggVariableData, CreateEggVariableResponse, CreateLocationData, CreateLocationResponse, CreateMountData, CreateMountResponse, CreateMyServerAllocationData, CreateMyServerAllocationResponse, CreateMyServerFolderData, CreateMyServerFolderResponse, CreateMySubuserData, CreateMySubuserResponse, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyResponse, CreateNodeResponse, CreateServerData, CreateServerResponse, CreateSshKeyData, CreateSshKeyResponse, CreateTagData, CreateTagResponse, DecompressMyServerFileData, DecompressMyServerFileResponse, DeleteAllocationData, DeleteAllocationResponse, DeleteAllocationsData, DeleteAllocationsResponse, DeleteApiKeyData, DeleteApiKeyResponse, DeleteEggData, DeleteEggResponse, DeleteEggVariableData, DeleteEggVariableResponse, DeleteLocationData, DeleteLocationResponse, DeleteMountData, DeleteMountResponse, DeleteMyServerAllocationData, DeleteMyServerAllocationResponse, DeleteMyServerFilesData, DeleteMyServerFilesResponse, DeleteMySubuserData, DeleteMySubuserResponse, DeleteNodeData, DeleteNodeResponse, DeleteServerData, DeleteServerResponse, DeleteSshKeyData, DeleteSshKeyResponse, DeleteTagData, DeleteTagResponse, DisableTwoFactorData, DisableTwoFactorResponse, EnableTwoFactorData, EnableTwoFactorResponse, ExportEggData, ExportEggResponse, ForgotPasswordData, ForgotPasswordResponse, GetAccountData, GetAccountResponse, GetEggData, GetEggResponse, GetLocationData, GetLocationResponse, GetMetaData, GetMetaResponse, GetMountData, GetMountResponse, GetMyServerData, GetMyServerFileContentsData, GetMyServerFileContentsResponse, GetMyServerFileDownloadData, GetMyServerFileDownloadResponse, GetMyServerFileUploadData, GetMyServerFileUploadResponse, GetMyServerResourcesData, GetMyServerResourcesResponse, GetMyServerResponse, GetMyServerStartupData, GetMyServerStartupResponse, GetMyServerWebsocketData, GetMyServerWebsocketResponse, GetMySubuserData, GetMySubuserResponse, GetNodeConfigurationData, GetNodeConfigurationResponse, GetNodeData, GetNodeResponse, GetNodeSystemInformationData, GetNodeSystemInformationResponse, GetOpenApiData, GetServerData, GetServerResponse, ImportCatalogEggData, ImportCatalogEggResponse, ImportEggData, ImportEggResponse, ListAccountActivityData, ListAccountActivityResponse, ListAllocationIpsData, ListAllocationIpsResponse, ListAllocationsData, ListAllocationsResponse, ListApiKeysData, ListApiKeysResponse, ListEggCatalogData, ListEggCatalogResponse, ListEggsData, ListEggsResponse, ListLocationsData, ListLocationsResponse, ListMountsData, ListMountsResponse, ListMyServerActivityData, ListMyServerActivityResponse, ListMyServerAllocationsData, ListMyServerAllocationsResponse, ListMyServerFilesData, ListMyServerFilesResponse, ListMyServersData, ListMyServersResponse, ListMySubusersData, ListMySubusersResponse, ListNodesData, ListNodesResponse, ListServersData, ListServersResponse, ListSshKeysData, ListSshKeysResponse, ListTagsData, ListTagsResponse, ListUsersData, ListUsersResponse, LoginCheckpointData, LoginCheckpointResponse, LoginData, LoginResponse, LogoutData, LogoutResponse, PullMyServerFileData, PullMyServerFileResponse, RefreshEggCatalogData, RefreshEggCatalogResponse, ReinstallMyServerData, ReinstallMyServerResponse, ReinstallServerData, ReinstallServerResponse, RenameMyServerData, RenameMyServerFilesData, RenameMyServerFilesResponse, RenameMyServerResponse, ReorderEggVariablesData, ReorderEggVariablesResponse, ResetNodeTokenData, ResetNodeTokenResponse, ResetPasswordData, ResetPasswordResponse, SendMyServerCommandData, SendMyServerCommandResponse, SendMyServerPowerData, SendMyServerPowerResponse, SetMountEggsData, SetMountEggsResponse, SetMountNodesData, SetMountNodesResponse, SetupTwoFactorData, SetupTwoFactorResponse, SuspendServerData, SuspendServerResponse, UnsuspendServerData, UnsuspendServerResponse, UpdateAllocationData, UpdateAllocationResponse, UpdateEggData, UpdateEggFromImportData, UpdateEggFromImportResponse, UpdateEggResponse, UpdateEggVariableData, UpdateEggVariableResponse, UpdateEmailData, UpdateEmailResponse, UpdateLocationData, UpdateLocationResponse, UpdateMountData, UpdateMountResponse, UpdateMyServerAllocationData, UpdateMyServerAllocationResponse, UpdateMyServerImageData, UpdateMyServerImageResponse, UpdateMyServerVariableData, UpdateMyServerVariableResponse, UpdateMySubuserData, UpdateMySubuserResponse, UpdateNodeData, UpdateNodeResponse, UpdatePasswordData, UpdatePasswordResponse, UpdateServerBuildData, UpdateServerBuildResponse, UpdateServerDetailsData, UpdateServerDetailsResponse, UpdateServerStartupData, UpdateServerStartupResponse, UpdateTagData, UpdateTagResponse, WriteMyServerFileData, WriteMyServerFileResponse } from '../types.gen';
+import { chmodMyServerFiles, compressMyServerFiles, copyMyServerFile, createAllocations, createApiKey, createEgg, createEggVariable, createLocation, createMount, createMyServerAllocation, createMyServerBackup, createMyServerFolder, createMySubuser, createNode, createNodeDeployKey, createServer, createSshKey, createTag, decompressMyServerFile, deleteAllocation, deleteAllocations, deleteApiKey, deleteEgg, deleteEggVariable, deleteLocation, deleteMount, deleteMyServerAllocation, deleteMyServerBackup, deleteMyServerFiles, deleteMySubuser, deleteNode, deleteServer, deleteSshKey, deleteTag, disableTwoFactor, enableTwoFactor, exportEgg, forgotPassword, getAccount, getEgg, getLocation, getMeta, getMount, getMyServer, getMyServerBackup, getMyServerBackupDownload, getMyServerFileContents, getMyServerFileDownload, getMyServerFileUpload, getMyServerResources, getMyServerStartup, getMyServerWebsocket, getMySubuser, getNode, getNodeConfiguration, getNodeSystemInformation, getOpenApi, getServer, importCatalogEgg, importEgg, listAccountActivity, listAllocationIps, listAllocations, listApiKeys, listEggCatalog, listEggs, listLocations, listMounts, listMyServerActivity, listMyServerAllocations, listMyServerBackups, listMyServerFiles, listMyServers, listMySubusers, listNodes, listServers, listSshKeys, listTags, listUsers, lockMyServerBackup, login, loginCheckpoint, logout, type Options, pullMyServerFile, refreshEggCatalog, reinstallMyServer, reinstallServer, renameMyServer, renameMyServerFiles, reorderEggVariables, resetNodeToken, resetPassword, restoreMyServerBackup, sendMyServerCommand, sendMyServerPower, setMountEggs, setMountNodes, setupTwoFactor, suspendServer, unlockMyServerBackup, unsuspendServer, updateAllocation, updateEgg, updateEggFromImport, updateEggVariable, updateEmail, updateLocation, updateMount, updateMyServerAllocation, updateMyServerImage, updateMyServerVariable, updateMySubuser, updateNode, updatePassword, updateServerBuild, updateServerDetails, updateServerStartup, updateTag, writeMyServerFile } from '../sdk.gen';
+import type { ChmodMyServerFilesData, ChmodMyServerFilesResponse, CompressMyServerFilesData, CompressMyServerFilesResponse, CopyMyServerFileData, CopyMyServerFileResponse, CreateAllocationsData, CreateAllocationsResponse, CreateApiKeyData, CreateApiKeyResponse, CreateEggData, CreateEggResponse, CreateEggVariableData, CreateEggVariableResponse, CreateLocationData, CreateLocationResponse, CreateMountData, CreateMountResponse, CreateMyServerAllocationData, CreateMyServerAllocationResponse, CreateMyServerBackupData, CreateMyServerBackupResponse, CreateMyServerFolderData, CreateMyServerFolderResponse, CreateMySubuserData, CreateMySubuserResponse, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyResponse, CreateNodeResponse, CreateServerData, CreateServerResponse, CreateSshKeyData, CreateSshKeyResponse, CreateTagData, CreateTagResponse, DecompressMyServerFileData, DecompressMyServerFileResponse, DeleteAllocationData, DeleteAllocationResponse, DeleteAllocationsData, DeleteAllocationsResponse, DeleteApiKeyData, DeleteApiKeyResponse, DeleteEggData, DeleteEggResponse, DeleteEggVariableData, DeleteEggVariableResponse, DeleteLocationData, DeleteLocationResponse, DeleteMountData, DeleteMountResponse, DeleteMyServerAllocationData, DeleteMyServerAllocationResponse, DeleteMyServerBackupData, DeleteMyServerBackupResponse, DeleteMyServerFilesData, DeleteMyServerFilesResponse, DeleteMySubuserData, DeleteMySubuserResponse, DeleteNodeData, DeleteNodeResponse, DeleteServerData, DeleteServerResponse, DeleteSshKeyData, DeleteSshKeyResponse, DeleteTagData, DeleteTagResponse, DisableTwoFactorData, DisableTwoFactorResponse, EnableTwoFactorData, EnableTwoFactorResponse, ExportEggData, ExportEggResponse, ForgotPasswordData, ForgotPasswordResponse, GetAccountData, GetAccountResponse, GetEggData, GetEggResponse, GetLocationData, GetLocationResponse, GetMetaData, GetMetaResponse, GetMountData, GetMountResponse, GetMyServerBackupData, GetMyServerBackupDownloadData, GetMyServerBackupDownloadResponse, GetMyServerBackupResponse, GetMyServerData, GetMyServerFileContentsData, GetMyServerFileContentsResponse, GetMyServerFileDownloadData, GetMyServerFileDownloadResponse, GetMyServerFileUploadData, GetMyServerFileUploadResponse, GetMyServerResourcesData, GetMyServerResourcesResponse, GetMyServerResponse, GetMyServerStartupData, GetMyServerStartupResponse, GetMyServerWebsocketData, GetMyServerWebsocketResponse, GetMySubuserData, GetMySubuserResponse, GetNodeConfigurationData, GetNodeConfigurationResponse, GetNodeData, GetNodeResponse, GetNodeSystemInformationData, GetNodeSystemInformationResponse, GetOpenApiData, GetServerData, GetServerResponse, ImportCatalogEggData, ImportCatalogEggResponse, ImportEggData, ImportEggResponse, ListAccountActivityData, ListAccountActivityResponse, ListAllocationIpsData, ListAllocationIpsResponse, ListAllocationsData, ListAllocationsResponse, ListApiKeysData, ListApiKeysResponse, ListEggCatalogData, ListEggCatalogResponse, ListEggsData, ListEggsResponse, ListLocationsData, ListLocationsResponse, ListMountsData, ListMountsResponse, ListMyServerActivityData, ListMyServerActivityResponse, ListMyServerAllocationsData, ListMyServerAllocationsResponse, ListMyServerBackupsData, ListMyServerBackupsResponse, ListMyServerFilesData, ListMyServerFilesResponse, ListMyServersData, ListMyServersResponse, ListMySubusersData, ListMySubusersResponse, ListNodesData, ListNodesResponse, ListServersData, ListServersResponse, ListSshKeysData, ListSshKeysResponse, ListTagsData, ListTagsResponse, ListUsersData, ListUsersResponse, LockMyServerBackupData, LockMyServerBackupResponse, LoginCheckpointData, LoginCheckpointResponse, LoginData, LoginResponse, LogoutData, LogoutResponse, PullMyServerFileData, PullMyServerFileResponse, RefreshEggCatalogData, RefreshEggCatalogResponse, ReinstallMyServerData, ReinstallMyServerResponse, ReinstallServerData, ReinstallServerResponse, RenameMyServerData, RenameMyServerFilesData, RenameMyServerFilesResponse, RenameMyServerResponse, ReorderEggVariablesData, ReorderEggVariablesResponse, ResetNodeTokenData, ResetNodeTokenResponse, ResetPasswordData, ResetPasswordResponse, RestoreMyServerBackupData, RestoreMyServerBackupResponse, SendMyServerCommandData, SendMyServerCommandResponse, SendMyServerPowerData, SendMyServerPowerResponse, SetMountEggsData, SetMountEggsResponse, SetMountNodesData, SetMountNodesResponse, SetupTwoFactorData, SetupTwoFactorResponse, SuspendServerData, SuspendServerResponse, UnlockMyServerBackupData, UnlockMyServerBackupResponse, UnsuspendServerData, UnsuspendServerResponse, UpdateAllocationData, UpdateAllocationResponse, UpdateEggData, UpdateEggFromImportData, UpdateEggFromImportResponse, UpdateEggResponse, UpdateEggVariableData, UpdateEggVariableResponse, UpdateEmailData, UpdateEmailResponse, UpdateLocationData, UpdateLocationResponse, UpdateMountData, UpdateMountResponse, UpdateMyServerAllocationData, UpdateMyServerAllocationResponse, UpdateMyServerImageData, UpdateMyServerImageResponse, UpdateMyServerVariableData, UpdateMyServerVariableResponse, UpdateMySubuserData, UpdateMySubuserResponse, UpdateNodeData, UpdateNodeResponse, UpdatePasswordData, UpdatePasswordResponse, UpdateServerBuildData, UpdateServerBuildResponse, UpdateServerDetailsData, UpdateServerDetailsResponse, UpdateServerStartupData, UpdateServerStartupResponse, UpdateTagData, UpdateTagResponse, WriteMyServerFileData, WriteMyServerFileResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -1739,6 +1739,145 @@ export const updateMyServerAllocationMutation = (options?: Partial<Options<Updat
     const mutationOptions: UseMutationOptions<UpdateMyServerAllocationResponse, DefaultError, Options<UpdateMyServerAllocationData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await updateMyServerAllocation({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listMyServerBackupsQueryKey = (options: Options<ListMyServerBackupsData>) => createQueryKey('listMyServerBackups', options);
+
+/**
+ * The server's backups, newest first.
+ */
+export const listMyServerBackupsOptions = (options: Options<ListMyServerBackupsData>) => queryOptions<ListMyServerBackupsResponse, DefaultError, ListMyServerBackupsResponse, ReturnType<typeof listMyServerBackupsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listMyServerBackups({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listMyServerBackupsQueryKey(options)
+});
+
+/**
+ * Start a backup. It's `pending` until Wings has archived the files.
+ */
+export const createMyServerBackupMutation = (options?: Partial<Options<CreateMyServerBackupData>>): UseMutationOptions<CreateMyServerBackupResponse, DefaultError, Options<CreateMyServerBackupData>> => {
+    const mutationOptions: UseMutationOptions<CreateMyServerBackupResponse, DefaultError, Options<CreateMyServerBackupData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createMyServerBackup({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete a backup and its archive. Locked backups have to be unlocked first.
+ */
+export const deleteMyServerBackupMutation = (options?: Partial<Options<DeleteMyServerBackupData>>): UseMutationOptions<DeleteMyServerBackupResponse, DefaultError, Options<DeleteMyServerBackupData>> => {
+    const mutationOptions: UseMutationOptions<DeleteMyServerBackupResponse, DefaultError, Options<DeleteMyServerBackupData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteMyServerBackup({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getMyServerBackupQueryKey = (options: Options<GetMyServerBackupData>) => createQueryKey('getMyServerBackup', options);
+
+/**
+ * One backup.
+ */
+export const getMyServerBackupOptions = (options: Options<GetMyServerBackupData>) => queryOptions<GetMyServerBackupResponse, DefaultError, GetMyServerBackupResponse, ReturnType<typeof getMyServerBackupQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getMyServerBackup({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getMyServerBackupQueryKey(options)
+});
+
+export const getMyServerBackupDownloadQueryKey = (options: Options<GetMyServerBackupDownloadData>) => createQueryKey('getMyServerBackupDownload', options);
+
+/**
+ * Get a one-time URL to download a finished backup.
+ */
+export const getMyServerBackupDownloadOptions = (options: Options<GetMyServerBackupDownloadData>) => queryOptions<GetMyServerBackupDownloadResponse, DefaultError, GetMyServerBackupDownloadResponse, ReturnType<typeof getMyServerBackupDownloadQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getMyServerBackupDownload({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getMyServerBackupDownloadQueryKey(options)
+});
+
+/**
+ * Unlock a backup.
+ */
+export const unlockMyServerBackupMutation = (options?: Partial<Options<UnlockMyServerBackupData>>): UseMutationOptions<UnlockMyServerBackupResponse, DefaultError, Options<UnlockMyServerBackupData>> => {
+    const mutationOptions: UseMutationOptions<UnlockMyServerBackupResponse, DefaultError, Options<UnlockMyServerBackupData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await unlockMyServerBackup({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Lock a backup.
+ */
+export const lockMyServerBackupMutation = (options?: Partial<Options<LockMyServerBackupData>>): UseMutationOptions<LockMyServerBackupResponse, DefaultError, Options<LockMyServerBackupData>> => {
+    const mutationOptions: UseMutationOptions<LockMyServerBackupResponse, DefaultError, Options<LockMyServerBackupData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await lockMyServerBackup({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Replace the server's files with a backup's. The server can't be used until Wings finishes.
+ */
+export const restoreMyServerBackupMutation = (options?: Partial<Options<RestoreMyServerBackupData>>): UseMutationOptions<RestoreMyServerBackupResponse, DefaultError, Options<RestoreMyServerBackupData>> => {
+    const mutationOptions: UseMutationOptions<RestoreMyServerBackupResponse, DefaultError, Options<RestoreMyServerBackupData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await restoreMyServerBackup({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

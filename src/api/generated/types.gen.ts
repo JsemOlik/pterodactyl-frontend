@@ -67,6 +67,35 @@ export type ApiKeyResource = {
     last_used_at?: string | null;
 };
 
+export type Backup = {
+    bytes: number;
+    /**
+     * `sha1:…`, once it's complete.
+     */
+    checksum?: string | null;
+    completed_at?: string | null;
+    created_at: string;
+    disk: BackupDisk;
+    ignored_files: Array<string>;
+    /**
+     * Locked backups can't be deleted, by hand or to make room.
+     */
+    is_locked: boolean;
+    name: string;
+    /**
+     * `pending` until Wings reports back.
+     */
+    state: BackupState;
+    uuid: string;
+};
+
+/**
+ * Where a backup's archive is kept.
+ */
+export type BackupDisk = 'wings' | 's3';
+
+export type BackupState = 'pending' | 'complete' | 'failed';
+
 export type Catalog = {
     data: Array<CatalogEgg>;
 };
@@ -563,6 +592,21 @@ export type MyServerAllocation = {
     port: number;
 };
 
+export type NewBackup = {
+    /**
+     * Paths to leave out, one pattern each, like `logs/` or `*.log`.
+     */
+    ignored_files?: Array<string>;
+    /**
+     * Lock it straight away, so it can't be deleted until it's unlocked.
+     */
+    is_locked?: boolean;
+    /**
+     * Defaults to "Backup at" and the time.
+     */
+    name?: string | null;
+};
+
 export type NewSubuser = {
     /**
      * Someone without an account gets one, and an email to choose a password.
@@ -1031,6 +1075,13 @@ export type ResetPassword = {
     password: string;
     password_confirmation: string;
     token: string;
+};
+
+export type RestoreBackup = {
+    /**
+     * Delete every file first, so only the backup's files are left. Otherwise files the backup doesn't have stay.
+     */
+    truncate: boolean;
 };
 
 /**
@@ -3446,6 +3497,244 @@ export type UpdateMyServerAllocationResponses = {
 };
 
 export type UpdateMyServerAllocationResponse = UpdateMyServerAllocationResponses[keyof UpdateMyServerAllocationResponses];
+
+export type ListMyServerBackupsData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/backups';
+};
+
+export type ListMyServerBackupsErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type ListMyServerBackupsResponses = {
+    200: Array<Backup>;
+};
+
+export type ListMyServerBackupsResponse = ListMyServerBackupsResponses[keyof ListMyServerBackupsResponses];
+
+export type CreateMyServerBackupData = {
+    body: NewBackup;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/backups';
+};
+
+export type CreateMyServerBackupErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The server is at its backup limit, or can't have backups
+     */
+    409: unknown;
+    422: unknown;
+    /**
+     * Too many backups started recently
+     */
+    429: unknown;
+    502: unknown;
+};
+
+export type CreateMyServerBackupResponses = {
+    201: Backup;
+};
+
+export type CreateMyServerBackupResponse = CreateMyServerBackupResponses[keyof CreateMyServerBackupResponses];
+
+export type DeleteMyServerBackupData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The backup's UUID
+         */
+        backup: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/backups/{backup}';
+};
+
+export type DeleteMyServerBackupErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The backup is locked
+     */
+    409: unknown;
+    502: unknown;
+};
+
+export type DeleteMyServerBackupResponses = {
+    204: void;
+};
+
+export type DeleteMyServerBackupResponse = DeleteMyServerBackupResponses[keyof DeleteMyServerBackupResponses];
+
+export type GetMyServerBackupData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The backup's UUID
+         */
+        backup: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/backups/{backup}';
+};
+
+export type GetMyServerBackupErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type GetMyServerBackupResponses = {
+    200: Backup;
+};
+
+export type GetMyServerBackupResponse = GetMyServerBackupResponses[keyof GetMyServerBackupResponses];
+
+export type GetMyServerBackupDownloadData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The backup's UUID
+         */
+        backup: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/backups/{backup}/download';
+};
+
+export type GetMyServerBackupDownloadErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The backup isn't finished, or failed
+     */
+    409: unknown;
+};
+
+export type GetMyServerBackupDownloadResponses = {
+    200: SignedUrl;
+};
+
+export type GetMyServerBackupDownloadResponse = GetMyServerBackupDownloadResponses[keyof GetMyServerBackupDownloadResponses];
+
+export type UnlockMyServerBackupData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The backup's UUID
+         */
+        backup: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/backups/{backup}/lock';
+};
+
+export type UnlockMyServerBackupErrors = {
+    403: unknown;
+    404: unknown;
+};
+
+export type UnlockMyServerBackupResponses = {
+    200: Backup;
+};
+
+export type UnlockMyServerBackupResponse = UnlockMyServerBackupResponses[keyof UnlockMyServerBackupResponses];
+
+export type LockMyServerBackupData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The backup's UUID
+         */
+        backup: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/backups/{backup}/lock';
+};
+
+export type LockMyServerBackupErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The backup failed
+     */
+    409: unknown;
+};
+
+export type LockMyServerBackupResponses = {
+    200: Backup;
+};
+
+export type LockMyServerBackupResponse = LockMyServerBackupResponses[keyof LockMyServerBackupResponses];
+
+export type RestoreMyServerBackupData = {
+    body: RestoreBackup;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The backup's UUID
+         */
+        backup: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/backups/{backup}/restore';
+};
+
+export type RestoreMyServerBackupErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The backup isn't finished, or the server is busy
+     */
+    409: unknown;
+    502: unknown;
+};
+
+export type RestoreMyServerBackupResponses = {
+    204: void;
+};
+
+export type RestoreMyServerBackupResponse = RestoreMyServerBackupResponses[keyof RestoreMyServerBackupResponses];
 
 export type SendMyServerCommandData = {
     body: CommandInput;

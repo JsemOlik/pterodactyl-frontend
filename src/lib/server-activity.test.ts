@@ -25,6 +25,16 @@ describe("serverEventKey", () => {
 	it("has a sentence for every event the panel and Wings log", () => {
 		const events = [
 			"allocation.create",
+			"backup.complete",
+			"backup.delete",
+			"backup.download",
+			"backup.fail",
+			"backup.lock",
+			"backup.restore",
+			"backup.restore-complete",
+			"backup.restore-failed",
+			"backup.start",
+			"backup.unlock",
 			"allocation.delete",
 			"allocation.notes",
 			"allocation.primary",
@@ -65,7 +75,7 @@ describe("serverEventKey", () => {
 	});
 
 	it("returns null for anything else", () => {
-		expect(serverEventKey("server:backup.start")).toBeNull();
+		expect(serverEventKey("server:schedule.create")).toBeNull();
 		expect(serverEventKey("user:account.email-changed")).toBeNull();
 	});
 });
