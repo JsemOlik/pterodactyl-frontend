@@ -176,6 +176,25 @@ export type CreatedApiKey = {
     token: string;
 };
 
+/**
+ * The five cron fields, as people write them.
+ */
+export type Cron = {
+    day_of_month: string;
+    day_of_week: string;
+    hour: string;
+    minute: string;
+    month: string;
+};
+
+export type CronInput = {
+    day_of_month: string;
+    day_of_week: string;
+    hour: string;
+    minute: string;
+    month: string;
+};
+
 export type DeletedAllocations = {
     deleted: number;
 };
@@ -1084,6 +1103,75 @@ export type RestoreBackup = {
     truncate: boolean;
 };
 
+export type Schedule = {
+    created_at: string;
+    /**
+     * When it runs, in UTC.
+     */
+    cron: Cron;
+    id: number;
+    is_active: boolean;
+    /**
+     * A run is under way.
+     */
+    is_processing: boolean;
+    last_run_at?: string | null;
+    name: string;
+    /**
+     * Set while it's active.
+     */
+    next_run_at?: string | null;
+    /**
+     * Runs are skipped while the server is off.
+     */
+    only_when_online: boolean;
+    /**
+     * In the order they run.
+     */
+    tasks: Array<ScheduleTask>;
+    updated_at: string;
+};
+
+export type ScheduleInput = {
+    /**
+     * When it runs, in UTC.
+     */
+    cron: CronInput;
+    /**
+     * Defaults to on.
+     */
+    is_active?: boolean;
+    name: string;
+    only_when_online?: boolean;
+};
+
+export type ScheduleTask = {
+    action: TaskAction;
+    /**
+     * Go on with the next task if this one fails.
+     */
+    continue_on_failure: boolean;
+    created_at: string;
+    id: number;
+    /**
+     * Waiting for its turn in the current run.
+     */
+    is_queued: boolean;
+    /**
+     * The command, the power signal, or the patterns a backup leaves out (one per line).
+     */
+    payload: string;
+    /**
+     * Its place in the run, from 1.
+     */
+    sequence_id: number;
+    /**
+     * Seconds to wait after the previous task.
+     */
+    time_offset: number;
+    updated_at: string;
+};
+
 /**
  * How the panel and browsers reach Wings.
  */
@@ -1450,6 +1538,32 @@ export type TagResource = {
     id: number;
     name: string;
     slug: string;
+};
+
+/**
+ * What a task does when its turn comes.
+ */
+export type TaskAction = 'command' | 'power' | 'backup';
+
+export type TaskInput = {
+    action: TaskAction;
+    /**
+     * Go on with the next task if this one fails.
+     */
+    continue_on_failure?: boolean;
+    /**
+     * The command to type, the power signal (`start`, `stop`, `restart` or `kill`), or for a backup the patterns
+     * to leave out, one per line.
+     */
+    payload?: string | null;
+    /**
+     * Where it goes in the run. Defaults to the end for a new task, and to where it is for an existing one.
+     */
+    sequence_id?: number | null;
+    /**
+     * Seconds to wait after the previous task, up to 15 minutes.
+     */
+    time_offset: number;
 };
 
 /**
@@ -4247,6 +4361,265 @@ export type GetMyServerResourcesResponses = {
 };
 
 export type GetMyServerResourcesResponse = GetMyServerResourcesResponses[keyof GetMyServerResourcesResponses];
+
+export type ListMyServerSchedulesData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/schedules';
+};
+
+export type ListMyServerSchedulesErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type ListMyServerSchedulesResponses = {
+    200: Array<Schedule>;
+};
+
+export type ListMyServerSchedulesResponse = ListMyServerSchedulesResponses[keyof ListMyServerSchedulesResponses];
+
+export type CreateMyServerScheduleData = {
+    body: ScheduleInput;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/schedules';
+};
+
+export type CreateMyServerScheduleErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+    429: unknown;
+};
+
+export type CreateMyServerScheduleResponses = {
+    201: Schedule;
+};
+
+export type CreateMyServerScheduleResponse = CreateMyServerScheduleResponses[keyof CreateMyServerScheduleResponses];
+
+export type DeleteMyServerScheduleData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The schedule's id
+         */
+        schedule: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/schedules/{schedule}';
+};
+
+export type DeleteMyServerScheduleErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type DeleteMyServerScheduleResponses = {
+    204: void;
+};
+
+export type DeleteMyServerScheduleResponse = DeleteMyServerScheduleResponses[keyof DeleteMyServerScheduleResponses];
+
+export type GetMyServerScheduleData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The schedule's id
+         */
+        schedule: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/schedules/{schedule}';
+};
+
+export type GetMyServerScheduleErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type GetMyServerScheduleResponses = {
+    200: Schedule;
+};
+
+export type GetMyServerScheduleResponse = GetMyServerScheduleResponses[keyof GetMyServerScheduleResponses];
+
+export type UpdateMyServerScheduleData = {
+    body: ScheduleInput;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The schedule's id
+         */
+        schedule: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/schedules/{schedule}';
+};
+
+export type UpdateMyServerScheduleErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+};
+
+export type UpdateMyServerScheduleResponses = {
+    200: Schedule;
+};
+
+export type UpdateMyServerScheduleResponse = UpdateMyServerScheduleResponses[keyof UpdateMyServerScheduleResponses];
+
+export type RunMyServerScheduleData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The schedule's id
+         */
+        schedule: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/schedules/{schedule}/run';
+};
+
+export type RunMyServerScheduleErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * It's already running, or has no tasks
+     */
+    409: unknown;
+};
+
+export type RunMyServerScheduleResponses = {
+    202: unknown;
+};
+
+export type CreateMyServerScheduleTaskData = {
+    body: TaskInput;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The schedule's id
+         */
+        schedule: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/schedules/{schedule}/tasks';
+};
+
+export type CreateMyServerScheduleTaskErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The schedule has as many tasks as it can
+     */
+    409: unknown;
+    422: unknown;
+};
+
+export type CreateMyServerScheduleTaskResponses = {
+    201: Schedule;
+};
+
+export type CreateMyServerScheduleTaskResponse = CreateMyServerScheduleTaskResponses[keyof CreateMyServerScheduleTaskResponses];
+
+export type DeleteMyServerScheduleTaskData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The schedule's id
+         */
+        schedule: number;
+        /**
+         * The task's id
+         */
+        task: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/schedules/{schedule}/tasks/{task}';
+};
+
+export type DeleteMyServerScheduleTaskErrors = {
+    403: unknown;
+    404: unknown;
+};
+
+export type DeleteMyServerScheduleTaskResponses = {
+    204: void;
+};
+
+export type DeleteMyServerScheduleTaskResponse = DeleteMyServerScheduleTaskResponses[keyof DeleteMyServerScheduleTaskResponses];
+
+export type UpdateMyServerScheduleTaskData = {
+    body: TaskInput;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The schedule's id
+         */
+        schedule: number;
+        /**
+         * The task's id
+         */
+        task: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/schedules/{schedule}/tasks/{task}';
+};
+
+export type UpdateMyServerScheduleTaskErrors = {
+    403: unknown;
+    404: unknown;
+    422: unknown;
+};
+
+export type UpdateMyServerScheduleTaskResponses = {
+    200: Schedule;
+};
+
+export type UpdateMyServerScheduleTaskResponse = UpdateMyServerScheduleTaskResponses[keyof UpdateMyServerScheduleTaskResponses];
 
 export type GetMyServerStartupData = {
     body?: never;
