@@ -1,6 +1,7 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import {
 	ChevronLeft,
+	FolderOpen,
 	Network,
 	Settings,
 	SlidersHorizontal,
@@ -110,6 +111,16 @@ function Tabs({ server }: { server: MyServer }) {
 				<SquareTerminal />
 				{t("server.tabs.console")}
 			</Link>
+			{can(server, "file.read") ? (
+				<Link
+					to="/server/$server/files"
+					params={params}
+					className={tabLinkClass}
+				>
+					<FolderOpen />
+					{t("server.tabs.files")}
+				</Link>
+			) : null}
 			{can(server, "startup.read") ? (
 				<Link
 					to="/server/$server/startup"
