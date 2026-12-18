@@ -62,6 +62,7 @@ describe("serverEventKey", () => {
 			"schedule.delete",
 			"schedule.execute",
 			"schedule.update",
+			"settings.icon",
 			"settings.reinstall",
 			"settings.rename",
 			"sftp.create",

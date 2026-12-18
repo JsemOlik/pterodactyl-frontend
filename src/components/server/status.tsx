@@ -186,8 +186,7 @@ export function StatCards({ server }: { server: MyServer }) {
 }
 
 const levelTile: Record<UsageLevel | "copied", string> = {
-	normal:
-		"bg-(--stat-tile) text-fg-muted ring-1 ring-(--stat-tile-ring) ring-inset",
+	normal: "bg-(--stat-tile) text-fg-muted",
 	copied: "bg-success text-white",
 	high: "bg-warning text-gray-950",
 	critical: "bg-danger text-white",
@@ -218,7 +217,7 @@ function Stat({
 			onClick={onClick}
 			title={title}
 			className={cn(
-				"flex items-center gap-3.5 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-left",
+				"flex items-center gap-3.5 rounded-xl bg-surface px-3.5 py-2.5 text-left",
 				onClick &&
 					"cursor-pointer transition-[background-color,scale] duration-150 ease-(--ease-snappy) hover:bg-hover active:scale-[0.98]",
 			)}

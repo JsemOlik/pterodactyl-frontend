@@ -90,7 +90,6 @@
 	--surface-sunken: var(--color-gray-50);
 	/* The square behind a stat card's icon. */
 	--stat-tile: var(--surface-sunken);
-	--stat-tile-ring: transparent;
 	--hover: oklch(0.5 0.01 255 / 0.06);
 	--active: oklch(0.5 0.01 255 / 0.1);
 
@@ -206,8 +205,6 @@
 	--fg-faint: oklch(0.53 0.026 250.1);
 
 	--stat-tile: oklch(0.413 0.029 246.8);
-	/* The tile is the card's own colour here, so an outline keeps the square visible. */
-	--stat-tile-ring: var(--border-strong);
 
 	/* Translucent, so an edge shows the same on the page, on cards and on the console. */
 	--border: oklch(0.86 0.013 248 / 0.11);

@@ -767,6 +767,10 @@ export type MyServer = {
      */
     egg_features: Array<string>;
     feature_limits: FeatureLimits;
+    /**
+     * Where to load the server's icon from, if it has one. The URL changes whenever the icon does.
+     */
+    icon?: string | null;
     image: string;
     is_node_under_maintenance: boolean;
     is_owner: boolean;
@@ -1077,6 +1081,10 @@ export type PageMyServer = {
          */
         egg_features: Array<string>;
         feature_limits: FeatureLimits;
+        /**
+         * Where to load the server's icon from, if it has one. The URL changes whenever the icon does.
+         */
+        icon?: string | null;
         image: string;
         is_node_under_maintenance: boolean;
         is_owner: boolean;
@@ -2127,6 +2135,13 @@ export type UpdatedServer = {
      * time the server starts.
      */
     wings_synced: boolean;
+};
+
+export type UploadIcon = {
+    /**
+     * A PNG, JPEG, WebP or GIF image of at most 1 MiB. The panel shows it as a square.
+     */
+    icon: Blob | File;
 };
 
 export type UploadLogo = {
@@ -5309,6 +5324,79 @@ export type WriteMyServerFileResponses = {
 };
 
 export type WriteMyServerFileResponse = WriteMyServerFileResponses[keyof WriteMyServerFileResponses];
+
+export type DeleteServerIconData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/icon';
+};
+
+export type DeleteServerIconErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type DeleteServerIconResponses = {
+    200: MyServer;
+};
+
+export type DeleteServerIconResponse = DeleteServerIconResponses[keyof DeleteServerIconResponses];
+
+export type UploadServerIconData = {
+    body: UploadIcon;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/icon';
+};
+
+export type UploadServerIconErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+};
+
+export type UploadServerIconResponses = {
+    200: MyServer;
+};
+
+export type UploadServerIconResponse = UploadServerIconResponses[keyof UploadServerIconResponses];
+
+export type GetServerIconData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        file: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/icon/{file}';
+};
+
+export type GetServerIconErrors = {
+    404: unknown;
+};
+
+export type GetServerIconResponses = {
+    /**
+     * The image
+     */
+    200: unknown;
+};
 
 export type UpdateMyServerImageData = {
     body: UpdateImage;
