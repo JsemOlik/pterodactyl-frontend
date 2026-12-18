@@ -32,11 +32,13 @@ export function taskPermission(action: TaskAction, payload: string): string {
 
 /** Whether the user may add a task like this one, or change this one. */
 export function canManageTask(
-	server: Pick<MyServer, "permissions">,
+	server: Pick<MyServer, "permissions" | "capabilities">,
 	task: Pick<ScheduleTask, "action" | "payload">,
 ): boolean {
 	return (
 		can(server, "schedule.update") &&
+		(task.action !== "command" || server.capabilities.includes("console")) &&
+		(task.action !== "backup" || server.capabilities.includes("backups")) &&
 		can(server, taskPermission(task.action, task.payload))
 	);
 }
@@ -52,12 +54,17 @@ export function allowedSignals(
 
 /** The actions the user may add, given their permissions and the backup limit. */
 export function allowedActions(
-	server: Pick<MyServer, "permissions" | "feature_limits">,
+	server: Pick<MyServer, "permissions" | "feature_limits" | "capabilities">,
 ): TaskAction[] {
 	const actions: TaskAction[] = [];
-	if (can(server, "control.console")) actions.push("command");
+	if (server.capabilities.includes("console") && can(server, "control.console"))
+		actions.push("command");
 	if (allowedSignals(server).length > 0) actions.push("power");
-	if (can(server, "backup.create") && server.feature_limits.backups > 0) {
+	if (
+		server.capabilities.includes("backups") &&
+		can(server, "backup.create") &&
+		server.feature_limits.backups > 0
+	) {
 		actions.push("backup");
 	}
 	return actions;

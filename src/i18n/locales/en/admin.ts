@@ -286,8 +286,8 @@ export const admin = {
 		description: "Description",
 		icon: "Icon",
 		iconHint:
-			"Shown for this egg's servers that don't have an icon of their own.",
-		noIcon: "No icon",
+			"Servers use this icon unless they have their own. The default uses the engine logo when available.",
+		noIcon: "Default icon",
 		tags: "Tags",
 		noTags: "No tags yet. Create some on the Tags page.",
 		updateUrl: "Update URL",

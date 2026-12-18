@@ -16,9 +16,11 @@ import { can, StatCards } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
 import { Button } from "#/components/ui/button";
 
-import { postgresUri } from "./postgres";
+import { engines } from "./engines";
+
 export function DatabaseOverview() {
 	const server = useMyServer();
+	const engine = server.engine && engines[server.engine];
 	const { t } = useTranslation();
 	const { status, error } = useServerSocket();
 	return (
@@ -26,12 +28,12 @@ export function DatabaseOverview() {
 			<ConnectionStatus status={status} error={error} />
 			<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem] 2xl:grid-cols-[minmax(0,1fr)_22rem]">
 				<section className="flex min-w-0 flex-col gap-5 rounded-lg border border-border bg-surface p-5 text-sm text-fg">
-					{!server.capabilities.includes("connection_info") ? (
+					{!engine || !server.capabilities.includes("connection_info") ? (
 						t("server.connection.unavailable")
 					) : !can(server, "*") ? (
 						t("server.connection.restricted")
 					) : (
-						<Credentials server={server} />
+						<Credentials server={server} engine={engine} />
 					)}
 				</section>
 				<StatCards server={server} showAddress={false} />
@@ -41,7 +43,13 @@ export function DatabaseOverview() {
 	);
 }
 
-function Credentials({ server }: { server: MyServer }) {
+function Credentials({
+	server,
+	engine,
+}: {
+	server: MyServer;
+	engine: (typeof engines)[keyof typeof engines];
+}) {
 	const { t } = useTranslation();
 	const { state, status } = useServerSocket();
 	const path = { server: server.uuid };
@@ -80,7 +88,7 @@ function Credentials({ server }: { server: MyServer }) {
 		<>
 			<h2 className="flex items-center gap-2 text-base font-semibold">
 				<Database className="size-4 text-fg-muted" />
-				{t("server.connection.title")}
+				{t("server.connection.title", { engine: engine.name })}
 			</h2>
 			<dl className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(9rem,1fr)]">
 				<Detail label={t("server.connection.host")} value={data.host} />
@@ -113,9 +121,9 @@ function Credentials({ server }: { server: MyServer }) {
 				/>
 				<Detail
 					label={t("server.connection.uri")}
-					value={postgresUri(data, password)}
+					value={engine.uri(data, password)}
 					copy={!!password}
-					display={postgresUri(data, password || "********")}
+					display={engine.uri(data, password || "********")}
 				/>
 			</dl>
 			{failed && (

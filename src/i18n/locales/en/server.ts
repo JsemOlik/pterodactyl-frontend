@@ -2,7 +2,7 @@
 export const server = {
 	back: "Servers",
 	connection: {
-		title: "PostgreSQL connection",
+		title: "{{engine}} connection",
 		host: "Host",
 		port: "Port",
 		database: "Database",

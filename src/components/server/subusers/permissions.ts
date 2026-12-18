@@ -1,4 +1,8 @@
-import type { MyServer, Permission } from "#/api/generated/types.gen";
+import type {
+	Capability,
+	MyServer,
+	Permission,
+} from "#/api/generated/types.gen";
 import { can } from "#/components/server/status";
 
 /**
@@ -117,4 +121,29 @@ export function toggleGroup(
 		(permission) => !changeable.includes(permission),
 	);
 	return on ? [...rest, ...changeable] : rest;
+}
+
+const groupCapabilities = {
+	user: "users",
+	file: "files",
+	backup: "backups",
+	allocation: "network",
+	startup: "startup",
+	database: "databases",
+	schedule: "schedules",
+	settings: "settings",
+	activity: "activity",
+} satisfies Record<Exclude<PermissionGroup["key"], "control">, Capability>;
+
+export function availableGroups({
+	capabilities,
+}: Pick<MyServer, "capabilities">) {
+	return permissionGroups.flatMap(({ key, permissions }) => {
+		const visible = permissions.filter((p) => {
+			if (p === "control.console") return capabilities.includes("console");
+			if (p === "file.sftp") return capabilities.includes("sftp");
+			return key === "control" || capabilities.includes(groupCapabilities[key]);
+		});
+		return visible.length ? [{ key, permissions: visible }] : [];
+	});
 }

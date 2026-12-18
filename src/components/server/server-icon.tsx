@@ -1,9 +1,9 @@
 import type { MyServer } from "#/api/generated/types.gen";
-import { gameIconUrl } from "#/lib/game-icons";
+import { eggIconClass, eggIconUrl } from "#/lib/egg-icons";
 import { cn } from "#/lib/utils";
 
 /**
- * The server's own icon, else the game icon an admin picked for its egg, else the first letter of its name. Decorative:
+ * The server's own icon, else the egg icon, else the first letter of its name. Decorative:
  * the name is always shown beside it. An image gets no background, so a transparent icon stays transparent.
  */
 export function ServerIcon({
@@ -17,14 +17,18 @@ export function ServerIcon({
 		"flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg",
 		className,
 	);
-	const src = server.icon ?? gameIconUrl(server.egg_icon);
+	const src = server.icon ?? eggIconUrl(server.egg_icon);
 	if (src) {
 		return (
 			<img
 				src={src}
 				alt=""
 				draggable={false}
-				className={cn(frame, "object-cover")}
+				className={cn(
+					frame,
+					"object-cover",
+					!server.icon && eggIconClass(server.egg_icon),
+				)}
 			/>
 		);
 	}

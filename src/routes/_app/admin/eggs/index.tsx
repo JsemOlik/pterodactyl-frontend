@@ -40,9 +40,10 @@ import {
 	TableRow,
 } from "#/components/ui/table";
 import { toast } from "#/components/ui/toaster";
+import { eggIconClass, eggIconUrl } from "#/lib/egg-icons";
 import { formatRelative } from "#/lib/format";
-import { gameIconUrl } from "#/lib/game-icons";
 import { pageParam, textParam } from "#/lib/search";
+import { cn } from "#/lib/utils";
 
 const PER_PAGE = 50;
 
@@ -253,15 +254,18 @@ function EggsPage() {
 	);
 }
 
-/** The egg's game icon, or an empty square so names stay aligned. */
+/** The egg's icon, or an empty square so names stay aligned. */
 function EggIconTile({ icon }: { icon?: EggIcon | null }) {
-	const src = gameIconUrl(icon);
+	const src = eggIconUrl(icon);
 	return src ? (
 		<img
 			src={src}
 			alt=""
 			draggable={false}
-			className="size-8 shrink-0 rounded-md object-cover"
+			className={cn(
+				"size-8 shrink-0 rounded-md object-cover",
+				eggIconClass(icon),
+			)}
 		/>
 	) : (
 		<span aria-hidden className="size-8 shrink-0 rounded-md bg-active" />

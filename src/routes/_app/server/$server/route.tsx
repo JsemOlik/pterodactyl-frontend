@@ -1,16 +1,11 @@
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import {
-	Archive,
-	CalendarClock,
-	ChevronLeft,
-	Database,
-	FolderOpen,
-	History,
-	Network,
-	Settings,
-	SlidersHorizontal,
-	Users,
-} from "lucide-react";
+	createFileRoute,
+	Link,
+	Navigate,
+	Outlet,
+	useLocation,
+} from "@tanstack/react-router";
+import { ChevronLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getMyServerOptions } from "#/api/generated/@tanstack/react-query.gen";
 import type { MyServer } from "#/api/generated/types.gen";
@@ -19,15 +14,12 @@ import {
 	ServerSocketProvider,
 	useServerSocket,
 } from "#/components/server/socket";
-import {
-	can,
-	PowerButtons,
-	PowerStateIndicator,
-} from "#/components/server/status";
+import { PowerButtons, PowerStateIndicator } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
 import { Page } from "#/components/shell/page";
 import { TabNav, tabLinkClass } from "#/components/shell/tab-nav";
 import { kinds } from "#/kinds";
+import { availableTabs } from "#/kinds/tabs";
 
 export const Route = createFileRoute("/_app/server/$server")({
 	loader: async ({ context, params }) => {
@@ -41,6 +33,19 @@ export const Route = createFileRoute("/_app/server/$server")({
 function ServerLayout() {
 	const { t } = useTranslation();
 	const server = useMyServer();
+	const segment = useLocation({
+		select: (location) => location.pathname.split("/")[3],
+	});
+	const tabs = availableTabs(server);
+	if (segment && !tabs.some((tab) => tab.id === segment)) {
+		return (
+			<Navigate
+				to="/server/$server"
+				params={{ server: server.short_id }}
+				replace
+			/>
+		);
+	}
 	return (
 		<ServerSocketProvider server={server.uuid}>
 			<Page>
@@ -53,7 +58,7 @@ function ServerLayout() {
 				</Link>
 				<Header server={server} />
 				<Notice server={server} />
-				<Tabs server={server} />
+				<Tabs server={server} tabs={tabs} />
 				<Outlet />
 			</Page>
 		</ServerSocketProvider>
@@ -109,10 +114,16 @@ function Notice({ server }: { server: MyServer }) {
 	);
 }
 
-function Tabs({ server }: { server: MyServer }) {
+function Tabs({
+	server,
+	tabs,
+}: {
+	server: MyServer;
+	tabs: ReturnType<typeof availableTabs>;
+}) {
 	const { t } = useTranslation();
 	const params = { server: server.short_id };
-	const { icon: Icon, label, tabs } = kinds[server.kind];
+	const { icon: Icon, label } = kinds[server.kind];
 	return (
 		<TabNav>
 			<Link
@@ -124,99 +135,17 @@ function Tabs({ server }: { server: MyServer }) {
 				<Icon />
 				{t(label)}
 			</Link>
-			{tabs.includes("files") &&
-			server.capabilities.includes("files") &&
-			can(server, "file.read") ? (
+			{tabs.map(({ id, icon: TabIcon }) => (
 				<Link
-					to="/server/$server/files"
+					key={id}
+					to={`/server/$server/${id}`}
 					params={params}
 					className={tabLinkClass}
 				>
-					<FolderOpen />
-					{t("server.tabs.files")}
+					<TabIcon />
+					{t(`server.tabs.${id}`)}
 				</Link>
-			) : null}
-			{tabs.includes("users") && can(server, "user.read") ? (
-				<Link
-					to="/server/$server/users"
-					params={params}
-					className={tabLinkClass}
-				>
-					<Users />
-					{t("server.tabs.users")}
-				</Link>
-			) : null}
-			{tabs.includes("backups") && can(server, "backup.read") ? (
-				<Link
-					to="/server/$server/backups"
-					params={params}
-					className={tabLinkClass}
-				>
-					<Archive />
-					{t("server.tabs.backups")}
-				</Link>
-			) : null}
-			{tabs.includes("databases") && can(server, "database.read") ? (
-				<Link
-					to="/server/$server/databases"
-					params={params}
-					className={tabLinkClass}
-				>
-					<Database />
-					{t("server.tabs.databases")}
-				</Link>
-			) : null}
-			{tabs.includes("schedules") && can(server, "schedule.read") ? (
-				<Link
-					to="/server/$server/schedules"
-					params={params}
-					className={tabLinkClass}
-				>
-					<CalendarClock />
-					{t("server.tabs.schedules")}
-				</Link>
-			) : null}
-			{tabs.includes("startup") && can(server, "startup.read") ? (
-				<Link
-					to="/server/$server/startup"
-					params={params}
-					className={tabLinkClass}
-				>
-					<SlidersHorizontal />
-					{t("server.tabs.startup")}
-				</Link>
-			) : null}
-			{tabs.includes("network") && can(server, "allocation.read") ? (
-				<Link
-					to="/server/$server/network"
-					params={params}
-					className={tabLinkClass}
-				>
-					<Network />
-					{t("server.tabs.network")}
-				</Link>
-			) : null}
-			{tabs.includes("activity") && can(server, "activity.read") ? (
-				<Link
-					to="/server/$server/activity"
-					params={params}
-					className={tabLinkClass}
-				>
-					<History />
-					{t("server.tabs.activity")}
-				</Link>
-			) : null}
-			{tabs.includes("settings") &&
-			(can(server, "settings.rename") || can(server, "settings.reinstall")) ? (
-				<Link
-					to="/server/$server/settings"
-					params={params}
-					className={tabLinkClass}
-				>
-					<Settings />
-					{t("server.tabs.settings")}
-				</Link>
-			) : null}
+			))}
 		</TabNav>
 	);
 }

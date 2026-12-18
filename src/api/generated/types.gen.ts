@@ -150,7 +150,7 @@ export type BrandingResource = {
     logo_url?: string | null;
 };
 
-export type Capability = 'console' | 'files' | 'sftp' | 'players' | 'connection_info';
+export type Capability = 'console' | 'files' | 'sftp' | 'players' | 'startup' | 'databases' | 'users' | 'backups' | 'schedules' | 'network' | 'activity' | 'settings' | 'connection_info';
 
 export type Catalog = {
     data: Array<CatalogEgg>;
@@ -281,6 +281,8 @@ export type DatabaseAddress = {
     port: number;
 };
 
+export type DatabaseEngine = 'postgresql';
+
 /**
  * A database host with its databases.
  */
@@ -383,9 +385,9 @@ export type DockerImage = {
 };
 
 /**
- * One of the game icons the panel ships, shown for an egg's servers that have no icon of their own.
+ * One of the icons the panel ships, shown for an egg's servers that have no icon of their own.
  */
-export type EggIcon = 'minecraft' | 'cs2' | 'rust' | 'ark' | 'gmod' | 'insurgency' | 'tf2' | 'teamspeak' | 'mumble';
+export type EggIcon = 'minecraft' | 'cs2' | 'rust' | 'ark' | 'gmod' | 'insurgency' | 'tf2' | 'teamspeak' | 'mumble' | 'postgresql' | 'mariadb' | 'redis';
 
 /**
  * An egg's settings. Creating and updating take the full set; variables are managed on their own.
@@ -805,6 +807,7 @@ export type MyServer = {
      */
     egg_features: Array<string>;
     egg_icon?: EggIcon | null;
+    engine?: DatabaseEngine | null;
     feature_limits: FeatureLimits;
     /**
      * Where to load the server's icon from, if it has one. The URL changes whenever the icon does.
@@ -1123,6 +1126,7 @@ export type PageMyServer = {
          */
         egg_features: Array<string>;
         egg_icon?: EggIcon | null;
+        engine?: DatabaseEngine | null;
         feature_limits: FeatureLimits;
         /**
          * Where to load the server's icon from, if it has one. The URL changes whenever the icon does.

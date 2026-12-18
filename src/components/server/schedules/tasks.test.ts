@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { Capability } from "#/api/generated/types.gen";
 import {
 	allowedActions,
 	allowedSignals,
@@ -9,6 +10,7 @@ import {
 
 const server = (permissions: string[], backups = 2) => ({
 	permissions,
+	capabilities: ["console", "backups"] as Capability[],
 	feature_limits: { backups, databases: 0, allocations: 1 },
 });
 
@@ -41,6 +43,14 @@ describe("schedule tasks", () => {
 		expect(allowedActions(server(["*"], 0))).toEqual(["command", "power"]);
 	});
 
+	it("excludes console commands on managers without a console", () => {
+		const db = server(["*"]);
+		db.capabilities = ["backups"];
+		expect(allowedActions(db)).toEqual(["power", "backup"]);
+		expect(canManageTask(db, { action: "command", payload: "hello" })).toBe(
+			false,
+		);
+	});
 	it("writes offsets briefly", () => {
 		expect(formatOffset(0)).toBe("0s");
 		expect(formatOffset(45)).toBe("45s");
