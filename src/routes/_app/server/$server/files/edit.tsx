@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useBlocker } from "@tanstack/react-router";
 import { ArrowLeft, Download, Save } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { isApiError } from "#/api/client";
 import {
@@ -9,6 +9,7 @@ import {
 	writeMyServerFileMutation,
 } from "#/api/generated/@tanstack/react-query.gen";
 import type { MyServer } from "#/api/generated/types.gen";
+import { CodeEditor } from "#/components/code-editor";
 import { ConfirmDialog } from "#/components/confirm-dialog";
 import { describedBy, FormField } from "#/components/form/field";
 import { join, normalizeDir, split } from "#/components/server/files/paths";
@@ -124,7 +125,6 @@ function Editor({
 	const { t } = useTranslation();
 	const navigate = Route.useNavigate();
 	const refresh = useRefreshFiles(server.uuid);
-	const editorId = useId();
 	const [saved, setSaved] = useState(initial);
 	const [content, setContent] = useState(initial);
 	const [name, setName] = useState("");
@@ -243,25 +243,14 @@ function Editor({
 				</FormField>
 			) : null}
 
-			<label htmlFor={editorId} className="sr-only">
-				{t("server.files.contents")}
-			</label>
-			<textarea
-				id={editorId}
+			<CodeEditor
 				value={content}
+				onChange={setContent}
+				onSave={save}
+				fileName={split(file ?? name).name}
 				readOnly={!writable}
-				spellCheck={false}
-				autoCapitalize="off"
-				autoComplete="off"
-				wrap="off"
-				onChange={(e) => setContent(e.target.value)}
-				onKeyDown={(event) => {
-					if ((event.metaKey || event.ctrlKey) && event.key === "s") {
-						event.preventDefault();
-						save();
-					}
-				}}
-				className="h-[65vh] min-h-64 w-full resize-y rounded-lg border border-border bg-surface p-3 font-mono text-[13px] leading-5 text-fg outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30"
+				label={t("server.files.contents")}
+				className="h-[65vh] min-h-64"
 			/>
 			{!writable ? (
 				<p className="text-xs text-fg-subtle">{t("server.files.readOnly")}</p>
