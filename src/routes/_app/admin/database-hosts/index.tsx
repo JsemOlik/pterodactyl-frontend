@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Database, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { listDatabaseHostsOptions } from "#/api/generated/@tanstack/react-query.gen";
+import { useAdminAccess } from "#/api/use-admin-access";
 import { EmptyState, Page, PageHeader } from "#/components/shell/page";
 import { buttonVariants } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
@@ -24,7 +25,8 @@ function DatabaseHostsPage() {
 	const { t } = useTranslation();
 	const { data: hosts, isError, error } = useQuery(listDatabaseHostsOptions());
 
-	const createButton = (
+	const canManage = useAdminAccess().can("database_hosts", "write");
+	const createButton = canManage && (
 		<Link
 			to="/admin/database-hosts/new"
 			className={buttonVariants({ variant: "primary" })}

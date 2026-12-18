@@ -15,6 +15,7 @@ import {
 	updateTagMutation,
 } from "#/api/generated/@tanstack/react-query.gen";
 import type { TagResource } from "#/api/generated/types.gen";
+import { useAdminAccess } from "#/api/use-admin-access";
 import { TagBadge } from "#/components/admin/tag-badge";
 import { ConfirmDialog } from "#/components/confirm-dialog";
 import {
@@ -65,7 +66,8 @@ function TagsPage() {
 		},
 	});
 
-	const createButton = (
+	const canManage = useAdminAccess().can("eggs", "write");
+	const createButton = canManage && (
 		<Button variant="primary" onClick={() => setEditing("new")}>
 			<Plus />
 			{t("admin.tags.create")}

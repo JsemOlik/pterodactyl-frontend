@@ -13,6 +13,7 @@ export type Access = 'none' | 'read' | 'write';
  * The signed-in user, as they see themselves.
  */
 export type AccountResource = {
+    admin?: AdminPermissions | null;
     created_at: string;
     email: string;
     language: string;
@@ -42,6 +43,30 @@ export type ActivityResource = {
     properties: {
         [key: string]: unknown;
     };
+};
+
+/**
+ * What a role may do in each admin area. Roles, application keys and admin access itself stay with root admins.
+ */
+export type AdminPermissions = {
+    /**
+     * Open any server's console, files and everything else, as its owner can.
+     */
+    access_servers?: boolean;
+    database_hosts?: Access;
+    /**
+     * Eggs and the tags that group them.
+     */
+    eggs?: Access;
+    locations?: Access;
+    mounts?: Access;
+    /**
+     * Nodes and their allocations.
+     */
+    nodes?: Access;
+    servers?: Access;
+    settings?: Access;
+    users?: Access;
 };
 
 export type AllocationResource = {
@@ -1185,6 +1210,10 @@ export type PageUserSummary = {
         email: string;
         id: number;
         name: string;
+        /**
+         * Admin roles, for staff who aren't root admins.
+         */
+        roles: Array<UserRole>;
         root_admin: boolean;
         two_factor_enabled: boolean;
         username: string;
@@ -1200,6 +1229,30 @@ export type PageUserSummary = {
 };
 
 export type Permission = 'websocket.connect' | 'control.console' | 'control.start' | 'control.stop' | 'control.restart' | 'user.create' | 'user.read' | 'user.update' | 'user.delete' | 'file.create' | 'file.read' | 'file.read-content' | 'file.update' | 'file.delete' | 'file.archive' | 'file.sftp' | 'backup.create' | 'backup.read' | 'backup.delete' | 'backup.download' | 'backup.restore' | 'allocation.read' | 'allocation.create' | 'allocation.update' | 'allocation.delete' | 'startup.read' | 'startup.update' | 'startup.docker-image' | 'database.create' | 'database.read' | 'database.update' | 'database.delete' | 'database.view_password' | 'schedule.create' | 'schedule.read' | 'schedule.update' | 'schedule.delete' | 'settings.rename' | 'settings.reinstall' | 'activity.read';
+
+/**
+ * What the role allows in each admin area. Areas left out get no access.
+ */
+export type PermissionsInput = {
+    /**
+     * Open any server's console, files and everything else, as its owner can.
+     */
+    access_servers?: boolean;
+    database_hosts?: Access;
+    /**
+     * Eggs and the tags that group them.
+     */
+    eggs?: Access;
+    locations?: Access;
+    mounts?: Access;
+    /**
+     * Nodes and their allocations.
+     */
+    nodes?: Access;
+    servers?: Access;
+    settings?: Access;
+    users?: Access;
+};
 
 export type PowerInput = {
     signal: Signal;
@@ -1271,6 +1324,19 @@ export type RestoreBackup = {
      * Delete every file first, so only the backup's files are left. Otherwise files the backup doesn't have stay.
      */
     truncate: boolean;
+};
+
+export type RoleResource = {
+    created_at: string;
+    description?: string | null;
+    id: number;
+    name: string;
+    permissions: AdminPermissions;
+    updated_at: string;
+    /**
+     * How many users have the role.
+     */
+    users_count: number;
 };
 
 export type Schedule = {
@@ -1683,6 +1749,12 @@ export type StoreLocation = {
     short: string;
 };
 
+export type StoreRole = {
+    description?: string | null;
+    name: string;
+    permissions: PermissionsInput;
+};
+
 export type StoreServer = {
     /**
      * More allocations on the same node.
@@ -1772,6 +1844,13 @@ export type StoreUser = {
      * Leave out to email the user a link to choose their own.
      */
     password?: string | null;
+    /**
+     * Admin roles to give the user. Root admins only.
+     */
+    role_ids?: Array<number>;
+    /**
+     * Root admins only.
+     */
     root_admin?: boolean;
     username: string;
 };
@@ -1970,6 +2049,12 @@ export type UpdatePassword = {
     password_confirmation: string;
 };
 
+export type UpdateRole = {
+    description?: string | null;
+    name: string;
+    permissions: PermissionsInput;
+};
+
 export type UpdateStartup = {
     /**
      * Changing the egg resets every variable to the new egg's defaults, apart from those in `environment`.
@@ -2001,6 +2086,13 @@ export type UpdateUser = {
      * A new password, which signs the user out everywhere. Leave out to keep theirs.
      */
     password?: string | null;
+    /**
+     * The user's admin roles, replacing theirs. Leave out to keep them. Root admins only.
+     */
+    role_ids?: Array<number> | null;
+    /**
+     * Root admins only.
+     */
     root_admin: boolean;
     username: string;
 };
@@ -2079,6 +2171,11 @@ export type UserResource = UserSummary & {
     updated_at: string;
 };
 
+export type UserRole = {
+    id: number;
+    name: string;
+};
+
 /**
  * A user, as admins see them in lists and pickers.
  */
@@ -2087,6 +2184,10 @@ export type UserSummary = {
     email: string;
     id: number;
     name: string;
+    /**
+     * Admin roles, for staff who aren't root admins.
+     */
+    roles: Array<UserRole>;
     root_admin: boolean;
     two_factor_enabled: boolean;
     username: string;
@@ -3416,6 +3517,94 @@ export type ResetNodeTokenResponses = {
 };
 
 export type ResetNodeTokenResponse = ResetNodeTokenResponses[keyof ResetNodeTokenResponses];
+
+export type ListRolesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/roles';
+};
+
+export type ListRolesResponses = {
+    200: Array<RoleResource>;
+};
+
+export type ListRolesResponse = ListRolesResponses[keyof ListRolesResponses];
+
+export type CreateRoleData = {
+    body: StoreRole;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/roles';
+};
+
+export type CreateRoleErrors = {
+    422: unknown;
+};
+
+export type CreateRoleResponses = {
+    201: RoleResource;
+};
+
+export type CreateRoleResponse = CreateRoleResponses[keyof CreateRoleResponses];
+
+export type DeleteRoleData = {
+    body?: never;
+    path: {
+        admin_role: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/roles/{admin_role}';
+};
+
+export type DeleteRoleErrors = {
+    404: unknown;
+};
+
+export type DeleteRoleResponses = {
+    204: void;
+};
+
+export type DeleteRoleResponse = DeleteRoleResponses[keyof DeleteRoleResponses];
+
+export type GetRoleData = {
+    body?: never;
+    path: {
+        admin_role: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/roles/{admin_role}';
+};
+
+export type GetRoleErrors = {
+    404: unknown;
+};
+
+export type GetRoleResponses = {
+    200: RoleResource;
+};
+
+export type GetRoleResponse = GetRoleResponses[keyof GetRoleResponses];
+
+export type UpdateRoleData = {
+    body: UpdateRole;
+    path: {
+        admin_role: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/roles/{admin_role}';
+};
+
+export type UpdateRoleErrors = {
+    404: unknown;
+    422: unknown;
+};
+
+export type UpdateRoleResponses = {
+    200: RoleResource;
+};
+
+export type UpdateRoleResponse = UpdateRoleResponses[keyof UpdateRoleResponses];
 
 export type ListServersData = {
     body?: never;

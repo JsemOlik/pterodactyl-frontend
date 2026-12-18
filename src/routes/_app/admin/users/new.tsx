@@ -6,6 +6,7 @@ import {
 	createUserMutation,
 	listUsersQueryKey,
 } from "#/api/generated/@tanstack/react-query.gen";
+import { useAdminAccess } from "#/api/use-admin-access";
 import { blankUser, UserForm } from "#/components/admin/user-form";
 import { Page, PageHeader } from "#/components/shell/page";
 import { Card } from "#/components/ui/card";
@@ -20,6 +21,7 @@ function NewUserPage() {
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
 	const create = useMutation(createUserMutation());
+	const admin = useAdminAccess();
 
 	return (
 		<Page className="max-w-4xl">
@@ -37,6 +39,7 @@ function NewUserPage() {
 			<Card className="p-4">
 				<UserForm
 					initial={blankUser}
+					grants={admin.root}
 					submitLabel={t("admin.users.create")}
 					onSubmit={async (body) => {
 						const user = await create.mutateAsync({ body });

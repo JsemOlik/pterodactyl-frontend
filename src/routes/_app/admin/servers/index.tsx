@@ -7,6 +7,7 @@ import {
 	listNodesOptions,
 	listServersOptions,
 } from "#/api/generated/@tanstack/react-query.gen";
+import { useAdminAccess } from "#/api/use-admin-access";
 import { SearchInput } from "#/components/admin/search-input";
 import { ServerStatusBadge } from "#/components/admin/server-status";
 import { Pagination } from "#/components/pagination";
@@ -74,7 +75,8 @@ function ServersPage() {
 		[navigate],
 	);
 
-	const createButton = (
+	const canManage = useAdminAccess().can("servers", "write");
+	const createButton = canManage && (
 		<Link
 			to="/admin/servers/new"
 			className={buttonVariants({ variant: "primary" })}

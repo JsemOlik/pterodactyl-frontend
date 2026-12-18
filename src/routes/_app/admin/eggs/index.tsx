@@ -15,6 +15,7 @@ import {
 	listTagsOptions,
 	listTagsQueryKey,
 } from "#/api/generated/@tanstack/react-query.gen";
+import { useAdminAccess } from "#/api/use-admin-access";
 import { pickEggFile, reportImportError } from "#/components/admin/egg-file";
 import { SearchInput } from "#/components/admin/search-input";
 import { TagBadge } from "#/components/admin/tag-badge";
@@ -100,7 +101,8 @@ function EggsPage() {
 		[navigate],
 	);
 
-	const actions = (
+	const canManage = useAdminAccess().can("eggs", "write");
+	const actions = canManage && (
 		<>
 			<Link to="/admin/eggs/catalog" className={buttonVariants()}>
 				<LibraryBig />
@@ -136,7 +138,7 @@ function EggsPage() {
 				<EmptyState
 					icon={<Egg />}
 					title={t("admin.eggs.emptyTitle")}
-					action={<div className="flex gap-2">{actions}</div>}
+					action={actions && <div className="flex gap-2">{actions}</div>}
 				>
 					{t("admin.eggs.emptyBody")}
 				</EmptyState>

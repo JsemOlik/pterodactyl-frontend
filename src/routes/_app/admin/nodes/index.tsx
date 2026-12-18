@@ -4,6 +4,7 @@ import { MapPin, Plus, Server } from "lucide-react";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { listNodesOptions } from "#/api/generated/@tanstack/react-query.gen";
+import { useAdminAccess } from "#/api/use-admin-access";
 import { useAllLocations } from "#/components/admin/node-form";
 import { SearchInput } from "#/components/admin/search-input";
 import { Pagination } from "#/components/pagination";
@@ -62,7 +63,8 @@ function NodesPage() {
 		[navigate],
 	);
 
-	const createButton = (
+	const canManage = useAdminAccess().can("nodes", "write");
+	const createButton = canManage && (
 		<Link
 			to="/admin/nodes/new"
 			className={buttonVariants({ variant: "primary" })}
