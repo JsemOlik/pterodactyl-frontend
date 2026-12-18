@@ -60,6 +60,33 @@ export const account = {
 		enabledToast: "Two-factor authentication is on.",
 		disabledToast: "Two-factor authentication is off.",
 	},
+	passkeys: {
+		title: "Passkeys",
+		description:
+			"Sign in with your fingerprint, face or device PIN instead of a password. With two-factor on, a passkey can also stand in for the code.",
+		add: "Add passkey",
+		addTitle: "Add a passkey",
+		addBody:
+			"Name it after the device or password manager that keeps it. Your browser asks you to create it after you continue.",
+		name: "Name",
+		namePlaceholder: "MacBook",
+		password: "Current password",
+		continue: "Continue",
+		added: "Added {{date}}",
+		lastUsed: "last used {{when}}",
+		neverUsed: "never used",
+		addedToast: "Passkey added.",
+		cancelled: "No passkey was created.",
+		unsupported:
+			"This browser can't create passkeys. Try a recent version of Chrome, Edge, Safari or Firefox.",
+		emptyTitle: "No passkeys",
+		emptyBody: "Add one to sign in without typing your password.",
+		remove: "Remove",
+		removeTitle: "Remove {{name}}?",
+		removeBody:
+			"It stops working for this panel at once. Your device or password manager may still list it until you delete it there.",
+		removedToast: "Passkey removed.",
+	},
 	sshKeys: {
 		nav: "SSH keys",
 		title: "SSH keys",
@@ -134,6 +161,8 @@ export const account = {
 			userAccountPasswordChanged: "Changed password",
 			userTwoFactorCreate: "Turned on two-factor authentication",
 			userTwoFactorDelete: "Turned off two-factor authentication",
+			userPasskeyCreate: "Added passkey {{name}}",
+			userPasskeyDelete: "Removed passkey {{name}}",
 			userSshKeyCreate: "Added SSH key {{name}}",
 			userSshKeyDelete: "Removed SSH key {{name}}",
 			userApiKeyCreate: "Created API key {{identifier}}",

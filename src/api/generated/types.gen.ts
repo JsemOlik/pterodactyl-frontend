@@ -179,9 +179,16 @@ export type CatalogEgg = {
 
 export type Checkpoint = {
     /**
-     * The 6-digit code from the user's authenticator app.
+     * The 6-digit code from the user's authenticator app. One of `code`, `recovery_code` and `passkey` is needed.
      */
     code?: string | null;
+    /**
+     * One of the user's passkeys, used instead of `code`: its answer to `POST /api/v1/auth/login/passkey/options`,
+     * as the browser's `PublicKeyCredential.toJSON()` gives it.
+     */
+    passkey?: {
+        [key: string]: unknown;
+    } | null;
     /**
      * One of the user's recovery codes, used instead of `code`.
      */
@@ -651,6 +658,10 @@ export type Login = {
  */
 export type LoginResult = {
     account?: AccountResource | null;
+    /**
+     * While two-factor authentication is required: whether the user has a passkey to use instead of a code.
+     */
+    passkey_available: boolean;
     two_factor_required: boolean;
 };
 
@@ -1236,6 +1247,47 @@ export type PageUserSummary = {
     total: number;
 };
 
+/**
+ * What the browser needs to create a passkey.
+ */
+export type PasskeyCreationOptions = {
+    /**
+     * `PublicKeyCredentialCreationOptions` in JSON form, for `PublicKeyCredential.parseCreationOptionsFromJSON`.
+     */
+    public_key: {
+        [key: string]: unknown;
+    };
+};
+
+export type PasskeyLogin = {
+    /**
+     * The passkey's answer, as the browser's `PublicKeyCredential.toJSON()` gives it.
+     */
+    credential: {
+        [key: string]: unknown;
+    };
+    remember?: boolean;
+};
+
+/**
+ * What the browser needs to sign in with a passkey.
+ */
+export type PasskeyRequestOptions = {
+    /**
+     * `PublicKeyCredentialRequestOptions` in JSON form, for `PublicKeyCredential.parseRequestOptionsFromJSON`.
+     */
+    public_key: {
+        [key: string]: unknown;
+    };
+};
+
+export type PasskeyResource = {
+    created_at: string;
+    id: number;
+    last_used_at?: string | null;
+    name: string;
+};
+
 export type Permission = 'websocket.connect' | 'control.console' | 'control.start' | 'control.stop' | 'control.restart' | 'user.create' | 'user.read' | 'user.update' | 'user.delete' | 'file.create' | 'file.read' | 'file.read-content' | 'file.update' | 'file.delete' | 'file.archive' | 'file.sftp' | 'backup.create' | 'backup.read' | 'backup.delete' | 'backup.download' | 'backup.restore' | 'allocation.read' | 'allocation.create' | 'allocation.update' | 'allocation.delete' | 'startup.read' | 'startup.update' | 'startup.docker-image' | 'database.create' | 'database.read' | 'database.update' | 'database.delete' | 'database.view_password' | 'schedule.create' | 'schedule.read' | 'schedule.update' | 'schedule.delete' | 'settings.rename' | 'settings.reinstall' | 'activity.read';
 
 /**
@@ -1665,6 +1717,13 @@ export type SshKeyResource = {
     public_key: string;
 };
 
+export type StartPasskey = {
+    /**
+     * Adding a sign-in method needs the account's password, like turning on two-factor authentication does.
+     */
+    password: string;
+};
+
 export type StartTransfer = {
     /**
      * More free allocations there to give it.
@@ -1755,6 +1814,19 @@ export type StoreLocation = {
      * A short code, like `fra1`.
      */
     short: string;
+};
+
+export type StorePasskey = {
+    /**
+     * The new credential, as the browser's `PublicKeyCredential.toJSON()` gives it.
+     */
+    credential: {
+        [key: string]: unknown;
+    };
+    /**
+     * What the user calls it, like "MacBook" or "YubiKey".
+     */
+    name: string;
 };
 
 export type StoreRole = {
@@ -2357,6 +2429,78 @@ export type UpdateEmailResponses = {
 };
 
 export type UpdateEmailResponse = UpdateEmailResponses[keyof UpdateEmailResponses];
+
+export type ListPasskeysData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/passkeys';
+};
+
+export type ListPasskeysResponses = {
+    200: Array<PasskeyResource>;
+};
+
+export type ListPasskeysResponse = ListPasskeysResponses[keyof ListPasskeysResponses];
+
+export type CreatePasskeyData = {
+    body: StorePasskey;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/passkeys';
+};
+
+export type CreatePasskeyErrors = {
+    /**
+     * The passkey couldn't be verified
+     */
+    422: unknown;
+};
+
+export type CreatePasskeyResponses = {
+    201: PasskeyResource;
+};
+
+export type CreatePasskeyResponse = CreatePasskeyResponses[keyof CreatePasskeyResponses];
+
+export type StartPasskeyRegistrationData = {
+    body: StartPasskey;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/passkeys/options';
+};
+
+export type StartPasskeyRegistrationErrors = {
+    /**
+     * Wrong password
+     */
+    422: unknown;
+};
+
+export type StartPasskeyRegistrationResponses = {
+    200: PasskeyCreationOptions;
+};
+
+export type StartPasskeyRegistrationResponse = StartPasskeyRegistrationResponses[keyof StartPasskeyRegistrationResponses];
+
+export type DeletePasskeyData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/account/passkeys/{id}';
+};
+
+export type DeletePasskeyErrors = {
+    404: unknown;
+};
+
+export type DeletePasskeyResponses = {
+    204: void;
+};
+
+export type DeletePasskeyResponse = DeletePasskeyResponses[keyof DeletePasskeyResponses];
 
 export type UpdatePasswordData = {
     body: UpdatePassword;
@@ -4254,6 +4398,43 @@ export type LoginCheckpointResponses = {
 };
 
 export type LoginCheckpointResponse = LoginCheckpointResponses[keyof LoginCheckpointResponses];
+
+export type PasskeyLoginData = {
+    body: PasskeyLogin;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/login/passkey';
+};
+
+export type PasskeyLoginErrors = {
+    /**
+     * The passkey wasn't recognised
+     */
+    422: unknown;
+    /**
+     * Too many failed attempts
+     */
+    429: unknown;
+};
+
+export type PasskeyLoginResponses = {
+    200: LoginResult;
+};
+
+export type PasskeyLoginResponse = PasskeyLoginResponses[keyof PasskeyLoginResponses];
+
+export type StartPasskeyLoginData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/login/passkey/options';
+};
+
+export type StartPasskeyLoginResponses = {
+    200: PasskeyRequestOptions;
+};
+
+export type StartPasskeyLoginResponse = StartPasskeyLoginResponses[keyof StartPasskeyLoginResponses];
 
 export type LogoutData = {
     body?: never;

@@ -12,6 +12,7 @@ import {
 import type { TwoFactorSetup } from "#/api/generated/types.gen";
 import { accountQueryKey } from "#/api/session";
 import { useAccount } from "#/api/use-account";
+import { PasskeysSection } from "#/components/account/passkeys";
 import { SettingsSection } from "#/components/account/section";
 import { CopyButton } from "#/components/copy-button";
 import {
@@ -90,6 +91,7 @@ function SecurityPage() {
 					)}
 				</div>
 			</SettingsSection>
+			<PasskeysSection />
 
 			<DialogPresence value={setup}>
 				{(setup) => (

@@ -15,6 +15,11 @@ export const auth = {
 	verify: "Verify",
 	useRecoveryCode: "Use a recovery code instead",
 	useAuthenticator: "Use your authenticator app instead",
+	or: "or",
+	passkeySignIn: "Sign in with a passkey",
+	passkeyInstead: "Use a passkey instead",
+	passkeyFailed:
+		"That passkey couldn't be used. Try again, or sign in with your password.",
 	backToSignIn: "Back to sign in",
 	forgotTitle: "Reset your password",
 	forgotSubtitle:
