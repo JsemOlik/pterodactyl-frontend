@@ -4,7 +4,10 @@ import { useCallback, useSyncExternalStore } from "react";
 export type ThemePreference = "light" | "dark" | "classic" | "system";
 export type ResolvedTheme = "light" | "dark";
 
+/** The theme this browser's user picked. Absent means "the panel's default". */
 export const THEME_STORAGE_KEY = "panel:theme";
+/** The admins' default, remembered so index.html can apply it before the panel's settings load. */
+export const DEFAULT_THEME_STORAGE_KEY = "panel:default-theme";
 
 export const THEMES: ThemePreference[] = ["light", "dark", "classic", "system"];
 
@@ -13,16 +16,25 @@ const media = () =>
 		? null
 		: window.matchMedia("(prefers-color-scheme: dark)");
 
-function readPreference(): ThemePreference {
+function read(key: string): ThemePreference | null {
 	try {
-		const stored = localStorage.getItem(THEME_STORAGE_KEY);
+		const stored = localStorage.getItem(key);
 		if (THEMES.includes(stored as ThemePreference)) {
 			return stored as ThemePreference;
 		}
 	} catch {
-		// Storage can be unavailable (privacy mode); fall back to the system.
+		// Storage can be unavailable (privacy mode).
 	}
-	return "system";
+	return null;
+}
+
+function write(key: string, value: ThemePreference | null) {
+	try {
+		if (value) localStorage.setItem(key, value);
+		else localStorage.removeItem(key);
+	} catch {
+		// Not persisted, but still applied for this session.
+	}
 }
 
 function resolve(preference: ThemePreference): ResolvedTheme {
@@ -39,11 +51,17 @@ function apply(preference: ThemePreference) {
 	root.style.colorScheme = resolved;
 }
 
+const browser = typeof window !== "undefined";
 const listeners = new Set<() => void>();
-let preference: ThemePreference =
-	typeof window === "undefined" ? "system" : readPreference();
+/** The user's own pick, or null to follow the panel's default. */
+let choice: ThemePreference | null = browser ? read(THEME_STORAGE_KEY) : null;
+let panelDefault: ThemePreference =
+	(browser ? read(DEFAULT_THEME_STORAGE_KEY) : null) ?? "system";
 
-function emit() {
+const effective = () => choice ?? panelDefault;
+
+function changed() {
+	apply(effective());
 	for (const listener of listeners) listener();
 }
 
@@ -51,17 +69,14 @@ function subscribe(listener: () => void) {
 	listeners.add(listener);
 	const mq = media();
 	const onSystemChange = () => {
-		if (preference === "system") {
-			apply(preference);
-			emit();
-		}
+		if (effective() === "system") changed();
 	};
 	const onStorage = (event: StorageEvent) => {
-		if (event.key === THEME_STORAGE_KEY) {
-			preference = readPreference();
-			apply(preference);
-			emit();
-		}
+		if (event.key === THEME_STORAGE_KEY) choice = read(THEME_STORAGE_KEY);
+		else if (event.key === DEFAULT_THEME_STORAGE_KEY)
+			panelDefault = read(DEFAULT_THEME_STORAGE_KEY) ?? "system";
+		else return;
+		changed();
 	};
 	mq?.addEventListener("change", onSystemChange);
 	window.addEventListener("storage", onStorage);
@@ -72,35 +87,58 @@ function subscribe(listener: () => void) {
 	};
 }
 
-export function setTheme(next: ThemePreference) {
-	preference = next;
-	try {
-		localStorage.setItem(THEME_STORAGE_KEY, next);
-	} catch {
-		// Not persisted, but still applied for this session.
-	}
-	apply(next);
-	emit();
+/** Picks a theme for this browser, or `null` to follow the panel's default again. */
+export function setTheme(next: ThemePreference | null) {
+	choice = next;
+	write(THEME_STORAGE_KEY, next);
+	changed();
 }
 
-/** Apply the stored theme. index.html does this before paint as well. */
+/** The admins' default, from the panel's settings. Applies wherever the user hasn't picked their own. */
+export function setPanelDefaultTheme(next: ThemePreference) {
+	if (next === panelDefault) return;
+	panelDefault = next;
+	write(DEFAULT_THEME_STORAGE_KEY, next);
+	changed();
+}
+
+/** Apply the theme. index.html does this before paint as well. */
 export function initTheme() {
-	apply(preference);
+	apply(effective());
 }
 
 export function useTheme() {
-	const current = useSyncExternalStore(
+	const theme = useSyncExternalStore(
 		subscribe,
-		() => preference,
+		effective,
 		() => "system" as ThemePreference,
 	);
-	const resolved = useSyncExternalStore(
+	const ownChoice = useSyncExternalStore(
 		subscribe,
-		() => resolve(preference),
+		() => choice,
+		() => null,
+	);
+	const defaultTheme = useSyncExternalStore(
+		subscribe,
+		() => panelDefault,
+		() => "system" as ThemePreference,
+	);
+	const resolvedTheme = useSyncExternalStore(
+		subscribe,
+		() => resolve(effective()),
 		() => "light" as ResolvedTheme,
 	);
 	const toggle = useCallback(() => {
-		setTheme(resolve(preference) === "dark" ? "light" : "dark");
+		setTheme(resolve(effective()) === "dark" ? "light" : "dark");
 	}, []);
-	return { theme: current, resolvedTheme: resolved, setTheme, toggle };
+	return {
+		/** What's showing: the user's pick, or the panel's default. */
+		theme,
+		/** The user's own pick; null while following the panel's default. */
+		choice: ownChoice,
+		panelDefault: defaultTheme,
+		resolvedTheme,
+		setTheme,
+		toggle,
+	};
 }

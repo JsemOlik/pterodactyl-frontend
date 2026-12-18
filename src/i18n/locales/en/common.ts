@@ -45,6 +45,7 @@ export const common = {
 		dark: "Dark",
 		classic: "Classic Pterodactyl",
 		system: "System",
+		panelDefault: "Panel default",
 		toggle: "Toggle theme",
 	},
 	user: {
@@ -57,6 +58,7 @@ export const common = {
 		navigation: "Go to",
 		preferences: "Preferences",
 		switchTheme: "Switch to {{theme}} theme",
+		usePanelTheme: "Use the panel's default theme",
 		title: "Command menu",
 	},
 	servers: {

@@ -72,10 +72,31 @@ function ThemePreview({ theme }: { theme: ThemePreference }) {
 	);
 }
 
-/** The panel's colour theme, stored in this browser. */
+/** The panel's colour theme in this browser: the admins' default, or one the user picks. */
 export function AppearanceSection() {
 	const { t } = useTranslation();
-	const { theme, setTheme } = useTheme();
+	const { choice, panelDefault, setTheme } = useTheme();
+	const options: {
+		key: string;
+		value: ThemePreference | null;
+		preview: ThemePreference;
+		label: string;
+		detail?: string;
+	}[] = [
+		{
+			key: "default",
+			value: null,
+			preview: panelDefault,
+			label: t("theme.panelDefault"),
+			detail: t(`theme.${panelDefault}`),
+		},
+		...THEMES.map((value) => ({
+			key: value,
+			value,
+			preview: value,
+			label: t(`theme.${value}`),
+		})),
+	];
 	return (
 		<SettingsSection
 			title={t("account.appearance.title")}
@@ -83,18 +104,18 @@ export function AppearanceSection() {
 		>
 			<fieldset>
 				<legend className="sr-only">{t("account.appearance.theme")}</legend>
-				<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-					{THEMES.map((value) => {
-						const selected = theme === value;
+				<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+					{options.map(({ key, value, preview, label, detail }) => {
+						const selected = choice === value;
 						return (
 							<label
-								key={value}
+								key={key}
 								className="group flex cursor-pointer flex-col gap-2"
 							>
 								<input
 									type="radio"
 									name="theme"
-									value={value}
+									value={key}
 									checked={selected}
 									onChange={() => setTheme(value)}
 									className="peer sr-only"
@@ -108,20 +129,25 @@ export function AppearanceSection() {
 											: "border-border-strong group-hover:border-fg-faint",
 									)}
 								>
-									<ThemePreview theme={value} />
+									<ThemePreview theme={preview} />
 									{selected ? (
 										<span className="absolute top-1.5 right-1.5 flex size-4.5 items-center justify-center rounded-full bg-accent text-accent-fg">
 											<Check className="size-3" strokeWidth={3} />
 										</span>
 									) : null}
 								</div>
-								<span
-									className={cn(
-										"text-sm",
-										selected ? "font-medium text-fg" : "text-fg-muted",
-									)}
-								>
-									{t(`theme.${value}`)}
+								<span className="flex flex-col">
+									<span
+										className={cn(
+											"text-sm",
+											selected ? "font-medium text-fg" : "text-fg-muted",
+										)}
+									>
+										{label}
+									</span>
+									{detail ? (
+										<span className="text-xs text-fg-subtle">{detail}</span>
+									) : null}
 								</span>
 							</label>
 						);

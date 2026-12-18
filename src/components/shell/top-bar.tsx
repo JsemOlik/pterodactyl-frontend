@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import {
 	Bird,
+	Building2,
 	LogOut,
 	Menu,
 	Monitor,
@@ -62,7 +63,7 @@ const themeIcons = {
 
 export function ThemeMenu() {
 	const { t } = useTranslation();
-	const { theme, resolvedTheme, setTheme } = useTheme();
+	const { choice, resolvedTheme, setTheme } = useTheme();
 	const Icon = resolvedTheme === "dark" ? Moon : Sun;
 	return (
 		<DropdownMenu>
@@ -81,9 +82,15 @@ export function ThemeMenu() {
 			</Tooltip>
 			<DropdownMenuContent align="end" className="min-w-36">
 				<DropdownMenuRadioGroup
-					value={theme}
-					onValueChange={(value) => setTheme(value as ThemePreference)}
+					value={choice ?? "default"}
+					onValueChange={(value) =>
+						setTheme(value === "default" ? null : (value as ThemePreference))
+					}
 				>
+					<DropdownMenuRadioItem value="default">
+						<Building2 />
+						{t("theme.panelDefault")}
+					</DropdownMenuRadioItem>
 					{(Object.keys(themeIcons) as ThemePreference[]).map((value) => {
 						const ItemIcon = themeIcons[value];
 						return (

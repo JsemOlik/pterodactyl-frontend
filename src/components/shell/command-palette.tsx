@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { Bird, Monitor, Moon, Sun } from "lucide-react";
+import { Bird, Building2, Monitor, Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
 	CommandDialog,
@@ -26,7 +26,7 @@ export function CommandPalette() {
 	const sections = useNavSections();
 	const navigate = useNavigate();
 	const { commandOpen, setCommandOpen } = useShell();
-	const { theme } = useTheme();
+	const { choice } = useTheme();
 	const themeLabels: Record<ThemePreference, string> = {
 		light: t("theme.light"),
 		dark: t("theme.dark"),
@@ -80,9 +80,17 @@ export function CommandPalette() {
 							{t("command.switchTheme", {
 								theme: themeLabels[value].toLowerCase(),
 							})}
-							{theme === value ? <CommandShortcut>✓</CommandShortcut> : null}
+							{choice === value ? <CommandShortcut>✓</CommandShortcut> : null}
 						</CommandItem>
 					))}
+					<CommandItem
+						value={t("command.usePanelTheme")}
+						onSelect={() => run(() => setTheme(null))}
+					>
+						<Building2 />
+						{t("command.usePanelTheme")}
+						{choice === null ? <CommandShortcut>✓</CommandShortcut> : null}
+					</CommandItem>
 				</CommandGroup>
 			</CommandList>
 		</CommandDialog>
