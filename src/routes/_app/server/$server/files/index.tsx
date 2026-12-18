@@ -53,6 +53,7 @@ import { can } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
 import { Button, buttonVariants } from "#/components/ui/button";
 import { Checkbox } from "#/components/ui/checkbox";
+import { DialogPresence } from "#/components/ui/dialog";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -317,80 +318,93 @@ function FilesPage() {
 				)}
 			</UploadDropZone>
 
-			{dialog?.kind === "folder" ? (
-				<NameDialog
-					title={t("server.files.newFolder")}
-					label={t("server.files.folderName")}
-					submitLabel={t("server.files.create")}
-					onClose={() => setDialog(null)}
-					onSubmit={async (name) => {
-						await createFolder.mutateAsync({ path, body: { root: dir, name } });
-						await refresh();
-					}}
-				/>
-			) : null}
-			{dialog?.kind === "rename" ? (
-				<NameDialog
-					title={t("server.files.renameTitle", { name: dialog.file.name })}
-					label={t("server.files.newName")}
-					hint={t("server.files.renameHint")}
-					initial={dialog.file.name}
-					submitLabel={t("server.files.rename")}
-					onClose={() => setDialog(null)}
-					onSubmit={async (to) => {
-						if (to === dialog.file.name) return;
-						await rename.mutateAsync({
-							path,
-							body: { root: dir, files: [{ from: dialog.file.name, to }] },
-						});
-						await refresh();
-						toast.success(t("server.files.renamed"));
-					}}
-				/>
-			) : null}
-			{dialog?.kind === "chmod" ? (
-				<NameDialog
-					title={t("server.files.chmodTitle", { name: dialog.file.name })}
-					label={t("server.files.mode")}
-					hint={t("server.files.modeHint")}
-					initial={dialog.file.mode_bits}
-					submitLabel={t("common.save")}
-					mono
-					invalid={(mode) => (isMode(mode) ? null : t("server.files.badMode"))}
-					onClose={() => setDialog(null)}
-					onSubmit={async (mode) => {
-						await chmod.mutateAsync({
-							path,
-							body: { root: dir, files: [{ file: dialog.file.name, mode }] },
-						});
-						await refresh();
-						toast.success(t("server.files.chmodSaved"));
-					}}
-				/>
-			) : null}
-			{dialog?.kind === "pull" ? (
-				<NameDialog
-					title={t("server.files.pullTitle")}
-					description={t("server.files.pullBody", { dir })}
-					label={t("server.files.pullUrl")}
-					placeholder="https://example.com/plugin.jar"
-					submitLabel={t("server.files.pull")}
-					mono
-					invalid={(url) =>
-						/^https?:\/\/\S+$/.test(url) ? null : t("server.files.badUrl")
-					}
-					onClose={() => setDialog(null)}
-					onSubmit={async (url) => {
-						await pull.mutateAsync({
-							path,
-							body: { url, directory: dir, use_header: true },
-						});
-						toast.success(t("server.files.pulling"));
-						// Wings downloads in the background; look again in a moment.
-						window.setTimeout(refresh, 3000);
-					}}
-				/>
-			) : null}
+			<DialogPresence value={dialog?.kind === "folder" ? dialog : null}>
+				{() => (
+					<NameDialog
+						title={t("server.files.newFolder")}
+						label={t("server.files.folderName")}
+						submitLabel={t("server.files.create")}
+						onClose={() => setDialog(null)}
+						onSubmit={async (name) => {
+							await createFolder.mutateAsync({
+								path,
+								body: { root: dir, name },
+							});
+							await refresh();
+						}}
+					/>
+				)}
+			</DialogPresence>
+			<DialogPresence value={dialog?.kind === "rename" ? dialog : null}>
+				{(dialog) => (
+					<NameDialog
+						title={t("server.files.renameTitle", { name: dialog.file.name })}
+						label={t("server.files.newName")}
+						hint={t("server.files.renameHint")}
+						initial={dialog.file.name}
+						submitLabel={t("server.files.rename")}
+						onClose={() => setDialog(null)}
+						onSubmit={async (to) => {
+							if (to === dialog.file.name) return;
+							await rename.mutateAsync({
+								path,
+								body: { root: dir, files: [{ from: dialog.file.name, to }] },
+							});
+							await refresh();
+							toast.success(t("server.files.renamed"));
+						}}
+					/>
+				)}
+			</DialogPresence>
+			<DialogPresence value={dialog?.kind === "chmod" ? dialog : null}>
+				{(dialog) => (
+					<NameDialog
+						title={t("server.files.chmodTitle", { name: dialog.file.name })}
+						label={t("server.files.mode")}
+						hint={t("server.files.modeHint")}
+						initial={dialog.file.mode_bits}
+						submitLabel={t("common.save")}
+						mono
+						invalid={(mode) =>
+							isMode(mode) ? null : t("server.files.badMode")
+						}
+						onClose={() => setDialog(null)}
+						onSubmit={async (mode) => {
+							await chmod.mutateAsync({
+								path,
+								body: { root: dir, files: [{ file: dialog.file.name, mode }] },
+							});
+							await refresh();
+							toast.success(t("server.files.chmodSaved"));
+						}}
+					/>
+				)}
+			</DialogPresence>
+			<DialogPresence value={dialog?.kind === "pull" ? dialog : null}>
+				{() => (
+					<NameDialog
+						title={t("server.files.pullTitle")}
+						description={t("server.files.pullBody", { dir })}
+						label={t("server.files.pullUrl")}
+						placeholder="https://example.com/plugin.jar"
+						submitLabel={t("server.files.pull")}
+						mono
+						invalid={(url) =>
+							/^https?:\/\/\S+$/.test(url) ? null : t("server.files.badUrl")
+						}
+						onClose={() => setDialog(null)}
+						onSubmit={async (url) => {
+							await pull.mutateAsync({
+								path,
+								body: { url, directory: dir, use_header: true },
+							});
+							toast.success(t("server.files.pulling"));
+							// Wings downloads in the background; look again in a moment.
+							window.setTimeout(refresh, 3000);
+						}}
+					/>
+				)}
+			</DialogPresence>
 			<ConfirmDialog
 				open={dialog?.kind === "delete"}
 				onOpenChange={(open) => !open && setDialog(null)}

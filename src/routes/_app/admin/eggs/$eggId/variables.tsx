@@ -36,6 +36,7 @@ import {
 	DialogContent,
 	DialogFooter,
 	DialogHeader,
+	DialogPresence,
 	DialogTitle,
 } from "#/components/ui/dialog";
 import { Input } from "#/components/ui/input";
@@ -192,14 +193,16 @@ function EggVariables() {
 				</div>
 			)}
 
-			{editing ? (
-				<VariableDialog
-					eggId={egg.id}
-					variable={editing === "new" ? null : editing}
-					onClose={() => setEditing(null)}
-					onSaved={refresh}
-				/>
-			) : null}
+			<DialogPresence value={editing}>
+				{(editing) => (
+					<VariableDialog
+						eggId={egg.id}
+						variable={editing === "new" ? null : editing}
+						onClose={() => setEditing(null)}
+						onSaved={refresh}
+					/>
+				)}
+			</DialogPresence>
 			<ConfirmDialog
 				open={deleting !== null}
 				onOpenChange={(open) => !open && setDeleting(null)}

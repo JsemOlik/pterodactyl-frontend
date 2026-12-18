@@ -1,10 +1,87 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
-import type * as React from "react";
+import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "#/lib/utils";
 
-export const Dialog = BaseDialog.Root;
+type Presence = {
+	open: boolean;
+	onOpenChangeComplete: (open: boolean) => void;
+};
+
+const PresenceContext = React.createContext<Presence | null>(null);
+
+/**
+ * Shows a dialog while `value` is set, so it can animate in and out.
+ *
+ * Rendering a dialog only while some state is set mounts it already open, which skips the enter animation,
+ * and unmounts it the moment the state clears, which cuts off the exit. This mounts it closed and opens it a
+ * frame later, and keeps rendering the last value until the exit animation has finished.
+ */
+export function DialogPresence<T>({
+	value,
+	children,
+}: {
+	value: T | null | undefined | false;
+	children: (value: T) => React.ReactNode;
+}) {
+	const present = value !== null && value !== undefined && value !== false;
+	const last = React.useRef<T | null>(null);
+	if (present) last.current = value;
+
+	const [mounted, setMounted] = React.useState(present);
+	const [open, setOpen] = React.useState(false);
+	if (present && !mounted) setMounted(true);
+
+	React.useLayoutEffect(() => setOpen(present), [present]);
+
+	const presence = React.useMemo<Presence>(
+		() => ({
+			open,
+			onOpenChangeComplete: (isOpen) => {
+				if (!isOpen && !present) setMounted(false);
+			},
+		}),
+		[open, present],
+	);
+
+	if (!mounted || last.current === null) return null;
+	return (
+		<PresenceContext.Provider value={presence}>
+			{children(last.current)}
+		</PresenceContext.Provider>
+	);
+}
+
+export type DialogProps = Omit<
+	React.ComponentProps<typeof BaseDialog.Root>,
+	"children"
+> & { children?: React.ReactNode };
+
+/** The dialog root. Inside a `DialogPresence`, the presence decides when it's open. */
+export function Dialog({
+	open,
+	onOpenChangeComplete,
+	children,
+	...props
+}: DialogProps) {
+	const presence = React.useContext(PresenceContext);
+	return (
+		<BaseDialog.Root
+			{...props}
+			open={presence ? presence.open : open}
+			onOpenChangeComplete={(isOpen) => {
+				presence?.onOpenChangeComplete(isOpen);
+				onOpenChangeComplete?.(isOpen);
+			}}
+		>
+			{/* Dialogs nested inside this one have their own presence. */}
+			<PresenceContext.Provider value={null}>
+				{children}
+			</PresenceContext.Provider>
+		</BaseDialog.Root>
+	);
+}
 export const DialogTrigger = BaseDialog.Trigger;
 export const DialogClose = BaseDialog.Close;
 export const DialogPortal = BaseDialog.Portal;

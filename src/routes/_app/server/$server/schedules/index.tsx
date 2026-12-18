@@ -15,6 +15,7 @@ import { can } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
 import { EmptyState } from "#/components/shell/page";
 import { Button } from "#/components/ui/button";
+import { DialogPresence } from "#/components/ui/dialog";
 import { Skeleton } from "#/components/ui/skeleton";
 import { toast } from "#/components/ui/toaster";
 import { cronExpression } from "#/lib/cron";
@@ -87,26 +88,28 @@ function SchedulesPage() {
 				</ul>
 			)}
 
-			{creating ? (
-				<ScheduleDialog
-					onClose={() => setCreating(false)}
-					onSubmit={async (body) => {
-						const schedule = await create.mutateAsync({ path, body });
-						await queryClient.invalidateQueries({
-							queryKey: listMyServerSchedulesQueryKey({ path }),
-						});
-						toast.success(t("server.schedules.created"));
-						// Straight to it, since it has no tasks yet.
-						await navigate({
-							to: "/server/$server/schedules/$schedule",
-							params: {
-								server: server.short_id,
-								schedule: String(schedule.id),
-							},
-						});
-					}}
-				/>
-			) : null}
+			<DialogPresence value={creating}>
+				{() => (
+					<ScheduleDialog
+						onClose={() => setCreating(false)}
+						onSubmit={async (body) => {
+							const schedule = await create.mutateAsync({ path, body });
+							await queryClient.invalidateQueries({
+								queryKey: listMyServerSchedulesQueryKey({ path }),
+							});
+							toast.success(t("server.schedules.created"));
+							// Straight to it, since it has no tasks yet.
+							await navigate({
+								to: "/server/$server/schedules/$schedule",
+								params: {
+									server: server.short_id,
+									schedule: String(schedule.id),
+								},
+							});
+						}}
+					/>
+				)}
+			</DialogPresence>
 		</div>
 	);
 }

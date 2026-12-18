@@ -35,3 +35,14 @@ export function formatUptime(milliseconds: number): string {
 	if (minutes > 0) return `${minutes}m ${seconds % 60}s`;
 	return `${seconds}s`;
 }
+
+export type UsageLevel = "normal" | "high" | "critical";
+
+/** How close usage is to a limit: high from 80%, critical from 95%. A limit of 0 or less means unlimited. */
+export function usageLevel(used: number, limit: number): UsageLevel {
+	if (limit <= 0) return "normal";
+	const ratio = used / limit;
+	if (ratio >= 0.95) return "critical";
+	if (ratio >= 0.8) return "high";
+	return "normal";
+}

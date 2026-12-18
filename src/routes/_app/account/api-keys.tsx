@@ -32,6 +32,7 @@ import {
 	DialogDescription,
 	DialogFooter,
 	DialogHeader,
+	DialogPresence,
 	DialogTitle,
 } from "#/components/ui/dialog";
 import { Input } from "#/components/ui/input";
@@ -149,7 +150,9 @@ function ApiKeysPage() {
 				</Card>
 			)}
 
-			{creating ? <CreateKeyDialog onClose={() => setCreating(false)} /> : null}
+			<DialogPresence value={creating}>
+				{() => <CreateKeyDialog onClose={() => setCreating(false)} />}
+			</DialogPresence>
 			<ConfirmDialog
 				open={revoking !== null}
 				onOpenChange={(open) => !open && setRevoking(null)}

@@ -30,6 +30,7 @@ import {
 	DialogDescription,
 	DialogFooter,
 	DialogHeader,
+	DialogPresence,
 	DialogTitle,
 } from "#/components/ui/dialog";
 import { Input } from "#/components/ui/input";
@@ -127,7 +128,9 @@ function SshKeysPage() {
 				</Card>
 			)}
 
-			{adding ? <AddKeyDialog onClose={() => setAdding(false)} /> : null}
+			<DialogPresence value={adding}>
+				{() => <AddKeyDialog onClose={() => setAdding(false)} />}
+			</DialogPresence>
 			<ConfirmDialog
 				open={removing !== null}
 				onOpenChange={(open) => !open && setRemoving(null)}

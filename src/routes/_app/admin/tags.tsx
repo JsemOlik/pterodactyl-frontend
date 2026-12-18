@@ -32,6 +32,7 @@ import {
 	DialogContent,
 	DialogFooter,
 	DialogHeader,
+	DialogPresence,
 	DialogTitle,
 } from "#/components/ui/dialog";
 import { Input } from "#/components/ui/input";
@@ -147,12 +148,14 @@ function TagsPage() {
 				</Card>
 			)}
 
-			{editing ? (
-				<TagDialog
-					tag={editing === "new" ? null : editing}
-					onClose={() => setEditing(null)}
-				/>
-			) : null}
+			<DialogPresence value={editing}>
+				{(editing) => (
+					<TagDialog
+						tag={editing === "new" ? null : editing}
+						onClose={() => setEditing(null)}
+					/>
+				)}
+			</DialogPresence>
 			<ConfirmDialog
 				open={deleting !== null}
 				onOpenChange={(open) => !open && setDeleting(null)}

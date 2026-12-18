@@ -29,6 +29,7 @@ import {
 	DialogDescription,
 	DialogFooter,
 	DialogHeader,
+	DialogPresence,
 	DialogTitle,
 } from "#/components/ui/dialog";
 import { Input } from "#/components/ui/input";
@@ -90,23 +91,29 @@ function SecurityPage() {
 				</div>
 			</SettingsSection>
 
-			{setup ? (
-				<EnableDialog
-					setup={setup}
-					onClose={() => setSetup(null)}
-					onEnabled={(codes) => {
-						setSetup(null);
-						setRecoveryCodes(codes);
-					}}
-				/>
-			) : null}
-			{recoveryCodes ? (
-				<RecoveryCodesDialog
-					codes={recoveryCodes}
-					onClose={() => setRecoveryCodes(null)}
-				/>
-			) : null}
-			{disabling ? <DisableDialog onClose={() => setDisabling(false)} /> : null}
+			<DialogPresence value={setup}>
+				{(setup) => (
+					<EnableDialog
+						setup={setup}
+						onClose={() => setSetup(null)}
+						onEnabled={(codes) => {
+							setSetup(null);
+							setRecoveryCodes(codes);
+						}}
+					/>
+				)}
+			</DialogPresence>
+			<DialogPresence value={recoveryCodes}>
+				{(recoveryCodes) => (
+					<RecoveryCodesDialog
+						codes={recoveryCodes}
+						onClose={() => setRecoveryCodes(null)}
+					/>
+				)}
+			</DialogPresence>
+			<DialogPresence value={disabling}>
+				{() => <DisableDialog onClose={() => setDisabling(false)} />}
+			</DialogPresence>
 		</Page>
 	);
 }

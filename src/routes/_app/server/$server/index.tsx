@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { CommandInput, ConsoleOutput } from "#/components/server/console";
 import { EulaPrompt } from "#/components/server/eula-prompt";
 import { useServerSocket } from "#/components/server/socket";
-import { can, PowerButtons, StatCards } from "#/components/server/status";
+import { can, StatCards } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
 
 export const Route = createFileRoute("/_app/server/$server/")({
@@ -21,13 +21,11 @@ function ConsolePage() {
 
 	return (
 		<div className="flex flex-col gap-4">
-			<div className="flex flex-wrap items-center justify-between gap-3">
-				<ConnectionStatus status={status} error={error} />
-				<PowerButtons server={server} />
-			</div>
-			<div className="grid gap-4 lg:grid-cols-[1fr_15rem]">
+			<ConnectionStatus status={status} error={error} />
+			<div className="grid gap-4 lg:grid-cols-[1fr_19rem]">
 				<div className="flex min-w-0 flex-col">
-					<ConsoleOutput className="h-[28rem]" />
+					{/* Fills the window below the header, so there's as much output on screen as fits. */}
+					<ConsoleOutput className="h-[max(28rem,calc(100dvh-20rem))]" />
 					<CommandInput disabled={!canType} />
 				</div>
 				<StatCards server={server} />
@@ -48,7 +46,7 @@ function ConnectionStatus({
 	error: string | null;
 }) {
 	const { t } = useTranslation();
-	if (status === "connected") return <span />;
+	if (status === "connected") return null;
 	return (
 		<output
 			className={
