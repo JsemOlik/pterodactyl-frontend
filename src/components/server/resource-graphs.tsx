@@ -137,7 +137,7 @@ function Graph({
 			<figcaption className="flex items-baseline justify-between gap-4">
 				<span className="text-sm font-medium text-fg">{title}</span>
 				{series.length === 1 && latest ? (
-					<span className="font-mono text-sm text-fg tabular-nums">
+					<span className="text-sm text-fg tabular-nums">
 						{format(series[0].pick(latest))}
 					</span>
 				) : null}
@@ -242,7 +242,7 @@ function Graph({
 										className="h-0.5 w-3 rounded-full"
 										style={{ background: s.color }}
 									/>
-									<span className="font-mono font-medium text-fg tabular-nums">
+									<span className="font-medium text-fg tabular-nums">
 										{format(s.pick(point))}
 									</span>
 									{series.length > 1 ? (
@@ -267,7 +267,7 @@ function Graph({
 							/>
 							{s.name}
 							{latest ? (
-								<span className="font-mono text-fg tabular-nums">
+								<span className="text-fg tabular-nums">
 									{format(s.pick(latest))}
 								</span>
 							) : null}
@@ -294,7 +294,7 @@ const axisLabel = (label: string) => label.replace(/\.0+(?=\D|$)/, "");
 function AxisLabel({ at, label }: { at: number; label: string }) {
 	return (
 		<span
-			className="absolute left-0 w-[3.75rem] -translate-y-1/2 text-right font-mono text-[11px] whitespace-nowrap text-fg-subtle tabular-nums"
+			className="absolute left-0 w-[3.75rem] -translate-y-1/2 text-right text-[11px] whitespace-nowrap text-fg-subtle tabular-nums"
 			style={{ top: `${at}%` }}
 		>
 			{label}

@@ -209,10 +209,10 @@
 	/* The tile is the card's own colour here, so an outline keeps the square visible. */
 	--stat-tile-ring: var(--border-strong);
 
-	/* Lighter than the official 0.478 so edges stay visible on cards as well as on the page. */
-	--border: oklch(0.54 0.026 248);
-	--border-strong: oklch(0.6 0.024 249);
-	--input: oklch(0.56 0.026 248);
+	/* Translucent, so an edge shows the same on the page, on cards and on the console. */
+	--border: oklch(0.86 0.013 248 / 0.11);
+	--border-strong: oklch(0.86 0.013 248 / 0.17);
+	--input: oklch(0.86 0.013 248 / 0.15);
 
 	--accent: oklch(0.55 0.188 259.8);
 	--accent-hover: oklch(0.5 0.188 259.8);

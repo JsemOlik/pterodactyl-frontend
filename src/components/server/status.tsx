@@ -233,7 +233,7 @@ function Stat({
 			</span>
 			<div className="min-w-0 flex-1">
 				<p className="text-sm text-fg-muted">{label}</p>
-				<p className="truncate font-mono text-lg font-medium text-fg tabular-nums">
+				<p className="truncate text-lg font-medium text-fg tabular-nums">
 					{value}
 					{limit ? (
 						<span className="text-sm font-normal text-fg-subtle">
