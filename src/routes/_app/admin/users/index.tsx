@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { listUsersOptions } from "#/api/generated/@tanstack/react-query.gen";
+import { useAdminAccess } from "#/api/use-admin-access";
 import { SearchInput } from "#/components/admin/search-input";
 import { Pagination } from "#/components/pagination";
 import { Page, PageHeader } from "#/components/shell/page";
@@ -38,6 +39,7 @@ function UsersPage() {
 	const { t } = useTranslation();
 	const { search, page = 1 } = Route.useSearch();
 	const navigate = useNavigate({ from: Route.fullPath });
+	const canManage = useAdminAccess().can("users", "write");
 	const { data, isPending } = useQuery({
 		...listUsersOptions({ query: { search, page, per_page: PER_PAGE } }),
 		placeholderData: keepPreviousData,
@@ -57,13 +59,15 @@ function UsersPage() {
 				title={t("admin.users.title")}
 				description={t("admin.users.description")}
 				actions={
-					<Link
-						to="/admin/users/new"
-						className={buttonVariants({ variant: "primary" })}
-					>
-						<Plus />
-						{t("admin.users.create")}
-					</Link>
+					canManage && (
+						<Link
+							to="/admin/users/new"
+							className={buttonVariants({ variant: "primary" })}
+						>
+							<Plus />
+							{t("admin.users.create")}
+						</Link>
+					)
 				}
 			/>
 			<div className="flex flex-wrap items-center gap-2">
@@ -107,6 +111,9 @@ function UsersPage() {
 											{user.root_admin ? (
 												<Badge variant="accent">{t("admin.users.admin")}</Badge>
 											) : null}
+											{user.roles.map((role) => (
+												<Badge key={role.id}>{role.name}</Badge>
+											))}
 										</div>
 										<div className="text-xs text-fg-muted">{user.name}</div>
 									</TableCell>

@@ -4,6 +4,7 @@ import { ArrowRight, FolderSymlink, Plus } from "lucide-react";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { listMountsOptions } from "#/api/generated/@tanstack/react-query.gen";
+import { useAdminAccess } from "#/api/use-admin-access";
 import { SearchInput } from "#/components/admin/search-input";
 import { Pagination } from "#/components/pagination";
 import { EmptyState, Page, PageHeader } from "#/components/shell/page";
@@ -47,7 +48,8 @@ function MountsPage() {
 		[navigate],
 	);
 
-	const createButton = (
+	const canManage = useAdminAccess().can("mounts", "write");
+	const createButton = canManage && (
 		<Link
 			to="/admin/mounts/new"
 			className={buttonVariants({ variant: "primary" })}

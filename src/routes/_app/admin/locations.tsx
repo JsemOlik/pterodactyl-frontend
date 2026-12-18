@@ -16,6 +16,7 @@ import {
 	updateLocationMutation,
 } from "#/api/generated/@tanstack/react-query.gen";
 import type { LocationResource } from "#/api/generated/types.gen";
+import { useAdminAccess } from "#/api/use-admin-access";
 import { SearchInput } from "#/components/admin/search-input";
 import { ConfirmDialog } from "#/components/confirm-dialog";
 import {
@@ -86,7 +87,8 @@ function LocationsPage() {
 		[navigate],
 	);
 
-	const createButton = (
+	const canManage = useAdminAccess().can("locations", "write");
+	const createButton = canManage && (
 		<Button variant="primary" onClick={() => setEditing("new")}>
 			<Plus />
 			{t("admin.locations.create")}

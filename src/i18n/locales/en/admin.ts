@@ -18,8 +18,19 @@ export const admin = {
 		settingsBody: "The panel's name and how it sends email.",
 		applicationKeys: "Application keys",
 		applicationKeysBody: "Let billing panels and tools use the old API.",
+		roles: "Roles",
+		rolesBody: "Give staff parts of the admin area.",
+		servers: "Servers",
+		serversBody: "Every server, its limits, startup and owner.",
+		databaseHosts: "Database hosts",
+		databaseHostsBody: "MySQL and MariaDB servers for game server databases.",
 	},
 	search: "Search…",
+	noAccessTitle: "Not part of your role",
+	noAccessBody:
+		"Your admin roles don't include this page. A root admin can change your roles.",
+	readOnly:
+		"You can look around here, but your admin roles don't allow changes.",
 	locations: {
 		title: "Locations",
 		description: "Group nodes by region or data center.",
@@ -521,6 +532,62 @@ export const admin = {
 		readOnlyBadge: "Read-only",
 		userBadge: "User-mountable",
 	},
+	roles: {
+		title: "Roles",
+		description:
+			"Give staff parts of the admin area without making them root admins. Someone with several roles gets everything those roles allow.",
+		create: "New role",
+		createTitle: "New role",
+		editTitle: "Edit role",
+		dialogBody:
+			"Read lets staff see an area; Manage also lets them change it. Changes apply on their next click.",
+		edit: "Edit {{name}}",
+		delete: "Delete {{name}}",
+		name: "Name",
+		namePlaceholder: "Support",
+		descriptionLabel: "Description",
+		allows: "Allows",
+		users: "Users",
+		nothing: "Nothing yet",
+		opensServers: "Opens every server",
+		permissions: "Admin areas",
+		levels: { none: "None", read: "Read", write: "Manage" },
+		all: { none: "None", read: "All read", write: "All manage" },
+		areas: {
+			users: "Users",
+			servers: "Servers",
+			nodes: "Nodes",
+			locations: "Locations",
+			eggs: "Eggs",
+			mounts: "Mounts",
+			database_hosts: "Database hosts",
+			settings: "Settings",
+		},
+		areaHints: {
+			users: "Root admins and other staff stay off-limits.",
+			servers: "Creating servers also needs Read on users, nodes and eggs.",
+			nodes: "With their allocations.",
+			locations: "Where nodes are grouped.",
+			eggs: "With the tags that group them.",
+			mounts: "Directories servers can see.",
+			database_hosts: "Where servers get their databases.",
+			settings: "Name, logo and mail.",
+		},
+		rootOnly:
+			"Roles, application keys and making someone an admin stay with root admins.",
+		accessServers: "Open every server",
+		accessServersHint:
+			"Use anyone's console, files and settings as the owner can. Managing servers above doesn't do this by itself.",
+		emptyTitle: "No roles yet",
+		emptyBody:
+			"Make a role to let support staff or moderators use parts of the admin area.",
+		created: "Role created.",
+		saved: "Role saved.",
+		deleted: "Role deleted.",
+		deleteTitle: "Delete {{name}}?",
+		deleteBody_one: "{{count}} user loses what this role gives them.",
+		deleteBody_other: "{{count}} users lose what this role gives them.",
+	},
 	users: {
 		title: "Users",
 		description: "Everyone with an account on the panel.",
@@ -541,7 +608,12 @@ export const admin = {
 			"Leave it blank to keep theirs. A new one signs them out everywhere.",
 		rootAdmin: "Administrator",
 		rootAdminHint:
-			"Sees and changes everything in the panel, including this page.",
+			"Sees and changes everything in the panel, including roles and other admins.",
+		roles: "Roles",
+		rolesHint:
+			"Parts of the admin area this user can use. Root admins already have all of it.",
+		locked:
+			"Only root admins can change or delete admins and other staff with roles.",
 		yourself:
 			"This is you. Change your password from your account settings; another admin can change your admin access.",
 		admin: "Admin",

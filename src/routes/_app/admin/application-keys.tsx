@@ -18,6 +18,7 @@ import type {
 	ApplicationKeyResource,
 	Scopes,
 } from "#/api/generated/types.gen";
+import { AccessPicker, accessLevels } from "#/components/admin/access-picker";
 import { ConfirmDialog } from "#/components/confirm-dialog";
 import { CopyButton } from "#/components/copy-button";
 import {
@@ -50,7 +51,6 @@ import {
 import { Textarea } from "#/components/ui/textarea";
 import { toast } from "#/components/ui/toaster";
 import { formatRelative } from "#/lib/format";
-import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/_app/admin/application-keys")({
 	loader: async ({ context }) => {
@@ -69,8 +69,6 @@ const resources = [
 	"database_hosts",
 	"server_databases",
 ] as const satisfies readonly (keyof Scopes)[];
-
-const levels: Access[] = ["none", "read", "write"];
 
 function ApplicationKeysPage() {
 	const { t } = useTranslation();
@@ -211,6 +209,11 @@ function AccessSummary({ scopes }: { scopes: Scopes }) {
 
 function CreateKeyDialog({ onClose }: { onClose: () => void }) {
 	const { t } = useTranslation();
+	const levelLabels = {
+		none: t("admin.applicationKeys.levels.none"),
+		read: t("admin.applicationKeys.levels.read"),
+		write: t("admin.applicationKeys.levels.write"),
+	};
 	const queryClient = useQueryClient();
 	const [description, setDescription] = useState("");
 	const [allowedIps, setAllowedIps] = useState("");
@@ -320,7 +323,7 @@ function CreateKeyDialog({ onClose }: { onClose: () => void }) {
 									{t("admin.applicationKeys.permissions")}
 								</legend>
 								<div className="flex gap-1">
-									{levels.map((level) => (
+									{accessLevels.map((level) => (
 										<Button
 											key={level}
 											type="button"
@@ -343,6 +346,7 @@ function CreateKeyDialog({ onClose }: { onClose: () => void }) {
 											{t(`admin.applicationKeys.resources.${resource}`)}
 										</span>
 										<AccessPicker
+											labels={levelLabels}
 											name={`scope_${resource}_access`}
 											labelledBy={`scope_${resource}`}
 											value={scopes[resource] ?? "none"}
@@ -393,49 +397,5 @@ function CreateKeyDialog({ onClose }: { onClose: () => void }) {
 				</form>
 			</DialogContent>
 		</Dialog>
-	);
-}
-
-/** None, read or write, as a row of three radio buttons. */
-function AccessPicker({
-	name,
-	value,
-	onChange,
-	labelledBy,
-}: {
-	name: string;
-	value: Access;
-	onChange: (value: Access) => void;
-	labelledBy: string;
-}) {
-	const { t } = useTranslation();
-	return (
-		<fieldset
-			aria-labelledby={labelledBy}
-			className="inline-flex rounded-md border border-border p-0.5"
-		>
-			{levels.map((level) => (
-				<label
-					key={level}
-					className={cn(
-						"cursor-pointer rounded px-2.5 py-1 text-xs font-medium text-fg-muted transition-colors hover:text-fg has-focus-visible:outline-2 has-focus-visible:outline-ring",
-						value === level &&
-							(level === "write"
-								? "bg-warning-soft text-warning-soft-fg"
-								: "bg-active text-fg"),
-					)}
-				>
-					<input
-						type="radio"
-						className="sr-only"
-						name={name}
-						value={level}
-						checked={value === level}
-						onChange={() => onChange(level)}
-					/>
-					{t(`admin.applicationKeys.levels.${level}`)}
-				</label>
-			))}
-		</fieldset>
 	);
 }

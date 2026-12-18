@@ -15,7 +15,9 @@ import {
 	listUsersQueryKey,
 	updateUserMutation,
 } from "#/api/generated/@tanstack/react-query.gen";
+import type { UserResource } from "#/api/generated/types.gen";
 import { useAccount } from "#/api/use-account";
+import { useAdminAccess } from "#/api/use-admin-access";
 import { SettingsSection } from "#/components/account/section";
 import { UserForm, userInput } from "#/components/admin/user-form";
 import { ConfirmDialog } from "#/components/confirm-dialog";
@@ -45,7 +47,12 @@ function UserPage() {
 	const userKey = getUserQueryKey({ path });
 	const { data: user } = useSuspenseQuery(getUserOptions({ path }));
 	const account = useAccount();
+	const admin = useAdminAccess();
 	const yourself = account.uuid === user.uuid;
+	// Staff with roles can't change root admins or other staff; nobody changes anything with read access.
+	const isStaff = user.root_admin || user.roles.length > 0;
+	const locked = !admin.root && isStaff;
+	const editable = admin.can("users", "write") && !locked;
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
 	const [deleting, setDeleting] = useState(false);
@@ -91,6 +98,9 @@ function UserPage() {
 						{user.root_admin ? (
 							<Badge variant="accent">{t("admin.users.admin")}</Badge>
 						) : null}
+						{user.roles.map((role) => (
+							<Badge key={role.id}>{role.name}</Badge>
+						))}
 					</span>
 				}
 				description={t("admin.users.joinedOn", {
@@ -103,24 +113,29 @@ function UserPage() {
 					title={t("admin.users.details")}
 					description={t("admin.users.detailsBody")}
 				>
-					<UserForm
-						key={saves}
-						editing
-						yourself={yourself}
-						initial={userInput(user)}
-						submitLabel={t("common.save")}
-						onSubmit={async (body) => {
-							const next = await update.mutateAsync({ path, body });
-							queryClient.setQueryData(userKey, next);
-							await refreshList();
-							setSaves((count) => count + 1);
-							toast.success(
-								body.password
-									? t("admin.users.savedPassword")
-									: t("admin.users.saved"),
-							);
-						}}
-					/>
+					{editable ? (
+						<UserForm
+							key={saves}
+							editing
+							yourself={yourself}
+							grants={admin.root}
+							initial={userInput(user)}
+							submitLabel={t("common.save")}
+							onSubmit={async (body) => {
+								const next = await update.mutateAsync({ path, body });
+								queryClient.setQueryData(userKey, next);
+								await refreshList();
+								setSaves((count) => count + 1);
+								toast.success(
+									body.password
+										? t("admin.users.savedPassword")
+										: t("admin.users.saved"),
+								);
+							}}
+						/>
+					) : (
+						<UserDetails user={user} locked={locked} />
+					)}
 				</SettingsSection>
 				<SettingsSection
 					title={t("admin.users.servers")}
@@ -153,7 +168,11 @@ function UserPage() {
 					{user.two_factor_enabled ? (
 						<div className="flex flex-wrap items-center justify-between gap-3">
 							<Badge variant="success">{t("admin.users.twoFactorOn")}</Badge>
-							<Button variant="secondary" onClick={() => setResetting(true)}>
+							<Button
+								variant="secondary"
+								disabled={!editable}
+								onClick={() => setResetting(true)}
+							>
 								{t("admin.users.twoFactorDisable")}
 							</Button>
 						</div>
@@ -175,7 +194,7 @@ function UserPage() {
 				>
 					<Button
 						variant="danger"
-						disabled={yourself || ownsServers}
+						disabled={yourself || ownsServers || !editable}
 						onClick={() => setDeleting(true)}
 					>
 						{t("common.delete")}
@@ -204,5 +223,42 @@ function UserPage() {
 				onConfirm={() => remove.mutateAsync({ path })}
 			/>
 		</Page>
+	);
+}
+
+function UserDetails({
+	user,
+	locked,
+}: {
+	user: UserResource;
+	locked: boolean;
+}) {
+	const { t } = useTranslation();
+	const rows = [
+		[t("admin.users.username"), user.username],
+		[t("admin.users.email"), user.email],
+		[t("admin.users.name"), user.name],
+		[t("admin.users.externalId"), user.external_id || "—"],
+		[
+			t("admin.users.roles"),
+			user.root_admin
+				? t("admin.users.rootAdmin")
+				: user.roles.map((role) => role.name).join(", ") || "—",
+		],
+	];
+	return (
+		<div className="flex flex-col gap-3">
+			<dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[10rem_1fr]">
+				{rows.map(([label, value]) => (
+					<div key={label} className="contents">
+						<dt className="text-fg-muted">{label}</dt>
+						<dd className="break-all">{value}</dd>
+					</div>
+				))}
+			</dl>
+			{locked ? (
+				<p className="text-xs text-fg-muted">{t("admin.users.locked")}</p>
+			) : null}
+		</div>
 	);
 }
