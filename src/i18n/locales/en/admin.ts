@@ -288,6 +288,8 @@ export const admin = {
 		iconHint:
 			"Servers use this icon unless they have their own. The default uses the engine logo when available.",
 		noIcon: "Default icon",
+		defaultLogo: "Default icon ({{name}})",
+		defaultLabel: "Default",
 		tags: "Tags",
 		noTags: "No tags yet. Create some on the Tags page.",
 		updateUrl: "Update URL",

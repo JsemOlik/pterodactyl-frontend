@@ -10,7 +10,7 @@ The generated unions keep the registries exhaustive.
   new tab, add a route under `routes/_app/server/$server`, use the same
   segment for the capability and tab ID in `tabs.ts`, and add a translation
   under `server.tabs`. The same filter handles navigation and direct links.
-- For another managed engine, register its name and URI formatter in
+- For another managed engine, register its name, egg feature, default icon and URI formatter in
   `engines.ts`. Test escaped credentials, IPv6 and nonstandard ports.
   The connection overview and credential controls are shared.
 - Register new built-in icons in `lib/egg-icons.ts` with the matching

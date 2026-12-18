@@ -1,12 +1,36 @@
-import type { Connection, DatabaseEngine } from "#/api/generated/types.gen";
+import type {
+	Connection,
+	DatabaseEngine,
+	EggIcon,
+	EggInput,
+} from "#/api/generated/types.gen";
 import { postgresUri } from "./postgres";
 
 export const engines = {
-	postgresql: { name: "PostgreSQL", uri: postgresUri },
+	postgresql: {
+		name: "PostgreSQL",
+		feature: "managed_postgres",
+		icon: "postgresql",
+		uri: postgresUri,
+	},
 } satisfies Record<
 	DatabaseEngine,
 	{
 		name: string;
+		feature: string;
+		icon: EggIcon;
 		uri: (connection: Connection, password: string) => string;
 	}
 >;
+
+/** Preview unsaved egg settings using the same feature contract as the panel. */
+export function defaultEggIcon(
+	kind: EggInput["kind"],
+	features: string[],
+): EggIcon | null {
+	if (kind !== "database") return null;
+	const matches = Object.values(engines).filter((engine) =>
+		features.includes(engine.feature),
+	);
+	return matches.length === 1 ? matches[0].icon : null;
+}

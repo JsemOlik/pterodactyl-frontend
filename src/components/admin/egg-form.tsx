@@ -21,6 +21,7 @@ import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
 import { Textarea } from "#/components/ui/textarea";
 import { kindOptions } from "#/kinds";
+import { defaultEggIcon } from "#/kinds/engines";
 import { eggIconClass, eggIcons } from "#/lib/egg-icons";
 import { cn } from "#/lib/utils";
 
@@ -241,6 +242,7 @@ export function EggForm({
 						</select>
 					</FormField>
 					<IconPicker
+						fallback={defaultEggIcon(input.kind, lines(features))}
 						value={input.icon ?? null}
 						onChange={(icon) => set("icon", icon)}
 						error={errors.message("icon")}
@@ -544,18 +546,27 @@ export function EggForm({
 
 /** Picks the built-in egg icon shown for this egg's servers that have none of their own. */
 function IconPicker({
+	fallback,
 	value,
 	onChange,
 	error,
 }: {
+	fallback: EggIcon | null;
 	value: EggIcon | null;
 	onChange: (icon: EggIcon | null) => void;
 	error?: string;
 }) {
 	const { t } = useTranslation();
+	const preview = fallback ? eggIcons[fallback] : null;
 	const choices: { icon: EggIcon | null; label: string; src: string | null }[] =
 		[
-			{ icon: null, label: t("admin.eggForm.noIcon"), src: null },
+			{
+				icon: null,
+				label: preview
+					? t("admin.eggForm.defaultLogo", { name: preview.label })
+					: t("admin.eggForm.noIcon"),
+				src: preview?.src ?? null,
+			},
 			...(
 				Object.entries(eggIcons) as [EggIcon, { src: string; label: string }][]
 			).map(([icon, { src, label }]) => ({ icon, label, src })),
@@ -576,6 +587,7 @@ function IconPicker({
 						className={cn(
 							"flex size-12 cursor-pointer items-center justify-center rounded-lg border-2 border-transparent p-1 transition-colors hover:bg-hover",
 							"has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:ring-2 has-focus-visible:ring-ring",
+							icon === null && preview && "w-auto gap-2 pr-3",
 						)}
 					>
 						<input
@@ -592,13 +604,18 @@ function IconPicker({
 								alt=""
 								draggable={false}
 								className={cn(
-									"size-full rounded-md object-cover",
-									eggIconClass(icon),
+									"size-9 rounded-md object-cover",
+									eggIconClass(icon ?? fallback),
 								)}
 							/>
 						) : (
 							<Ban className="size-5 text-fg-subtle" aria-hidden />
 						)}
+						{icon === null && preview ? (
+							<span className="text-xs font-medium text-fg">
+								{t("admin.eggForm.defaultLabel")}
+							</span>
+						) : null}
 					</label>
 				))}
 			</div>
