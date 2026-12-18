@@ -2,7 +2,7 @@ import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import type * as React from "react";
 import { cn } from "#/lib/utils";
 import { type ButtonProps, buttonVariants } from "./button";
-import { overlayClass } from "./dialog";
+import { dialogMotion, overlayClass } from "./dialog";
 
 export const AlertDialog = BaseAlertDialog.Root;
 export const AlertDialogTrigger = BaseAlertDialog.Trigger;
@@ -20,8 +20,7 @@ export function AlertDialogContent({
 				className={cn(
 					"fixed top-[max(3rem,18vh)] left-1/2 z-50 flex w-[min(26rem,calc(100vw-2rem))] -translate-x-1/2 flex-col",
 					"rounded-xl border border-border bg-surface-raised text-fg shadow-popover outline-none",
-					"transition-[opacity,scale] duration-150 ease-(--ease-snappy)",
-					"data-starting-style:scale-[0.97] data-starting-style:opacity-0 data-ending-style:scale-[0.98] data-ending-style:opacity-0",
+					dialogMotion,
 					className,
 				)}
 				{...props}

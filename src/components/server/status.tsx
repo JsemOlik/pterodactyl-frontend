@@ -129,7 +129,7 @@ export function StatCards({ server }: { server: MyServer }) {
 		value > 0 ? formatBytes(value * 1024 * 1024) : null;
 
 	return (
-		<div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
+		<div className="grid content-start gap-2 sm:grid-cols-2 lg:grid-cols-1">
 			<Stat
 				icon={<Timer />}
 				label={t("server.stats.uptime")}
@@ -182,10 +182,12 @@ function Stat({
 	limit?: string;
 }) {
 	return (
-		<div className="flex items-start gap-3 rounded-lg border border-border bg-surface p-3">
-			<span className="mt-0.5 text-fg-subtle [&_svg]:size-4">{icon}</span>
+		<div className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5">
+			<span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-surface-sunken text-fg-subtle [&_svg]:size-4">
+				{icon}
+			</span>
 			<div className="min-w-0">
-				<p className="text-xs text-fg-muted">{label}</p>
+				<p className="text-xs leading-tight text-fg-muted">{label}</p>
 				<p className="truncate font-mono text-sm text-fg tabular-nums">
 					{value}
 					{limit ? <span className="text-fg-subtle"> / {limit}</span> : null}

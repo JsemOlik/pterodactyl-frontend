@@ -1,7 +1,7 @@
 import type * as React from "react";
 import { cn } from "#/lib/utils";
 
-/** Compact table primitives. Pair with @tanstack/react-table for behaviour. */
+/** Table primitives. Pair with @tanstack/react-table for behaviour. */
 export function Table({ className, ...props }: React.ComponentProps<"table">) {
 	return (
 		<div
@@ -80,7 +80,7 @@ export function TableHead({ className, ...props }: React.ComponentProps<"th">) {
 		<th
 			data-slot="table-head"
 			className={cn(
-				"h-8 px-3 text-left align-middle text-xs font-medium whitespace-nowrap text-fg-subtle",
+				"h-10 px-4 text-left align-middle text-xs font-medium whitespace-nowrap text-fg-subtle",
 				"[&:has([role=checkbox])]:w-8 [&:has([role=checkbox])]:pr-0",
 				className,
 			)}
@@ -94,7 +94,7 @@ export function TableCell({ className, ...props }: React.ComponentProps<"td">) {
 		<td
 			data-slot="table-cell"
 			className={cn(
-				"h-9 px-3 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
+				"h-12 px-4 py-2.5 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
 				className,
 			)}
 			{...props}

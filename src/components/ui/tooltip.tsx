@@ -35,8 +35,8 @@ export function TooltipContent({
 					data-slot="tooltip-content"
 					className={cn(
 						"flex items-center gap-2 rounded-md bg-gray-900 px-2 py-1 text-xs text-gray-50 shadow-popover dark:bg-gray-800",
-						"origin-(--transform-origin) transition-[opacity,scale] duration-100",
-						"data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:opacity-0 data-instant:transition-none",
+						"origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-(--ease-enter)",
+						"data-starting-style:scale-90 data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-75 data-instant:transition-none",
 						className,
 					)}
 					{...props}

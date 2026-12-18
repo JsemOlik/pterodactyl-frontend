@@ -65,6 +65,9 @@
 	--radius-xl: 0.875rem;
 
 	--ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+	/* Things arriving decelerate hard into place; things leaving accelerate away, faster than they came. */
+	--ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-exit: cubic-bezier(0.5, 0, 0.75, 0);
 
 	--animate-fade-in: fade-in 120ms var(--ease-snappy);
 
@@ -232,12 +235,32 @@
 		outline-offset: 1px;
 	}
 
+	/* Navigating crossfades the page: unchanged parts, like the sidebar, stay put and only new content fades in. */
+	::view-transition-old(root) {
+		animation: 120ms var(--ease-exit) both fade-out;
+	}
+	::view-transition-new(root) {
+		animation: 240ms var(--ease-enter) both fade-in;
+	}
+
+	@keyframes fade-out {
+		to {
+			opacity: 0;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		*,
 		::before,
 		::after {
 			animation-duration: 0.01ms !important;
 			transition-duration: 0.01ms !important;
+		}
+
+		::view-transition-group(*),
+		::view-transition-old(*),
+		::view-transition-new(*) {
+			animation: none !important;
 		}
 	}
 }

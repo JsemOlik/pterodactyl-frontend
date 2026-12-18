@@ -40,7 +40,7 @@ export function SheetContent({
 				data-side={side}
 				className={cn(
 					"fixed z-50 flex flex-col border-border bg-surface text-fg shadow-popover outline-none",
-					"transition-transform duration-200 ease-(--ease-snappy)",
+					"transition-transform duration-[400ms] ease-(--ease-enter) data-ending-style:duration-200 data-ending-style:ease-(--ease-exit)",
 					sideClass[side],
 					className,
 				)}

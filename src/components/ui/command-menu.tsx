@@ -3,7 +3,7 @@ import { Command as Cmdk } from "cmdk";
 import { Search } from "lucide-react";
 import type * as React from "react";
 import { cn } from "#/lib/utils";
-import { overlayClass } from "./dialog";
+import { dialogMotion, overlayClass } from "./dialog";
 
 export function Command({
 	className,
@@ -62,8 +62,7 @@ export function CommandDialog({
 					className={cn(
 						"fixed top-[max(2rem,14vh)] left-1/2 z-50 w-[min(36rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden",
 						"rounded-xl border border-border bg-surface-raised shadow-popover outline-none",
-						"transition-[opacity,scale] duration-150 ease-(--ease-snappy)",
-						"data-starting-style:scale-[0.98] data-starting-style:opacity-0 data-ending-style:opacity-0",
+						dialogMotion,
 					)}
 				>
 					<BaseDialog.Title className="sr-only">{title}</BaseDialog.Title>
