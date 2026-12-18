@@ -55,6 +55,9 @@ import { Button, buttonVariants } from "#/components/ui/button";
 import { Checkbox } from "#/components/ui/checkbox";
 import { DialogPresence } from "#/components/ui/dialog";
 import {
+	ContextMenu,
+	ContextMenuContent,
+	ContextMenuTrigger,
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
@@ -667,121 +670,138 @@ function FileRow({
 	const archive = file.file && isArchive(file.name);
 	const editable = isEditable(file) && can(server, "file.read-content");
 	const Icon = file.directory ? Folder : archive ? FileArchive : File;
-	const nameClass = "inline-flex min-w-0 items-center gap-2 hover:underline";
+	// The name's link covers the whole row (its ::after), so the row clicks like a button;
+	// the checkbox and the menu button sit above it.
+	const nameClass =
+		"flex w-fit max-w-full min-w-0 items-center gap-2 outline-none group-hover:underline after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-sm focus-visible:after:ring-2 focus-visible:after:ring-accent/50 focus-visible:after:ring-inset";
+
+	const items = (
+		<>
+			{can(server, "file.update") ? (
+				<DropdownMenuItem onClick={onRename}>
+					<Pencil />
+					{t("server.files.renameOrMove")}
+				</DropdownMenuItem>
+			) : null}
+			{file.file && can(server, "file.create") ? (
+				<DropdownMenuItem onClick={onCopy}>
+					<Copy />
+					{t("server.files.copy")}
+				</DropdownMenuItem>
+			) : null}
+			{file.file && can(server, "file.read-content") ? (
+				<DropdownMenuItem
+					onClick={() =>
+						downloadFile(server.uuid, location).catch((error: Error) =>
+							toast.error(error.message),
+						)
+					}
+				>
+					<Download />
+					{t("server.files.download")}
+				</DropdownMenuItem>
+			) : null}
+			{can(server, "file.update") ? (
+				<DropdownMenuItem onClick={onChmod}>
+					<KeyRound />
+					{t("server.files.permissions")}
+				</DropdownMenuItem>
+			) : null}
+			{can(server, "file.archive") ? (
+				<DropdownMenuItem onClick={onCompress}>
+					<Archive />
+					{t("server.files.compress")}
+				</DropdownMenuItem>
+			) : null}
+			{archive && can(server, "file.create") && can(server, "file.update") ? (
+				<DropdownMenuItem onClick={onExtract}>
+					<ArchiveRestore />
+					{t("server.files.extract")}
+				</DropdownMenuItem>
+			) : null}
+			{can(server, "file.delete") ? (
+				<>
+					<DropdownMenuSeparator />
+					<DropdownMenuItem variant="danger" onClick={onDelete}>
+						<Trash2 />
+						{t("common.delete")}
+					</DropdownMenuItem>
+				</>
+			) : null}
+		</>
+	);
 
 	return (
-		<TableRow data-state={selected ? "selected" : undefined}>
-			<TableCell>
-				<Checkbox
-					aria-label={t("server.files.select", { name: file.name })}
-					checked={selected}
-					onCheckedChange={(on) => onSelect(on === true)}
-				/>
-			</TableCell>
-			<TableCell className="max-w-0 w-full">
-				{file.directory ? (
-					<Link
-						to="/server/$server/files"
-						params={params}
-						search={{ dir: location }}
-						className={nameClass}
-					>
-						<Icon className="size-4 shrink-0 text-accent" aria-hidden />
-						<span className="truncate">{file.name}</span>
-					</Link>
-				) : editable ? (
-					<Link
-						to="/server/$server/files/edit"
-						params={params}
-						search={{ file: location }}
-						className={nameClass}
-					>
-						<Icon className="size-4 shrink-0 text-fg-subtle" aria-hidden />
-						<span className="truncate">{file.name}</span>
-					</Link>
-				) : (
-					<span className="inline-flex min-w-0 items-center gap-2">
-						<Icon className="size-4 shrink-0 text-fg-subtle" aria-hidden />
-						<span className="truncate">{file.name}</span>
-					</span>
-				)}
-			</TableCell>
-			<TableCell className="hidden text-right text-fg-muted tabular-nums sm:table-cell">
-				{file.directory ? "" : formatBytes(file.size)}
-			</TableCell>
-			<TableCell className="hidden text-fg-muted md:table-cell">
-				{dateFormat.format(new Date(file.modified))}
-			</TableCell>
-			<TableCell>
-				<DropdownMenu>
-					<DropdownMenuTrigger
-						render={
-							<Button
-								variant="ghost"
-								size="icon"
-								aria-label={t("server.files.actionsFor", { name: file.name })}
-							/>
-						}
-					>
-						<MoreHorizontal />
-					</DropdownMenuTrigger>
-					<DropdownMenuContent align="end" className="min-w-44">
-						{can(server, "file.update") ? (
-							<DropdownMenuItem onClick={onRename}>
-								<Pencil />
-								{t("server.files.renameOrMove")}
-							</DropdownMenuItem>
-						) : null}
-						{file.file && can(server, "file.create") ? (
-							<DropdownMenuItem onClick={onCopy}>
-								<Copy />
-								{t("server.files.copy")}
-							</DropdownMenuItem>
-						) : null}
-						{file.file && can(server, "file.read-content") ? (
-							<DropdownMenuItem
-								onClick={() =>
-									downloadFile(server.uuid, location).catch((error: Error) =>
-										toast.error(error.message),
-									)
-								}
-							>
-								<Download />
-								{t("server.files.download")}
-							</DropdownMenuItem>
-						) : null}
-						{can(server, "file.update") ? (
-							<DropdownMenuItem onClick={onChmod}>
-								<KeyRound />
-								{t("server.files.permissions")}
-							</DropdownMenuItem>
-						) : null}
-						{can(server, "file.archive") ? (
-							<DropdownMenuItem onClick={onCompress}>
-								<Archive />
-								{t("server.files.compress")}
-							</DropdownMenuItem>
-						) : null}
-						{archive &&
-						can(server, "file.create") &&
-						can(server, "file.update") ? (
-							<DropdownMenuItem onClick={onExtract}>
-								<ArchiveRestore />
-								{t("server.files.extract")}
-							</DropdownMenuItem>
-						) : null}
-						{can(server, "file.delete") ? (
-							<>
-								<DropdownMenuSeparator />
-								<DropdownMenuItem variant="danger" onClick={onDelete}>
-									<Trash2 />
-									{t("common.delete")}
-								</DropdownMenuItem>
-							</>
-						) : null}
-					</DropdownMenuContent>
-				</DropdownMenu>
-			</TableCell>
-		</TableRow>
+		<ContextMenu>
+			<ContextMenuTrigger
+				render={
+					<TableRow
+						data-state={selected ? "selected" : undefined}
+						className="group relative data-popup-open:bg-hover"
+					/>
+				}
+			>
+				<TableCell className="relative z-10">
+					<Checkbox
+						aria-label={t("server.files.select", { name: file.name })}
+						checked={selected}
+						onCheckedChange={(on) => onSelect(on === true)}
+					/>
+				</TableCell>
+				<TableCell className="max-w-0 w-full">
+					{file.directory ? (
+						<Link
+							to="/server/$server/files"
+							params={params}
+							search={{ dir: location }}
+							className={nameClass}
+						>
+							<Icon className="size-4 shrink-0 text-accent" aria-hidden />
+							<span className="truncate">{file.name}</span>
+						</Link>
+					) : editable ? (
+						<Link
+							to="/server/$server/files/edit"
+							params={params}
+							search={{ file: location }}
+							className={nameClass}
+						>
+							<Icon className="size-4 shrink-0 text-fg-subtle" aria-hidden />
+							<span className="truncate">{file.name}</span>
+						</Link>
+					) : (
+						<span className="flex min-w-0 items-center gap-2">
+							<Icon className="size-4 shrink-0 text-fg-subtle" aria-hidden />
+							<span className="truncate">{file.name}</span>
+						</span>
+					)}
+				</TableCell>
+				<TableCell className="hidden text-right text-fg-muted tabular-nums sm:table-cell">
+					{file.directory ? "" : formatBytes(file.size)}
+				</TableCell>
+				<TableCell className="hidden text-fg-muted md:table-cell">
+					{dateFormat.format(new Date(file.modified))}
+				</TableCell>
+				<TableCell className="relative z-10">
+					<DropdownMenu>
+						<DropdownMenuTrigger
+							render={
+								<Button
+									variant="ghost"
+									size="icon"
+									aria-label={t("server.files.actionsFor", { name: file.name })}
+								/>
+							}
+						>
+							<MoreHorizontal />
+						</DropdownMenuTrigger>
+						<DropdownMenuContent align="end" className="min-w-44">
+							{items}
+						</DropdownMenuContent>
+					</DropdownMenu>
+				</TableCell>
+			</ContextMenuTrigger>
+			<ContextMenuContent className="min-w-44">{items}</ContextMenuContent>
+		</ContextMenu>
 	);
 }
