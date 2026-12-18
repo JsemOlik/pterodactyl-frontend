@@ -475,6 +475,7 @@ export const server = {
 	},
 	stats: {
 		address: "Address",
+		copyAddress: "Copy the address",
 		uptime: "Uptime",
 		cpu: "CPU",
 		memory: "Memory",

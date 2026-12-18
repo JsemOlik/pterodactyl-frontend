@@ -1,4 +1,5 @@
 import {
+	Check,
 	Cpu,
 	HardDrive,
 	MemoryStick,
@@ -10,10 +11,9 @@ import {
 	Timer,
 	Wifi,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { MyServer } from "#/api/generated/types.gen";
-import { CopyButton } from "#/components/copy-button";
 import { Button } from "#/components/ui/button";
 import {
 	formatBytes,
@@ -142,14 +142,7 @@ export function StatCards({ server }: { server: MyServer }) {
 
 	return (
 		<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-6">
-			<Stat
-				icon={<Wifi />}
-				label={t("server.stats.address")}
-				value={address}
-				action={
-					<CopyButton value={address} iconOnly variant="ghost" size="icon-sm" />
-				}
-			/>
+			<AddressStat address={address} />
 			<Stat
 				icon={<Timer />}
 				label={t("server.stats.uptime")}
@@ -189,8 +182,9 @@ export function StatCards({ server }: { server: MyServer }) {
 	);
 }
 
-const levelTile: Record<UsageLevel, string> = {
+const levelTile: Record<UsageLevel | "copied", string> = {
 	normal: "bg-surface-sunken text-fg-muted",
+	copied: "bg-success text-white",
 	high: "bg-warning text-gray-950",
 	critical: "bg-danger text-white",
 };
@@ -201,17 +195,30 @@ function Stat({
 	value,
 	limit,
 	level = "normal",
-	action,
+	onClick,
+	title,
 }: {
 	icon: ReactNode;
 	label: string;
 	value: string;
 	limit?: string;
-	level?: UsageLevel;
-	action?: ReactNode;
+	level?: UsageLevel | "copied";
+	/** Makes the whole card a button. */
+	onClick?: () => void;
+	title?: string;
 }) {
+	const Card = onClick ? "button" : "div";
 	return (
-		<div className="flex items-center gap-4 rounded-xl border border-border bg-surface px-4 py-3.5">
+		<Card
+			type={onClick ? "button" : undefined}
+			onClick={onClick}
+			title={title}
+			className={cn(
+				"flex items-center gap-4 rounded-xl border border-border bg-surface px-4 py-3.5 text-left",
+				onClick &&
+					"cursor-pointer transition-[background-color,scale] duration-150 ease-(--ease-snappy) hover:bg-hover active:scale-[0.98]",
+			)}
+		>
 			<span
 				className={cn(
 					"flex size-12 shrink-0 items-center justify-center rounded-lg transition-colors duration-300 [&_svg]:size-6",
@@ -232,7 +239,32 @@ function Stat({
 					) : null}
 				</p>
 			</div>
-			{action}
-		</div>
+		</Card>
+	);
+}
+
+/** The server's address; clicking anywhere on the card copies it. */
+function AddressStat({ address }: { address: string }) {
+	const { t } = useTranslation();
+	const [copied, setCopied] = useState(false);
+
+	useEffect(() => {
+		if (!copied) return;
+		const timer = setTimeout(() => setCopied(false), 1500);
+		return () => clearTimeout(timer);
+	}, [copied]);
+
+	return (
+		<Stat
+			icon={copied ? <Check /> : <Wifi />}
+			label={copied ? t("common.copied") : t("server.stats.address")}
+			value={address}
+			level={copied ? "copied" : "normal"}
+			title={t("server.stats.copyAddress")}
+			onClick={async () => {
+				await navigator.clipboard.writeText(address);
+				setCopied(true);
+			}}
+		/>
 	);
 }
