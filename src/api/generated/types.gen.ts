@@ -282,7 +282,7 @@ export type DatabaseAddress = {
     port: number;
 };
 
-export type DatabaseEngine = 'postgresql';
+export type DatabaseEngine = 'postgresql' | 'mariadb' | 'redis';
 
 /**
  * A database host with its databases.

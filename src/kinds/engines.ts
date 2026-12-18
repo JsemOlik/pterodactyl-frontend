@@ -4,14 +4,26 @@ import type {
 	EggIcon,
 	EggInput,
 } from "#/api/generated/types.gen";
-import { postgresUri } from "./postgres";
+import { connectionUri } from "./connection-uri";
 
 export const engines = {
 	postgresql: {
 		name: "PostgreSQL",
 		feature: "managed_postgres",
 		icon: "postgresql",
-		uri: postgresUri,
+		uri: connectionUri("postgresql"),
+	},
+	mariadb: {
+		name: "MariaDB",
+		feature: "managed_mariadb",
+		icon: "mariadb",
+		uri: connectionUri("mysql"),
+	},
+	redis: {
+		name: "Redis",
+		feature: "managed_redis",
+		icon: "redis",
+		uri: connectionUri("redis"),
 	},
 } satisfies Record<
 	DatabaseEngine,
