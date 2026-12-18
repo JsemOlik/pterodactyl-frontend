@@ -3,7 +3,7 @@ import { cn } from "#/lib/utils";
 
 /**
  * The server's icon, or the first letter of its name when it has none. Decorative: the name is
- * always shown beside it.
+ * always shown beside it. An image gets no background, so a transparent icon stays transparent.
  */
 export function ServerIcon({
 	server,
@@ -22,7 +22,7 @@ export function ServerIcon({
 				src={server.icon}
 				alt=""
 				draggable={false}
-				className={cn(frame, "bg-surface-sunken object-cover")}
+				className={cn(frame, "object-cover")}
 			/>
 		);
 	}
