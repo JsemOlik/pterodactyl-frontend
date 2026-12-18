@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { CommandInput, ConsoleOutput } from "#/components/server/console";
 import { EulaPrompt } from "#/components/server/eula-prompt";
+import { reportsPlayers } from "#/components/server/players";
 import { ResourceGraphs } from "#/components/server/resource-graphs";
 import { useServerSocket } from "#/components/server/socket";
 import { can, StatCards } from "#/components/server/status";
@@ -25,8 +26,14 @@ function ConsolePage() {
 			<ConnectionStatus status={status} error={error} />
 			<div className="grid gap-4 lg:grid-cols-[1fr_19rem] 2xl:grid-cols-[1fr_22rem]">
 				<div className="flex min-w-0 flex-col">
-					{/* Grows with the window; never so short that the seven stat cards beside it get squeezed. */}
-					<ConsoleOutput className="h-[max(32rem,calc(100dvh-24rem))]" />
+					{/* Grows with the window; never so short that the stat cards beside it (eight with players) get squeezed. */}
+					<ConsoleOutput
+						className={
+							reportsPlayers(server)
+								? "h-[max(36rem,calc(100dvh-24rem))]"
+								: "h-[max(32rem,calc(100dvh-24rem))]"
+						}
+					/>
 					<CommandInput disabled={!canType} />
 				</div>
 				<StatCards server={server} />

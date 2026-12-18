@@ -10,6 +10,7 @@ import {
 	Skull,
 	Square,
 	Timer,
+	Users,
 	Wifi,
 } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
@@ -24,6 +25,7 @@ import {
 } from "#/lib/units";
 import { cn } from "#/lib/utils";
 import type { PowerState } from "#/lib/wings-socket";
+import { reportsPlayers, usePlayers } from "./players";
 import { useServerSocket } from "./socket";
 import { addressOf } from "./use-server";
 
@@ -140,9 +142,16 @@ export function StatCards({ server }: { server: MyServer }) {
 	const { cpu, memory, disk } = server.limits;
 	const mib = (value: number) => (value > 0 ? formatBytes(value * MIB) : null);
 	const address = addressOf(server);
+	const minecraft = reportsPlayers(server);
+	const players = usePlayers(server, state === "running");
 
 	return (
-		<div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-7">
+		<div
+			className={cn(
+				"grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1",
+				minecraft ? "lg:grid-rows-8" : "lg:grid-rows-7",
+			)}
+		>
 			<AddressStat address={address} />
 			<Stat
 				icon={<Timer />}
@@ -150,6 +159,14 @@ export function StatCards({ server }: { server: MyServer }) {
 				value={live ? formatUptime(live.uptime) : t("server.state.offline")}
 				level={state === "starting" ? "high" : "normal"}
 			/>
+			{minecraft ? (
+				<Stat
+					icon={<Users />}
+					label={t("server.stats.players")}
+					value={players ? String(players.online) : "—"}
+					limit={players ? String(players.max) : undefined}
+				/>
+			) : null}
 			<Stat
 				icon={<Cpu />}
 				label={t("server.stats.cpu")}

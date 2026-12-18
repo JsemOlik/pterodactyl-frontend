@@ -479,6 +479,7 @@ export const server = {
 		address: "Address",
 		copyAddress: "Copy the address",
 		uptime: "Uptime",
+		players: "Players",
 		cpu: "CPU",
 		memory: "Memory",
 		disk: "Disk",

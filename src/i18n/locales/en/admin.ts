@@ -403,6 +403,9 @@ export const admin = {
 			name: "Panel name",
 			nameHint:
 				"Shown in the browser tab, the sidebar, emails and authenticator apps.",
+			defaultTheme: "Default theme",
+			defaultThemeHint:
+				"For everyone who hasn't picked a theme of their own. Users can still change it for themselves.",
 		},
 		branding: {
 			title: "Branding",

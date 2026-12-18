@@ -5,6 +5,7 @@ import {
 	getMetaOptions,
 	getMetaQueryKey,
 } from "#/api/generated/@tanstack/react-query.gen";
+import { setPanelDefaultTheme } from "#/lib/theme";
 
 export const panelMetaQueryKey = getMetaQueryKey;
 
@@ -23,10 +24,17 @@ export function usePanelLogo(): string | null {
 	return usePanelMeta()?.logo_url ?? null;
 }
 
-/** Keeps the browser tab's title and icon on the panel's name and logo. */
+/**
+ * Keeps the browser tab's title and icon on the panel's name and logo, and the theme on the admins' default
+ * wherever the user hasn't picked their own.
+ */
 export function PanelTitle() {
 	const name = usePanelName();
 	const logo = usePanelLogo();
+	const defaultTheme = usePanelMeta()?.default_theme;
+	useEffect(() => {
+		if (defaultTheme) setPanelDefaultTheme(defaultTheme);
+	}, [defaultTheme]);
 	useEffect(() => {
 		document.title = name;
 	}, [name]);

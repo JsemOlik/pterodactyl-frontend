@@ -10,7 +10,11 @@
 			(() => {
 				let pref = "system";
 				try {
-					pref = localStorage.getItem("panel:theme") || "system";
+					// The user's own pick, else the panel's default as last seen.
+					pref =
+						localStorage.getItem("panel:theme") ||
+						localStorage.getItem("panel:default-theme") ||
+						"system";
 				} catch {}
 				const dark =
 					pref === "dark" ||

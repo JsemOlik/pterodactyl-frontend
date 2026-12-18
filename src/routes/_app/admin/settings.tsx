@@ -16,7 +16,7 @@ import {
 	updateMailSettingsMutation,
 	uploadLogoMutation,
 } from "#/api/generated/@tanstack/react-query.gen";
-import type { SettingsResource } from "#/api/generated/types.gen";
+import type { SettingsResource, Theme } from "#/api/generated/types.gen";
 import { useAccount } from "#/api/use-account";
 import { panelMetaQueryKey } from "#/api/use-panel-name";
 import { SettingsSection } from "#/components/account/section";
@@ -36,6 +36,7 @@ import {
 	SelectTrigger,
 } from "#/components/ui/select";
 import { toast } from "#/components/ui/toaster";
+import { THEMES } from "#/lib/theme";
 
 export const Route = createFileRoute("/_app/admin/settings")({
 	loader: async ({ context }) => {
@@ -74,9 +75,19 @@ function useSaved() {
 function GeneralForm({ settings }: { settings: SettingsResource }) {
 	const { t } = useTranslation();
 	const [name, setName] = useState(settings.general.name);
+	const [defaultTheme, setDefaultTheme] = useState<Theme>(
+		settings.general.default_theme,
+	);
 	const errors = useServerErrors();
 	const update = useMutation(updateGeneralSettingsMutation());
 	const saved = useSaved();
+	const themes = THEMES.map((value) => ({
+		value,
+		label: t(`theme.${value}`),
+	}));
+	const unchanged =
+		name.trim() === settings.general.name &&
+		defaultTheme === settings.general.default_theme;
 
 	return (
 		<SettingsSection
@@ -90,7 +101,11 @@ function GeneralForm({ settings }: { settings: SettingsResource }) {
 					event.preventDefault();
 					errors.clear();
 					try {
-						await saved(await update.mutateAsync({ body: { name } }));
+						await saved(
+							await update.mutateAsync({
+								body: { name, default_theme: defaultTheme },
+							}),
+						);
 						toast.success(t("admin.settings.saved"));
 					} catch (error) {
 						if (!errors.capture(error)) throw error;
@@ -109,15 +124,32 @@ function GeneralForm({ settings }: { settings: SettingsResource }) {
 						onChange={(e) => setName(e.target.value)}
 					/>
 				</FormField>
+				<FormField
+					label={t("admin.settings.general.defaultTheme")}
+					htmlFor="default_theme"
+					error={errors.message("default_theme")}
+					hint={t("admin.settings.general.defaultThemeHint")}
+				>
+					<Select
+						items={themes}
+						value={defaultTheme}
+						onValueChange={(value) => setDefaultTheme(value as Theme)}
+					>
+						<SelectTrigger id="default_theme" className="h-8" />
+						<SelectContent>
+							{themes.map((item) => (
+								<SelectItem key={item.value} value={item.value}>
+									{item.label}
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
+				</FormField>
 				<div className="flex justify-end">
 					<Button
 						type="submit"
 						variant="primary"
-						disabled={
-							update.isPending ||
-							name.trim() === "" ||
-							name.trim() === settings.general.name
-						}
+						disabled={update.isPending || name.trim() === "" || unchanged}
 					>
 						{t("admin.settings.save")}
 					</Button>

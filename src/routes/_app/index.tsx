@@ -1,6 +1,6 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Cpu, HardDrive, MemoryStick, Server } from "lucide-react";
+import { Cpu, HardDrive, MemoryStick, Server, Users } from "lucide-react";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -11,6 +11,7 @@ import type { MyServer } from "#/api/generated/types.gen";
 import { useAccount } from "#/api/use-account";
 import { SearchInput } from "#/components/admin/search-input";
 import { Pagination } from "#/components/pagination";
+import { usePlayers } from "#/components/server/players";
 import { ServerIcon } from "#/components/server/server-icon";
 import { PowerStateIndicator } from "#/components/server/status";
 import { addressOf } from "#/components/server/use-server";
@@ -133,6 +134,7 @@ function ServerRow({ server }: { server: MyServer }) {
 	});
 	const state = (resources?.current_state ?? null) as PowerState | null;
 	const running = state !== null && state !== "offline";
+	const players = usePlayers(server, state === "running");
 
 	return (
 		<li>
@@ -163,6 +165,11 @@ function ServerRow({ server }: { server: MyServer }) {
 					</Badge>
 				) : (
 					<div className="flex items-center gap-4 text-xs text-fg-muted">
+						{players ? (
+							<Usage icon={<Users />} label={t("server.stats.players")}>
+								{players.online}/{players.max}
+							</Usage>
+						) : null}
 						{running && resources ? (
 							<>
 								<Usage icon={<Cpu />} label={t("server.stats.cpu")}>
