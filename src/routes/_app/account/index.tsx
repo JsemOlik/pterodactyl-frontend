@@ -9,6 +9,7 @@ import {
 } from "#/api/generated/@tanstack/react-query.gen";
 import { setAccount } from "#/api/session";
 import { useAccount } from "#/api/use-account";
+import { AppearanceSection } from "#/components/account/appearance";
 import { SettingsSection } from "#/components/account/section";
 import {
 	describedBy,
@@ -38,6 +39,7 @@ function AccountPage() {
 				<Profile />
 				<EmailForm />
 				<PasswordForm />
+				<AppearanceSection />
 			</div>
 		</Page>
 	);

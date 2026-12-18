@@ -98,7 +98,7 @@ function LocationsPage() {
 	const empty = data?.total === 0 && !search;
 
 	return (
-		<Page className="max-w-5xl">
+		<Page className="max-w-5xl 2xl:max-w-6xl">
 			<PageHeader
 				title={t("admin.locations.title")}
 				description={t("admin.locations.description")}

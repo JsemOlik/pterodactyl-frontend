@@ -56,7 +56,7 @@ function AdminLayout() {
 	if (area && !admin.can(area, "write")) {
 		return (
 			<>
-				<div className="mx-auto w-full max-w-6xl px-4 pt-6 sm:px-6 lg:px-8">
+				<div className="mx-auto w-full max-w-6xl px-4 pt-6 sm:px-6 lg:px-8 2xl:max-w-[88rem]">
 					<p className="flex items-center gap-2 rounded-lg border border-border bg-surface-sunken px-3 py-2 text-sm text-fg-muted">
 						<Eye className="size-4 shrink-0" />
 						{t("admin.readOnly")}

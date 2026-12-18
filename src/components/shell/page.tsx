@@ -1,12 +1,17 @@
 import type * as React from "react";
 import { cn } from "#/lib/utils";
 
-/** Standard page frame inside the app shell. */
+/**
+ * Standard page frame inside the app shell. Full-width pages grow on very wide screens; a page that
+ * sets its own `max-w-*` (forms, detail pages) keeps that width unless it says otherwise.
+ */
 export function Page({ className, ...props }: React.ComponentProps<"div">) {
+	const ownWidth = /(^|\s)max-w-/.test(className ?? "");
 	return (
 		<div
 			className={cn(
 				"mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8",
+				!ownWidth && "2xl:max-w-[88rem]",
 				className,
 			)}
 			{...props}

@@ -14,8 +14,10 @@
 				} catch {}
 				const dark =
 					pref === "dark" ||
+					pref === "classic" ||
 					(pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
 				document.documentElement.classList.toggle("dark", dark);
+				document.documentElement.classList.toggle("classic", pref === "classic");
 				document.documentElement.style.colorScheme = dark ? "dark" : "light";
 			})();
 		</script>

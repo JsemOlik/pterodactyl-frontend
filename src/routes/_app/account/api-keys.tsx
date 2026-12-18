@@ -84,7 +84,7 @@ function ApiKeysPage() {
 	);
 
 	return (
-		<Page className="max-w-5xl">
+		<Page className="max-w-5xl 2xl:max-w-6xl">
 			<PageHeader
 				title={t("account.apiKeys.title")}
 				description={t("account.apiKeys.description")}

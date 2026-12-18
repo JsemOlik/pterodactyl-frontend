@@ -65,6 +65,7 @@ export const server = {
 	},
 	console: {
 		output: "Console output",
+		jumpToLatest: "Jump to latest",
 		command: "Command",
 		commandPlaceholder: "Type a command…",
 		commandOffline: "Start the server to send commands",

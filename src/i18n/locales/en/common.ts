@@ -43,6 +43,7 @@ export const common = {
 	theme: {
 		light: "Light",
 		dark: "Dark",
+		classic: "Classic Pterodactyl",
 		system: "System",
 		toggle: "Toggle theme",
 	},

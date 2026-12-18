@@ -76,7 +76,7 @@ function NodesPage() {
 
 	if (locations && locations.length === 0) {
 		return (
-			<Page className="max-w-5xl">
+			<Page className="max-w-5xl 2xl:max-w-6xl">
 				<PageHeader
 					title={t("admin.nodes.title")}
 					description={t("admin.nodes.description")}
