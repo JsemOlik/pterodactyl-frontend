@@ -101,6 +101,9 @@
 	--input: var(--color-gray-200);
 
 	--accent: var(--color-cobalt-600);
+	/* Graph series, in fixed order: validated apart for colour-blind readers on both surfaces. */
+	--series-1: #257de0;
+	--series-2: #f47230;
 	--accent-hover: var(--color-cobalt-700);
 	--accent-fg: oklch(1 0 0);
 	--accent-soft: var(--color-cobalt-50);
@@ -144,6 +147,8 @@
 	--input: oklch(0.9 0.01 255 / 0.12);
 
 	--accent: var(--color-cobalt-500);
+	--series-1: #338ced;
+	--series-2: #e76624;
 	--accent-hover: var(--color-cobalt-400);
 	--accent-fg: oklch(1 0 0);
 	--accent-soft: oklch(0.6 0.2 262 / 0.16);

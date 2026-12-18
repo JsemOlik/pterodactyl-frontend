@@ -1,9 +1,10 @@
 import {
 	Check,
+	CloudDownload,
+	CloudUpload,
 	Cpu,
 	HardDrive,
 	MemoryStick,
-	Network,
 	Play,
 	RotateCw,
 	Skull,
@@ -129,7 +130,7 @@ export function PowerButtons({ server }: { server: MyServer }) {
 
 const MIB = 1024 * 1024;
 
-/** The address, then uptime, CPU, memory, disk and network, live from Wings. Stretches to the height of what sits beside it. */
+/** The address, then uptime, CPU, memory, disk and network in and out, live from Wings. Stretches to the height of what sits beside it. */
 export function StatCards({ server }: { server: MyServer }) {
 	const { t } = useTranslation();
 	const { stats, state } = useServerSocket();
@@ -141,7 +142,7 @@ export function StatCards({ server }: { server: MyServer }) {
 	const address = addressOf(server);
 
 	return (
-		<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-6">
+		<div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-7">
 			<AddressStat address={address} />
 			<Stat
 				icon={<Timer />}
@@ -170,13 +171,14 @@ export function StatCards({ server }: { server: MyServer }) {
 				level={stats ? usageLevel(stats.disk_bytes, disk * MIB) : "normal"}
 			/>
 			<Stat
-				icon={<Network />}
-				label={t("server.stats.network")}
-				value={
-					live
-						? `↓ ${formatBytes(live.network.rx_bytes)}  ↑ ${formatBytes(live.network.tx_bytes)}`
-						: "—"
-				}
+				icon={<CloudDownload />}
+				label={t("server.stats.networkIn")}
+				value={live ? formatBytes(live.network.rx_bytes) : "—"}
+			/>
+			<Stat
+				icon={<CloudUpload />}
+				label={t("server.stats.networkOut")}
+				value={live ? formatBytes(live.network.tx_bytes) : "—"}
 			/>
 		</div>
 	);
@@ -214,14 +216,14 @@ function Stat({
 			onClick={onClick}
 			title={title}
 			className={cn(
-				"flex items-center gap-4 rounded-xl border border-border bg-surface px-4 py-3.5 text-left",
+				"flex items-center gap-3.5 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-left",
 				onClick &&
 					"cursor-pointer transition-[background-color,scale] duration-150 ease-(--ease-snappy) hover:bg-hover active:scale-[0.98]",
 			)}
 		>
 			<span
 				className={cn(
-					"flex size-12 shrink-0 items-center justify-center rounded-lg transition-colors duration-300 [&_svg]:size-6",
+					"flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors duration-300 [&_svg]:size-[22px]",
 					levelTile[level],
 				)}
 			>
