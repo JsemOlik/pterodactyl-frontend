@@ -19,6 +19,7 @@ import { useMyServer } from "#/components/server/use-server";
 import { Button } from "#/components/ui/button";
 import { Skeleton } from "#/components/ui/skeleton";
 import { toast } from "#/components/ui/toaster";
+import { UserAvatar } from "#/components/user-avatar";
 
 export const Route = createFileRoute("/_app/server/$server/users/$user")({
 	component: EditSubuserPage,
@@ -80,11 +81,14 @@ function EditSubuserPage() {
 		<div className="flex flex-col gap-4">
 			<BackToUsers server={server} />
 			<div className="flex flex-wrap items-start justify-between gap-3">
-				<div className="min-w-0">
-					<h2 className="truncate text-base font-semibold text-fg">
-						{data.username}
-					</h2>
-					<p className="truncate text-sm text-fg-muted">{data.email}</p>
+				<div className="flex min-w-0 items-center gap-3">
+					<UserAvatar email={data.email} name={data.username} size={40} />
+					<div className="min-w-0">
+						<h2 className="truncate text-base font-semibold text-fg">
+							{data.username}
+						</h2>
+						<p className="truncate text-sm text-fg-muted">{data.email}</p>
+					</div>
 				</div>
 				{can(server, "user.delete") ? (
 					<Button variant="danger" onClick={() => setRemoving(true)}>

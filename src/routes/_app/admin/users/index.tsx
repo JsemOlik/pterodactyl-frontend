@@ -20,6 +20,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "#/components/ui/table";
+import { UserAvatar } from "#/components/user-avatar";
 import { formatDate } from "#/lib/format";
 import { pageParam, textParam } from "#/lib/search";
 
@@ -100,22 +101,32 @@ function UsersPage() {
 							{data.data.map((user) => (
 								<TableRow key={user.id}>
 									<TableCell>
-										<div className="flex items-center gap-2">
-											<Link
-												to="/admin/users/$userId"
-												params={{ userId: user.id }}
-												className="font-medium hover:underline"
-											>
-												{user.username}
-											</Link>
-											{user.root_admin ? (
-												<Badge variant="accent">{t("admin.users.admin")}</Badge>
-											) : null}
-											{user.roles.map((role) => (
-												<Badge key={role.id}>{role.name}</Badge>
-											))}
+										<div className="flex items-center gap-3">
+											<UserAvatar
+												email={user.email}
+												name={user.name || user.username}
+											/>
+											<div className="min-w-0">
+												<div className="flex items-center gap-2">
+													<Link
+														to="/admin/users/$userId"
+														params={{ userId: user.id }}
+														className="font-medium hover:underline"
+													>
+														{user.username}
+													</Link>
+													{user.root_admin ? (
+														<Badge variant="accent">
+															{t("admin.users.admin")}
+														</Badge>
+													) : null}
+													{user.roles.map((role) => (
+														<Badge key={role.id}>{role.name}</Badge>
+													))}
+												</div>
+												<div className="text-xs text-fg-muted">{user.name}</div>
+											</div>
 										</div>
-										<div className="text-xs text-fg-muted">{user.name}</div>
 									</TableCell>
 									<TableCell className="text-fg-muted">{user.email}</TableCell>
 									<TableCell>

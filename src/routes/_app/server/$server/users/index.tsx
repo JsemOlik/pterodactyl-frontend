@@ -25,6 +25,7 @@ import { Badge } from "#/components/ui/badge";
 import { Button, buttonVariants } from "#/components/ui/button";
 import { Skeleton } from "#/components/ui/skeleton";
 import { toast } from "#/components/ui/toaster";
+import { UserAvatar } from "#/components/user-avatar";
 
 export const Route = createFileRoute("/_app/server/$server/users/")({
 	component: UsersPage,
@@ -96,12 +97,7 @@ function UsersPage() {
 								key={subuser.uuid}
 								className="flex items-center gap-3 px-4 py-3"
 							>
-								<span
-									aria-hidden
-									className="flex size-8 shrink-0 items-center justify-center rounded-full bg-active text-xs font-medium text-fg-muted uppercase"
-								>
-									{subuser.username.slice(0, 2)}
-								</span>
+								<UserAvatar email={subuser.email} name={subuser.username} />
 								<div className="flex min-w-0 flex-1 flex-col">
 									<span className="flex flex-wrap items-center gap-2">
 										<span className="truncate text-sm font-medium text-fg">
