@@ -1,7 +1,7 @@
 import type { CatalogEgg } from "#/api/generated/types.gen";
 
 /**
- * The catalog's eggs that match every word of the search, in the category (when one is picked). Eggs whose name
+ * The catalog's eggs that match every word of the search, in the category (when one is picked). Managed eggs come first. Eggs whose name
  * matches come before ones that only match by description, each group sorted by name.
  */
 export function filterCatalog(
@@ -23,6 +23,8 @@ export function filterCatalog(
 		.filter((match) => match.any)
 		.sort(
 			(a, b) =>
+				Number(b.egg.category === "managed") -
+					Number(a.egg.category === "managed") ||
 				Number(b.byName) - Number(a.byName) ||
 				a.egg.name.localeCompare(b.egg.name, undefined, {
 					sensitivity: "base",
