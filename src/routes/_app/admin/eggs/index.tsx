@@ -15,6 +15,7 @@ import {
 	listTagsOptions,
 	listTagsQueryKey,
 } from "#/api/generated/@tanstack/react-query.gen";
+import type { EggIcon } from "#/api/generated/types.gen";
 import { useAdminAccess } from "#/api/use-admin-access";
 import { pickEggFile, reportImportError } from "#/components/admin/egg-file";
 import { SearchInput } from "#/components/admin/search-input";
@@ -40,6 +41,7 @@ import {
 } from "#/components/ui/table";
 import { toast } from "#/components/ui/toaster";
 import { formatRelative } from "#/lib/format";
+import { gameIconUrl } from "#/lib/game-icons";
 import { pageParam, textParam } from "#/lib/search";
 
 const PER_PAGE = 50;
@@ -202,18 +204,23 @@ function EggsPage() {
 									{data.data.map((egg) => (
 										<TableRow key={egg.id}>
 											<TableCell className="max-w-80">
-												<Link
-													to="/admin/eggs/$eggId"
-													params={{ eggId: egg.id }}
-													className="font-medium hover:underline"
-												>
-													{egg.name}
-												</Link>
-												{egg.description ? (
-													<p className="truncate text-xs text-fg-subtle">
-														{egg.description}
-													</p>
-												) : null}
+												<div className="flex items-center gap-3">
+													<EggIconTile icon={egg.icon} />
+													<div className="min-w-0">
+														<Link
+															to="/admin/eggs/$eggId"
+															params={{ eggId: egg.id }}
+															className="font-medium hover:underline"
+														>
+															{egg.name}
+														</Link>
+														{egg.description ? (
+															<p className="truncate text-xs text-fg-subtle">
+																{egg.description}
+															</p>
+														) : null}
+													</div>
+												</div>
 											</TableCell>
 											<TableCell>
 												<div className="flex flex-wrap gap-1">
@@ -243,5 +250,20 @@ function EggsPage() {
 				</>
 			)}
 		</Page>
+	);
+}
+
+/** The egg's game icon, or an empty square so names stay aligned. */
+function EggIconTile({ icon }: { icon?: EggIcon | null }) {
+	const src = gameIconUrl(icon);
+	return src ? (
+		<img
+			src={src}
+			alt=""
+			draggable={false}
+			className="size-8 shrink-0 rounded-md object-cover"
+		/>
+	) : (
+		<span aria-hidden className="size-8 shrink-0 rounded-md bg-active" />
 	);
 }

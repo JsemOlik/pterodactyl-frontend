@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { ArrowDown, ArrowUp, Plus, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Ban, Plus, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { listTagsOptions } from "#/api/generated/@tanstack/react-query.gen";
 import type {
 	DockerImage,
+	EggIcon,
 	EggInput,
 	EggResource,
 } from "#/api/generated/types.gen";
@@ -19,12 +20,14 @@ import {
 import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
 import { Textarea } from "#/components/ui/textarea";
+import { gameIcons } from "#/lib/game-icons";
 import { cn } from "#/lib/utils";
 
 export const blankEgg: EggInput = {
 	name: "",
 	author: "",
 	description: null,
+	icon: null,
 	docker_images: [{ name: "", image: "" }],
 	startup: "",
 	features: [],
@@ -48,6 +51,7 @@ export function eggInput(egg: EggResource): EggInput {
 		name: egg.name,
 		author: egg.author,
 		description: egg.description ?? null,
+		icon: egg.icon ?? null,
 		docker_images: egg.docker_images,
 		startup: egg.startup,
 		features: egg.features,
@@ -212,6 +216,11 @@ export function EggForm({
 							onChange={(e) => set("description", e.target.value || null)}
 						/>
 					</FormField>
+					<IconPicker
+						value={input.icon ?? null}
+						onChange={(icon) => set("icon", icon)}
+						error={errors.message("icon")}
+					/>
 					<fieldset className="flex flex-col gap-1.5 sm:col-span-2">
 						<legend className="mb-1.5 text-sm font-medium text-fg">
 							{t("admin.eggForm.tags")}
@@ -506,6 +515,68 @@ export function EggForm({
 				</Button>
 			</div>
 		</form>
+	);
+}
+
+/** Picks the built-in game icon shown for this egg's servers that have none of their own. */
+function IconPicker({
+	value,
+	onChange,
+	error,
+}: {
+	value: EggIcon | null;
+	onChange: (icon: EggIcon | null) => void;
+	error?: string;
+}) {
+	const { t } = useTranslation();
+	const choices: { icon: EggIcon | null; label: string; src: string | null }[] =
+		[
+			{ icon: null, label: t("admin.eggForm.noIcon"), src: null },
+			...(
+				Object.entries(gameIcons) as [EggIcon, { src: string; label: string }][]
+			).map(([icon, { src, label }]) => ({ icon, label, src })),
+		];
+	return (
+		<fieldset className="flex flex-col gap-1.5 sm:col-span-2">
+			<legend className="mb-1 text-sm font-medium text-fg">
+				{t("admin.eggForm.icon")}
+			</legend>
+			<p className="mb-1.5 text-xs text-fg-subtle">
+				{t("admin.eggForm.iconHint")}
+			</p>
+			<div className="flex flex-wrap gap-2">
+				{choices.map(({ icon, label, src }) => (
+					<label
+						key={icon ?? "none"}
+						title={label}
+						className={cn(
+							"flex size-12 cursor-pointer items-center justify-center rounded-lg border-2 border-transparent p-1 transition-colors hover:bg-hover",
+							"has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:ring-2 has-focus-visible:ring-ring",
+						)}
+					>
+						<input
+							type="radio"
+							name="egg-icon"
+							className="sr-only"
+							aria-label={label}
+							checked={value === icon}
+							onChange={() => onChange(icon)}
+						/>
+						{src ? (
+							<img
+								src={src}
+								alt=""
+								draggable={false}
+								className="size-full rounded-md object-cover"
+							/>
+						) : (
+							<Ban className="size-5 text-fg-subtle" aria-hidden />
+						)}
+					</label>
+				))}
+			</div>
+			{error ? <p className="text-xs text-danger">{error}</p> : null}
+		</fieldset>
 	);
 }
 

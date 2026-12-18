@@ -1,3 +1,4 @@
+import type { EggIcon } from "#/api/generated/types.gen";
 import ark from "#/assets/game-icons/ark.png";
 import cs2 from "#/assets/game-icons/cs2.png";
 import gmod from "#/assets/game-icons/gmod.png";
@@ -8,32 +9,23 @@ import rust from "#/assets/game-icons/rust.png";
 import teamspeak from "#/assets/game-icons/teamspeak.svg";
 import tf2 from "#/assets/game-icons/tf2.png";
 
-/** Egg names, as eggs from the panel and the community name them, mapped to their game's icon. First match wins. */
-const games: [RegExp, string][] = [
-	[/counter[\s-]*strike|\bcs\s*:?\s*(2|go)\b|\bcs2\b|\bcsgo\b/i, cs2],
-	[/garry'?s\s*mod|\bgmod\b/i, gmod],
-	[/team\s*fortress|\btf2\b/i, tf2],
-	[/\binsurgency\b/i, insurgency],
-	[/\bark\b/i, ark],
-	[/\brust\b/i, rust],
-	[/team\s*speak|\bts3\b/i, teamspeak],
-	[/\bmumble\b/i, mumble],
-	[
-		/minecraft|\b(paper|purpur|pufferfish|folia|spigot|bukkit|bungee\s*cord|waterfall|velocity|forge|neoforge|fabric|quilt|sponge|nukkit|pocketmine|bedrock|geyser)\b/i,
-		minecraft,
-	],
-];
-
 /**
- * A bundled icon for the server's game, from its egg's name. Minecraft eggs are also recognised by their
- * `eula` feature, whatever they're called.
+ * The built-in game icons an admin can pick for an egg, in the order the picker shows them. The keys
+ * are the backend's `EggIcon` values; the labels are game names, so they aren't translated.
  */
-export function gameIcon(
-	egg: string,
-	features: readonly string[] = [],
-): string | null {
-	for (const [pattern, icon] of games) {
-		if (pattern.test(egg)) return icon;
-	}
-	return features.includes("eula") ? minecraft : null;
+export const gameIcons: Record<EggIcon, { src: string; label: string }> = {
+	minecraft: { src: minecraft, label: "Minecraft" },
+	cs2: { src: cs2, label: "Counter-Strike 2" },
+	rust: { src: rust, label: "Rust" },
+	ark: { src: ark, label: "ARK: Survival Evolved" },
+	gmod: { src: gmod, label: "Garry's Mod" },
+	insurgency: { src: insurgency, label: "Insurgency" },
+	tf2: { src: tf2, label: "Team Fortress 2" },
+	teamspeak: { src: teamspeak, label: "TeamSpeak" },
+	mumble: { src: mumble, label: "Mumble" },
+};
+
+/** The image for an egg's icon, if it has one the panel knows. */
+export function gameIconUrl(icon: EggIcon | null | undefined): string | null {
+	return icon ? (gameIcons[icon]?.src ?? null) : null;
 }

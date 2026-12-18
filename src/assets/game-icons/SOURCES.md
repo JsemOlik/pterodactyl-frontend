@@ -1,6 +1,6 @@
 # Game icons
 
-Default server icons, picked from the egg's name in `src/lib/game-icons.ts`. Each game's artwork and name
+Built-in game icons. Admins pick one per egg in the egg's settings; `src/lib/game-icons.ts` maps the backend's `EggIcon` values to these files. Each game's artwork and name
 belong to its owner and are used only to identify the game.
 
 | File | Game | Source |
