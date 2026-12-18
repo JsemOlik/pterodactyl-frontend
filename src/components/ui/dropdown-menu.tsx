@@ -1,3 +1,4 @@
+import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu";
 import { Menu } from "@base-ui/react/menu";
 import { Check, ChevronRight } from "lucide-react";
 import type * as React from "react";
@@ -154,5 +155,29 @@ export function DropdownMenuShortcut({
 			className={cn("ml-auto text-xs tracking-wide text-fg-faint", className)}
 			{...props}
 		/>
+	);
+}
+
+/** A menu that opens where the trigger is right-clicked (or long-pressed); takes the same items as DropdownMenu. */
+export const ContextMenu = BaseContextMenu.Root;
+export const ContextMenuTrigger = BaseContextMenu.Trigger;
+
+export function ContextMenuContent({
+	className,
+	children,
+	...props
+}: React.ComponentProps<typeof BaseContextMenu.Popup>) {
+	return (
+		<BaseContextMenu.Portal>
+			<BaseContextMenu.Positioner className="z-50 outline-none">
+				<BaseContextMenu.Popup
+					data-slot="context-menu-content"
+					className={cn(popupClass, className)}
+					{...props}
+				>
+					{children}
+				</BaseContextMenu.Popup>
+			</BaseContextMenu.Positioner>
+		</BaseContextMenu.Portal>
 	);
 }
