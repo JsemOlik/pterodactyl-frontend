@@ -71,7 +71,7 @@ function DatabaseHostPage() {
 	const inUse = host.databases.length > 0;
 
 	return (
-		<Page className="max-w-5xl">
+		<Page className="max-w-5xl 2xl:max-w-6xl">
 			<Link
 				to="/admin/database-hosts"
 				className="flex w-fit items-center gap-1 text-sm text-fg-muted hover:text-fg"

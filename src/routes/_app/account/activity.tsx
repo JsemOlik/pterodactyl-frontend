@@ -39,7 +39,7 @@ function ActivityPage() {
 	});
 
 	return (
-		<Page className="max-w-5xl">
+		<Page className="max-w-5xl 2xl:max-w-6xl">
 			<PageHeader
 				title={t("account.activity.title")}
 				description={t("account.activity.description")}

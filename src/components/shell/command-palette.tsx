@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Bird, Monitor, Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
 	CommandDialog,
@@ -17,6 +17,7 @@ import { useShell } from "./shell-state";
 const themeOptions: { value: ThemePreference; icon: typeof Sun }[] = [
 	{ value: "light", icon: Sun },
 	{ value: "dark", icon: Moon },
+	{ value: "classic", icon: Bird },
 	{ value: "system", icon: Monitor },
 ];
 
@@ -29,6 +30,7 @@ export function CommandPalette() {
 	const themeLabels: Record<ThemePreference, string> = {
 		light: t("theme.light"),
 		dark: t("theme.dark"),
+		classic: t("theme.classic"),
 		system: t("theme.system"),
 	};
 

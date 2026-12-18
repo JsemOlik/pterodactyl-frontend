@@ -1,9 +1,12 @@
 import { useCallback, useSyncExternalStore } from "react";
 
-export type ThemePreference = "light" | "dark" | "system";
+/** Classic is the official Pterodactyl panel's palette: a dark theme with its own colours. */
+export type ThemePreference = "light" | "dark" | "classic" | "system";
 export type ResolvedTheme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "panel:theme";
+
+export const THEMES: ThemePreference[] = ["light", "dark", "classic", "system"];
 
 const media = () =>
 	typeof window === "undefined"
@@ -13,8 +16,8 @@ const media = () =>
 function readPreference(): ThemePreference {
 	try {
 		const stored = localStorage.getItem(THEME_STORAGE_KEY);
-		if (stored === "light" || stored === "dark" || stored === "system") {
-			return stored;
+		if (THEMES.includes(stored as ThemePreference)) {
+			return stored as ThemePreference;
 		}
 	} catch {
 		// Storage can be unavailable (privacy mode); fall back to the system.
@@ -23,6 +26,7 @@ function readPreference(): ThemePreference {
 }
 
 function resolve(preference: ThemePreference): ResolvedTheme {
+	if (preference === "classic") return "dark";
 	if (preference !== "system") return preference;
 	return media()?.matches ? "dark" : "light";
 }
@@ -31,6 +35,7 @@ function apply(preference: ThemePreference) {
 	const root = document.documentElement;
 	const resolved = resolve(preference);
 	root.classList.toggle("dark", resolved === "dark");
+	root.classList.toggle("classic", preference === "classic");
 	root.style.colorScheme = resolved;
 }
 

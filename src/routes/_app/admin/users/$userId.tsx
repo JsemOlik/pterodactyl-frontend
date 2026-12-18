@@ -83,7 +83,7 @@ function UserPage() {
 	const ownsServers = user.servers_count > 0;
 
 	return (
-		<Page className="max-w-5xl">
+		<Page className="max-w-5xl 2xl:max-w-6xl">
 			<Link
 				to="/admin/users"
 				className="flex w-fit items-center gap-1 text-sm text-fg-muted hover:text-fg"

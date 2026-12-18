@@ -148,6 +148,7 @@ export function StatCards({ server }: { server: MyServer }) {
 				icon={<Timer />}
 				label={t("server.stats.uptime")}
 				value={live ? formatUptime(live.uptime) : t("server.state.offline")}
+				level={state === "starting" ? "high" : "normal"}
 			/>
 			<Stat
 				icon={<Cpu />}

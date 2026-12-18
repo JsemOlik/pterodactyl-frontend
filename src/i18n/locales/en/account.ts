@@ -1,6 +1,11 @@
 export const account = {
 	title: "Account",
 	description: "Your profile, password, two-factor authentication and keys.",
+	appearance: {
+		title: "Appearance",
+		description: "How the panel looks in this browser.",
+		theme: "Theme",
+	},
 	profile: {
 		title: "Profile",
 		username: "Username",

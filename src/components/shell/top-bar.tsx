@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import {
+	Bird,
 	LogOut,
 	Menu,
 	Monitor,
@@ -51,7 +52,12 @@ function CommandTrigger() {
 	);
 }
 
-const themeIcons = { light: Sun, dark: Moon, system: Monitor } as const;
+const themeIcons = {
+	light: Sun,
+	dark: Moon,
+	classic: Bird,
+	system: Monitor,
+} as const;
 
 export function ThemeMenu() {
 	const { t } = useTranslation();

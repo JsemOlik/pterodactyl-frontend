@@ -89,7 +89,7 @@ function MountPage() {
 	};
 
 	return (
-		<Page className="max-w-5xl">
+		<Page className="max-w-5xl 2xl:max-w-6xl">
 			<Link
 				to="/admin/mounts"
 				className="flex w-fit items-center gap-1 text-sm text-fg-muted hover:text-fg"

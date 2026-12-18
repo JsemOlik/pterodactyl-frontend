@@ -171,6 +171,68 @@
 		0 0 0 1px oklch(0.9 0.01 255 / 0.1), 0 8px 24px -4px oklch(0 0 0 / 0.5);
 }
 
+/*
+ * Classic: the official Pterodactyl panel's dark palette, font and tighter corners. Applied with `.dark`,
+ * so dark-mode rules still hold; these tokens win because they come later.
+ */
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 700;
+	src: url("./assets/fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+.classic {
+	--font-sans: "IBM Plex Sans", "Roboto", system-ui, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	--radius-md: 0.25rem;
+	--radius-lg: 0.3125rem;
+	--radius-xl: 0.375rem;
+
+	--bg: oklch(0.366 0.027 246.8);
+	--surface: oklch(0.413 0.029 246.8);
+	--surface-raised: oklch(0.478 0.027 246.6);
+	--surface-sunken: oklch(0.275 0.023 248.7);
+	--hover: oklch(0.858 0.013 248 / 0.08);
+	--active: oklch(0.858 0.013 248 / 0.13);
+
+	--fg: oklch(0.858 0.013 248);
+	--fg-muted: oklch(0.72 0.02 249);
+	--fg-subtle: oklch(0.617 0.023 250);
+	--fg-faint: oklch(0.53 0.026 250.1);
+
+	--border: oklch(0.478 0.027 246.6);
+	--border-strong: oklch(0.53 0.026 248);
+	--input: oklch(0.478 0.027 246.6);
+
+	--accent: oklch(0.55 0.188 259.8);
+	--accent-hover: oklch(0.5 0.188 259.8);
+	--accent-fg: oklch(0.975 0.005 258.3);
+	--accent-soft: oklch(0.55 0.188 259.8 / 0.25);
+	--accent-soft-fg: oklch(0.82 0.08 255);
+	--ring: oklch(0.714 0.143 254.6 / 0.6);
+
+	/* The official graphs: cyan, and yellow for outbound traffic. */
+	--series-1: oklch(0.797 0.134 211.5);
+	--series-2: oklch(0.852 0.199 91.936);
+
+	--success: oklch(0.723 0.219 149.579);
+	--success-soft: oklch(0.723 0.219 149.579 / 0.16);
+	--success-soft-fg: oklch(0.85 0.14 149);
+	--warning: oklch(0.852 0.199 91.936);
+	--warning-soft: oklch(0.852 0.199 91.936 / 0.16);
+	--warning-soft-fg: oklch(0.9 0.12 92);
+	--danger: oklch(0.637 0.237 25.331);
+	--danger-hover: oklch(0.58 0.23 25.331);
+	--danger-soft: oklch(0.637 0.237 25.331 / 0.18);
+	--danger-soft-fg: oklch(0.82 0.11 25);
+
+	--overlay: oklch(0.2 0.02 250 / 0.6);
+	--shadow-popover:
+		0 0 0 1px oklch(0.2 0.02 250 / 0.3), 0 8px 24px -4px oklch(0.15 0.02 250 / 0.55);
+}
+
 @theme inline {
 	--color-bg: var(--bg);
 	--color-surface: var(--surface);
