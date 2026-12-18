@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { formatBytes, formatMebibytes, formatUptime } from "./units";
+import {
+	formatBytes,
+	formatMebibytes,
+	formatUptime,
+	usageLevel,
+} from "./units";
 
 describe("formatMebibytes", () => {
 	it("picks the largest whole unit", () => {
@@ -27,5 +32,19 @@ describe("formatUptime", () => {
 		expect(formatUptime(125_000)).toBe("2m 5s");
 		expect(formatUptime((2 * 3600 + 5 * 60) * 1000)).toBe("2h 5m");
 		expect(formatUptime((3 * 86400 + 4 * 3600) * 1000)).toBe("3d 4h");
+	});
+});
+
+describe("usageLevel", () => {
+	it("turns high at 80% and critical at 95%", () => {
+		expect(usageLevel(79, 100)).toBe("normal");
+		expect(usageLevel(80, 100)).toBe("high");
+		expect(usageLevel(94.9, 100)).toBe("high");
+		expect(usageLevel(95, 100)).toBe("critical");
+		expect(usageLevel(130, 100)).toBe("critical");
+	});
+
+	it("never warns without a limit", () => {
+		expect(usageLevel(1e12, 0)).toBe("normal");
 	});
 });

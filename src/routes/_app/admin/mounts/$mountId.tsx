@@ -28,6 +28,7 @@ import { ConfirmDialog } from "#/components/confirm-dialog";
 import { Page, PageHeader } from "#/components/shell/page";
 import { Badge } from "#/components/ui/badge";
 import { Button } from "#/components/ui/button";
+import { DialogPresence } from "#/components/ui/dialog";
 import { toast } from "#/components/ui/toaster";
 
 export const Route = createFileRoute("/_app/admin/mounts/$mountId")({
@@ -143,43 +144,48 @@ function MountPage() {
 				</SettingsSection>
 			</div>
 
-			{picking === "eggs" ? (
-				<LinkPicker
-					title={t("admin.mounts.eggsTitle")}
-					description={t("admin.mounts.eggsBody")}
-					current={mount.eggs}
-					useList={useEggChoices}
-					pending={linkEggs.isPending}
-					onSave={async (ids) => {
-						await saved(
-							await linkEggs.mutateAsync({
-								path: { mount: mount.id },
-								body: { ids },
-							}),
-						);
-						toast.success(t("admin.mounts.linksSaved"));
-					}}
-					onClose={() => setPicking(null)}
-				/>
-			) : picking === "nodes" ? (
-				<LinkPicker
-					title={t("admin.mounts.nodesTitle")}
-					description={t("admin.mounts.nodesBody")}
-					current={mount.nodes}
-					useList={useNodeChoices}
-					pending={linkNodes.isPending}
-					onSave={async (ids) => {
-						await saved(
-							await linkNodes.mutateAsync({
-								path: { mount: mount.id },
-								body: { ids },
-							}),
-						);
-						toast.success(t("admin.mounts.linksSaved"));
-					}}
-					onClose={() => setPicking(null)}
-				/>
-			) : null}
+			<DialogPresence value={picking === "eggs"}>
+				{() => (
+					<LinkPicker
+						title={t("admin.mounts.eggsTitle")}
+						description={t("admin.mounts.eggsBody")}
+						current={mount.eggs}
+						useList={useEggChoices}
+						pending={linkEggs.isPending}
+						onSave={async (ids) => {
+							await saved(
+								await linkEggs.mutateAsync({
+									path: { mount: mount.id },
+									body: { ids },
+								}),
+							);
+							toast.success(t("admin.mounts.linksSaved"));
+						}}
+						onClose={() => setPicking(null)}
+					/>
+				)}
+			</DialogPresence>
+			<DialogPresence value={picking === "nodes"}>
+				{() => (
+					<LinkPicker
+						title={t("admin.mounts.nodesTitle")}
+						description={t("admin.mounts.nodesBody")}
+						current={mount.nodes}
+						useList={useNodeChoices}
+						pending={linkNodes.isPending}
+						onSave={async (ids) => {
+							await saved(
+								await linkNodes.mutateAsync({
+									path: { mount: mount.id },
+									body: { ids },
+								}),
+							);
+							toast.success(t("admin.mounts.linksSaved"));
+						}}
+						onClose={() => setPicking(null)}
+					/>
+				)}
+			</DialogPresence>
 			<ConfirmDialog
 				open={deleting}
 				onOpenChange={setDeleting}

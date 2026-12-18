@@ -17,6 +17,7 @@ import { SettingsSection } from "#/components/account/section";
 import { TransferDialog } from "#/components/admin/transfer-dialog";
 import { ConfirmDialog } from "#/components/confirm-dialog";
 import { Button } from "#/components/ui/button";
+import { DialogPresence } from "#/components/ui/dialog";
 import { toast } from "#/components/ui/toaster";
 import { useServer } from "./route";
 
@@ -177,13 +178,15 @@ function ServerManage() {
 				pending={reinstall.isPending}
 				onConfirm={() => reinstall.mutateAsync({ path })}
 			/>
-			{confirming === "transfer" ? (
-				<TransferDialog
-					server={server}
-					onClose={() => setConfirming(null)}
-					onSubmit={(body) => transfer.mutateAsync({ path, body })}
-				/>
-			) : null}
+			<DialogPresence value={confirming === "transfer"}>
+				{() => (
+					<TransferDialog
+						server={server}
+						onClose={() => setConfirming(null)}
+						onSubmit={(body) => transfer.mutateAsync({ path, body })}
+					/>
+				)}
+			</DialogPresence>
 			<ConfirmDialog
 				open={confirming === "delete"}
 				onOpenChange={(open) => !open && setConfirming(null)}

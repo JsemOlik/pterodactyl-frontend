@@ -1,4 +1,5 @@
 import {
+	Check,
 	Cpu,
 	HardDrive,
 	MemoryStick,
@@ -8,15 +9,22 @@ import {
 	Skull,
 	Square,
 	Timer,
+	Wifi,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { MyServer } from "#/api/generated/types.gen";
 import { Button } from "#/components/ui/button";
-import { formatBytes, formatUptime } from "#/lib/units";
+import {
+	formatBytes,
+	formatUptime,
+	type UsageLevel,
+	usageLevel,
+} from "#/lib/units";
 import { cn } from "#/lib/utils";
 import type { PowerState } from "#/lib/wings-socket";
 import { useServerSocket } from "./socket";
+import { addressOf } from "./use-server";
 
 /** Whether the signed-in user holds a permission on this server. */
 export function can(server: Pick<MyServer, "permissions">, permission: string) {
@@ -119,80 +127,144 @@ export function PowerButtons({ server }: { server: MyServer }) {
 	);
 }
 
-/** CPU, memory, disk, network and uptime, live from Wings. */
+const MIB = 1024 * 1024;
+
+/** The address, then uptime, CPU, memory, disk and network, live from Wings. Stretches to the height of what sits beside it. */
 export function StatCards({ server }: { server: MyServer }) {
 	const { t } = useTranslation();
 	const { stats, state } = useServerSocket();
 	const offline = state === "offline" || state === null;
+	const live = offline ? null : stats;
 	const unlimited = t("server.stats.unlimited");
-	const mib = (value: number) =>
-		value > 0 ? formatBytes(value * 1024 * 1024) : null;
+	const { cpu, memory, disk } = server.limits;
+	const mib = (value: number) => (value > 0 ? formatBytes(value * MIB) : null);
+	const address = addressOf(server);
 
 	return (
-		<div className="grid content-start gap-2 sm:grid-cols-2 lg:grid-cols-1">
+		<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-6">
+			<AddressStat address={address} />
 			<Stat
 				icon={<Timer />}
 				label={t("server.stats.uptime")}
-				value={
-					offline || !stats
-						? t("server.state.offline")
-						: formatUptime(stats.uptime)
-				}
+				value={live ? formatUptime(live.uptime) : t("server.state.offline")}
 			/>
 			<Stat
 				icon={<Cpu />}
 				label={t("server.stats.cpu")}
-				value={offline || !stats ? "—" : `${stats.cpu_absolute.toFixed(1)}%`}
-				limit={server.limits.cpu > 0 ? `${server.limits.cpu}%` : unlimited}
+				value={live ? `${live.cpu_absolute.toFixed(1)}%` : "—"}
+				limit={cpu > 0 ? `${cpu}%` : unlimited}
+				level={live ? usageLevel(live.cpu_absolute, cpu) : "normal"}
 			/>
 			<Stat
 				icon={<MemoryStick />}
 				label={t("server.stats.memory")}
-				value={offline || !stats ? "—" : formatBytes(stats.memory_bytes)}
-				limit={mib(server.limits.memory) ?? unlimited}
+				value={live ? formatBytes(live.memory_bytes) : "—"}
+				limit={mib(memory) ?? unlimited}
+				level={live ? usageLevel(live.memory_bytes, memory * MIB) : "normal"}
 			/>
 			<Stat
 				icon={<HardDrive />}
 				label={t("server.stats.disk")}
 				value={stats ? formatBytes(stats.disk_bytes) : "—"}
-				limit={mib(server.limits.disk) ?? unlimited}
+				limit={mib(disk) ?? unlimited}
+				level={stats ? usageLevel(stats.disk_bytes, disk * MIB) : "normal"}
 			/>
 			<Stat
 				icon={<Network />}
 				label={t("server.stats.network")}
 				value={
-					offline || !stats
-						? "—"
-						: `↓ ${formatBytes(stats.network.rx_bytes)}  ↑ ${formatBytes(stats.network.tx_bytes)}`
+					live
+						? `↓ ${formatBytes(live.network.rx_bytes)}  ↑ ${formatBytes(live.network.tx_bytes)}`
+						: "—"
 				}
 			/>
 		</div>
 	);
 }
 
+const levelTile: Record<UsageLevel | "copied", string> = {
+	normal: "bg-surface-sunken text-fg-muted",
+	copied: "bg-success text-white",
+	high: "bg-warning text-gray-950",
+	critical: "bg-danger text-white",
+};
+
 function Stat({
 	icon,
 	label,
 	value,
 	limit,
+	level = "normal",
+	onClick,
+	title,
 }: {
 	icon: ReactNode;
 	label: string;
 	value: string;
 	limit?: string;
+	level?: UsageLevel | "copied";
+	/** Makes the whole card a button. */
+	onClick?: () => void;
+	title?: string;
 }) {
+	const Card = onClick ? "button" : "div";
 	return (
-		<div className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5">
-			<span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-surface-sunken text-fg-subtle [&_svg]:size-4">
+		<Card
+			type={onClick ? "button" : undefined}
+			onClick={onClick}
+			title={title}
+			className={cn(
+				"flex items-center gap-4 rounded-xl border border-border bg-surface px-4 py-3.5 text-left",
+				onClick &&
+					"cursor-pointer transition-[background-color,scale] duration-150 ease-(--ease-snappy) hover:bg-hover active:scale-[0.98]",
+			)}
+		>
+			<span
+				className={cn(
+					"flex size-12 shrink-0 items-center justify-center rounded-lg transition-colors duration-300 [&_svg]:size-6",
+					levelTile[level],
+				)}
+			>
 				{icon}
 			</span>
-			<div className="min-w-0">
-				<p className="text-xs leading-tight text-fg-muted">{label}</p>
-				<p className="truncate font-mono text-sm text-fg tabular-nums">
+			<div className="min-w-0 flex-1">
+				<p className="text-sm text-fg-muted">{label}</p>
+				<p className="truncate font-mono text-lg font-medium text-fg tabular-nums">
 					{value}
-					{limit ? <span className="text-fg-subtle"> / {limit}</span> : null}
+					{limit ? (
+						<span className="text-sm font-normal text-fg-subtle">
+							{" "}
+							/ {limit}
+						</span>
+					) : null}
 				</p>
 			</div>
-		</div>
+		</Card>
+	);
+}
+
+/** The server's address; clicking anywhere on the card copies it. */
+function AddressStat({ address }: { address: string }) {
+	const { t } = useTranslation();
+	const [copied, setCopied] = useState(false);
+
+	useEffect(() => {
+		if (!copied) return;
+		const timer = setTimeout(() => setCopied(false), 1500);
+		return () => clearTimeout(timer);
+	}, [copied]);
+
+	return (
+		<Stat
+			icon={copied ? <Check /> : <Wifi />}
+			label={copied ? t("common.copied") : t("server.stats.address")}
+			value={address}
+			level={copied ? "copied" : "normal"}
+			title={t("server.stats.copyAddress")}
+			onClick={async () => {
+				await navigator.clipboard.writeText(address);
+				setCopied(true);
+			}}
+		/>
 	);
 }

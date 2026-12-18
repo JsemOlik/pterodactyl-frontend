@@ -32,6 +32,7 @@ import { useMyServer, useMyServerKey } from "#/components/server/use-server";
 import { EmptyState } from "#/components/shell/page";
 import { Badge } from "#/components/ui/badge";
 import { Button } from "#/components/ui/button";
+import { DialogPresence } from "#/components/ui/dialog";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -188,24 +189,28 @@ function BackupsPage() {
 				</ul>
 			)}
 
-			{dialog?.kind === "create" ? (
-				<CreateBackupDialog
-					onClose={() => setDialog(null)}
-					onSubmit={(body) => create.mutateAsync({ path, body })}
-				/>
-			) : null}
-			{dialog?.kind === "restore" ? (
-				<RestoreBackupDialog
-					backup={dialog.backup}
-					onClose={() => setDialog(null)}
-					onRestore={(truncate) =>
-						restore.mutateAsync({
-							path: { ...path, backup: dialog.backup.uuid },
-							body: { truncate },
-						})
-					}
-				/>
-			) : null}
+			<DialogPresence value={dialog?.kind === "create" ? dialog : null}>
+				{() => (
+					<CreateBackupDialog
+						onClose={() => setDialog(null)}
+						onSubmit={(body) => create.mutateAsync({ path, body })}
+					/>
+				)}
+			</DialogPresence>
+			<DialogPresence value={dialog?.kind === "restore" ? dialog : null}>
+				{(dialog) => (
+					<RestoreBackupDialog
+						backup={dialog.backup}
+						onClose={() => setDialog(null)}
+						onRestore={(truncate) =>
+							restore.mutateAsync({
+								path: { ...path, backup: dialog.backup.uuid },
+								body: { truncate },
+							})
+						}
+					/>
+				)}
+			</DialogPresence>
 			<ConfirmDialog
 				open={dialog?.kind === "delete"}
 				onOpenChange={(open) => !open && setDialog(null)}

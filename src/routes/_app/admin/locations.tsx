@@ -34,6 +34,7 @@ import {
 	DialogContent,
 	DialogFooter,
 	DialogHeader,
+	DialogPresence,
 	DialogTitle,
 } from "#/components/ui/dialog";
 import { Input } from "#/components/ui/input";
@@ -187,12 +188,14 @@ function LocationsPage() {
 				</>
 			)}
 
-			{editing ? (
-				<LocationDialog
-					location={editing === "new" ? null : editing}
-					onClose={() => setEditing(null)}
-				/>
-			) : null}
+			<DialogPresence value={editing}>
+				{(editing) => (
+					<LocationDialog
+						location={editing === "new" ? null : editing}
+						onClose={() => setEditing(null)}
+					/>
+				)}
+			</DialogPresence>
 			<ConfirmDialog
 				open={deleting !== null}
 				onOpenChange={(open) => !open && setDeleting(null)}

@@ -26,6 +26,7 @@ import { can } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
 import { EmptyState } from "#/components/shell/page";
 import { Button } from "#/components/ui/button";
+import { DialogPresence } from "#/components/ui/dialog";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -159,18 +160,22 @@ function DatabasesPage() {
 				</ul>
 			)}
 
-			{dialog?.kind === "create" ? (
-				<CreateDatabaseDialog
-					onClose={() => setDialog(null)}
-					onSubmit={(body) => create.mutateAsync({ path, body })}
-				/>
-			) : null}
-			{details ? (
-				<DatabaseDetailsDialog
-					database={details}
-					onClose={() => setDialog(null)}
-				/>
-			) : null}
+			<DialogPresence value={dialog?.kind === "create" ? dialog : null}>
+				{() => (
+					<CreateDatabaseDialog
+						onClose={() => setDialog(null)}
+						onSubmit={(body) => create.mutateAsync({ path, body })}
+					/>
+				)}
+			</DialogPresence>
+			<DialogPresence value={details}>
+				{(details) => (
+					<DatabaseDetailsDialog
+						database={details}
+						onClose={() => setDialog(null)}
+					/>
+				)}
+			</DialogPresence>
 			<ConfirmDialog
 				open={dialog?.kind === "rotate"}
 				// A rotation opens the details with the new password, which this mustn't close.

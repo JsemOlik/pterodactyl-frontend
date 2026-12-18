@@ -39,6 +39,7 @@ import {
 	DialogDescription,
 	DialogFooter,
 	DialogHeader,
+	DialogPresence,
 	DialogTitle,
 } from "#/components/ui/dialog";
 import { Input } from "#/components/ui/input";
@@ -183,9 +184,11 @@ function RolesPage() {
 				</Card>
 			)}
 
-			{editing !== undefined ? (
-				<RoleDialog role={editing} onClose={() => setEditing(undefined)} />
-			) : null}
+			<DialogPresence value={editing === undefined ? null : { role: editing }}>
+				{({ role }) => (
+					<RoleDialog role={role} onClose={() => setEditing(undefined)} />
+				)}
+			</DialogPresence>
 			<ConfirmDialog
 				open={deleting !== null}
 				onOpenChange={(open) => !open && setDeleting(null)}

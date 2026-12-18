@@ -9,6 +9,7 @@ import {
 	DialogContent,
 	DialogDescription,
 	DialogHeader,
+	DialogPresence,
 	DialogTitle,
 } from "#/components/ui/dialog";
 import { Skeleton } from "#/components/ui/skeleton";
@@ -67,19 +68,21 @@ export function PickOne({
 				</span>
 				<ChevronsUpDown className="text-fg-subtle" />
 			</Button>
-			{open ? (
-				<PickOneDialog
-					title={title}
-					description={description}
-					useList={useList}
-					selected={value?.id}
-					onPick={(item) => {
-						onChange(item);
-						setOpen(false);
-					}}
-					onClose={() => setOpen(false)}
-				/>
-			) : null}
+			<DialogPresence value={open}>
+				{() => (
+					<PickOneDialog
+						title={title}
+						description={description}
+						useList={useList}
+						selected={value?.id}
+						onPick={(item) => {
+							onChange(item);
+							setOpen(false);
+						}}
+						onClose={() => setOpen(false)}
+					/>
+				)}
+			</DialogPresence>
 		</>
 	);
 }

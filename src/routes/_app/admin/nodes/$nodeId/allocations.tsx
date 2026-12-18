@@ -37,6 +37,7 @@ import {
 	DialogDescription,
 	DialogFooter,
 	DialogHeader,
+	DialogPresence,
 	DialogTitle,
 } from "#/components/ui/dialog";
 import { Input } from "#/components/ui/input";
@@ -340,21 +341,25 @@ function NodeAllocations() {
 				</>
 			)}
 
-			{adding ? (
-				<AddAllocationsDialog
-					nodeId={node.id}
-					onClose={() => setAdding(false)}
-					onAdded={refresh}
-				/>
-			) : null}
-			{editing ? (
-				<EditAllocationDialog
-					nodeId={node.id}
-					allocation={editing}
-					onClose={() => setEditing(null)}
-					onSaved={refresh}
-				/>
-			) : null}
+			<DialogPresence value={adding}>
+				{() => (
+					<AddAllocationsDialog
+						nodeId={node.id}
+						onClose={() => setAdding(false)}
+						onAdded={refresh}
+					/>
+				)}
+			</DialogPresence>
+			<DialogPresence value={editing}>
+				{(editing) => (
+					<EditAllocationDialog
+						nodeId={node.id}
+						allocation={editing}
+						onClose={() => setEditing(null)}
+						onSaved={refresh}
+					/>
+				)}
+			</DialogPresence>
 			<ConfirmDialog
 				open={deleting !== null}
 				onOpenChange={(open) => !open && setDeleting(null)}

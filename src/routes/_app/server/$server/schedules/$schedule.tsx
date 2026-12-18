@@ -44,6 +44,7 @@ import { useMyServer } from "#/components/server/use-server";
 import { EmptyState } from "#/components/shell/page";
 import { Badge } from "#/components/ui/badge";
 import { Button } from "#/components/ui/button";
+import { DialogPresence } from "#/components/ui/dialog";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -259,40 +260,50 @@ function SchedulePage() {
 				</ol>
 			)}
 
-			{dialog?.kind === "edit" ? (
-				<ScheduleDialog
-					schedule={schedule}
-					onClose={() => setDialog(null)}
-					onSubmit={async (body) => {
-						await show(await update.mutateAsync({ path, body }));
-						toast.success(t("server.schedules.saved"));
-					}}
-				/>
-			) : null}
-			{dialog?.kind === "add-task" || dialog?.kind === "edit-task" ? (
-				<TaskDialog
-					server={server}
-					task={dialog.kind === "edit-task" ? dialog.task : undefined}
-					first={
-						dialog.kind === "edit-task"
-							? dialog.task.sequence_id === 1
-							: tasks.length === 0
-					}
-					onClose={() => setDialog(null)}
-					onSubmit={async (body) => {
-						if (dialog.kind === "edit-task") {
-							await show(
-								await updateTask.mutateAsync({
-									path: { ...path, task: dialog.task.id },
-									body,
-								}),
-							);
-						} else {
-							await show(await addTask.mutateAsync({ path, body }));
+			<DialogPresence value={dialog?.kind === "edit" ? dialog : null}>
+				{() => (
+					<ScheduleDialog
+						schedule={schedule}
+						onClose={() => setDialog(null)}
+						onSubmit={async (body) => {
+							await show(await update.mutateAsync({ path, body }));
+							toast.success(t("server.schedules.saved"));
+						}}
+					/>
+				)}
+			</DialogPresence>
+			<DialogPresence
+				value={
+					dialog?.kind === "add-task" || dialog?.kind === "edit-task"
+						? dialog
+						: null
+				}
+			>
+				{(dialog) => (
+					<TaskDialog
+						server={server}
+						task={dialog.kind === "edit-task" ? dialog.task : undefined}
+						first={
+							dialog.kind === "edit-task"
+								? dialog.task.sequence_id === 1
+								: tasks.length === 0
 						}
-					}}
-				/>
-			) : null}
+						onClose={() => setDialog(null)}
+						onSubmit={async (body) => {
+							if (dialog.kind === "edit-task") {
+								await show(
+									await updateTask.mutateAsync({
+										path: { ...path, task: dialog.task.id },
+										body,
+									}),
+								);
+							} else {
+								await show(await addTask.mutateAsync({ path, body }));
+							}
+						}}
+					/>
+				)}
+			</DialogPresence>
 			<ConfirmDialog
 				open={dialog?.kind === "delete"}
 				onOpenChange={(open) => !open && setDialog(null)}
