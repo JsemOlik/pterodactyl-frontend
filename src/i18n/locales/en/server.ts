@@ -1,7 +1,24 @@
 /** A single server's pages, as its owner (or a subuser) sees them. */
 export const server = {
 	back: "Servers",
+	connection: {
+		title: "{{engine}} connection",
+		host: "Host",
+		port: "Port",
+		database: "Database",
+		uri: "Connection URI",
+		loading: "Loading connection details…",
+		error: "Couldn’t load the connection details. Try again.",
+		offline: "Stop the server to change the password.",
+		confirm:
+			"Generate a new password? Update your clients before starting the server again.",
+		changed: "Password changed. It takes effect on the next start.",
+		unavailable: "This egg does not provide managed connection details.",
+		restricted:
+			"Only the owner and server administrators can view credentials.",
+	},
 	tabs: {
+		overview: "Overview",
 		console: "Console",
 		files: "Files",
 		users: "Users",

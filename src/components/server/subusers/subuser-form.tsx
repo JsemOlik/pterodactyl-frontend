@@ -12,11 +12,11 @@ import { Card } from "#/components/ui/card";
 import { Checkbox } from "#/components/ui/checkbox";
 import { Input } from "#/components/ui/input";
 import {
+	availableGroups,
 	canGrant,
 	editable,
 	type GrantablePermission,
 	type PermissionGroup,
-	permissionGroups,
 	toggleGroup,
 } from "./permissions";
 
@@ -46,6 +46,8 @@ export function SubuserForm({
 	const [pending, setPending] = useState(false);
 	const errors = useServerErrors();
 	const readOnly = !onSubmit;
+	const groups = availableGroups(server);
+	const allPermissions = groups.flatMap((group) => group.permissions);
 	const grantable = (permission: Permission) =>
 		!readOnly && canGrant(server, permission, initial.permissions);
 	const permissionsError =
@@ -149,7 +151,7 @@ export function SubuserForm({
 					</p>
 				) : null}
 				<div className="grid gap-3 lg:grid-cols-2">
-					{permissionGroups.map((group) => (
+					{groups.map((group) => (
 						<GroupCard
 							key={group.key}
 							group={group}
@@ -181,17 +183,16 @@ export function SubuserForm({
 	);
 }
 
-const allPermissions: Permission[] = permissionGroups.flatMap((group) => [
-	...group.permissions,
-]);
-
 function GroupCard({
 	group,
 	selected,
 	grantable,
 	onChange,
 }: {
-	group: PermissionGroup;
+	group: {
+		key: PermissionGroup["key"];
+		permissions: readonly GrantablePermission[];
+	};
 	selected: Permission[];
 	grantable: (permission: Permission) => boolean;
 	onChange: (next: Permission[]) => void;

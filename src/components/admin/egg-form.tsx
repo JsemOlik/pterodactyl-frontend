@@ -20,10 +20,13 @@ import {
 import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
 import { Textarea } from "#/components/ui/textarea";
-import { gameIcons } from "#/lib/game-icons";
+import { kindOptions } from "#/kinds";
+import { defaultEggIcon } from "#/kinds/engines";
+import { eggIconClass, eggIcons } from "#/lib/egg-icons";
 import { cn } from "#/lib/utils";
 
 export const blankEgg: EggInput = {
+	kind: "game",
 	name: "",
 	author: "",
 	description: null,
@@ -48,6 +51,7 @@ export const blankEgg: EggInput = {
 /** The full settings of an egg, as its update endpoint takes them. */
 export function eggInput(egg: EggResource): EggInput {
 	return {
+		kind: egg.kind,
 		name: egg.name,
 		author: egg.author,
 		description: egg.description ?? null,
@@ -216,7 +220,29 @@ export function EggForm({
 							onChange={(e) => set("description", e.target.value || null)}
 						/>
 					</FormField>
+					<FormField
+						label={t("admin.eggForm.kind")}
+						htmlFor="kind"
+						error={errors.message("kind")}
+					>
+						<select
+							id="kind"
+							className="h-8 rounded-md border border-border-strong bg-surface px-2 text-sm text-fg"
+							value={input.kind ?? "game"}
+							onChange={(e) => {
+								const kind = kindOptions.find((k) => k === e.target.value);
+								if (kind) set("kind", kind);
+							}}
+						>
+							{kindOptions.map((kind) => (
+								<option key={kind} value={kind}>
+									{t(`admin.eggForm.${kind}`)}
+								</option>
+							))}
+						</select>
+					</FormField>
 					<IconPicker
+						fallback={defaultEggIcon(input.kind, lines(features))}
 						value={input.icon ?? null}
 						onChange={(icon) => set("icon", icon)}
 						error={errors.message("icon")}
@@ -518,22 +544,31 @@ export function EggForm({
 	);
 }
 
-/** Picks the built-in game icon shown for this egg's servers that have none of their own. */
+/** Picks the built-in egg icon shown for this egg's servers that have none of their own. */
 function IconPicker({
+	fallback,
 	value,
 	onChange,
 	error,
 }: {
+	fallback: EggIcon | null;
 	value: EggIcon | null;
 	onChange: (icon: EggIcon | null) => void;
 	error?: string;
 }) {
 	const { t } = useTranslation();
+	const preview = fallback ? eggIcons[fallback] : null;
 	const choices: { icon: EggIcon | null; label: string; src: string | null }[] =
 		[
-			{ icon: null, label: t("admin.eggForm.noIcon"), src: null },
+			{
+				icon: null,
+				label: preview
+					? t("admin.eggForm.defaultLogo", { name: preview.label })
+					: t("admin.eggForm.noIcon"),
+				src: preview?.src ?? null,
+			},
 			...(
-				Object.entries(gameIcons) as [EggIcon, { src: string; label: string }][]
+				Object.entries(eggIcons) as [EggIcon, { src: string; label: string }][]
 			).map(([icon, { src, label }]) => ({ icon, label, src })),
 		];
 	return (
@@ -552,6 +587,7 @@ function IconPicker({
 						className={cn(
 							"flex size-12 cursor-pointer items-center justify-center rounded-lg border-2 border-transparent p-1 transition-colors hover:bg-hover",
 							"has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:ring-2 has-focus-visible:ring-ring",
+							icon === null && preview && "w-auto gap-2 pr-3",
 						)}
 					>
 						<input
@@ -567,11 +603,19 @@ function IconPicker({
 								src={src}
 								alt=""
 								draggable={false}
-								className="size-full rounded-md object-cover"
+								className={cn(
+									"size-9 rounded-md object-cover",
+									eggIconClass(icon ?? fallback),
+								)}
 							/>
 						) : (
 							<Ban className="size-5 text-fg-subtle" aria-hidden />
 						)}
+						{icon === null && preview ? (
+							<span className="text-xs font-medium text-fg">
+								{t("admin.eggForm.defaultLabel")}
+							</span>
+						) : null}
 					</label>
 				))}
 			</div>

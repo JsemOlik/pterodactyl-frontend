@@ -150,6 +150,8 @@ export type BrandingResource = {
     logo_url?: string | null;
 };
 
+export type Capability = 'console' | 'files' | 'sftp' | 'players' | 'startup' | 'databases' | 'users' | 'backups' | 'schedules' | 'network' | 'activity' | 'settings' | 'connection_info';
+
 export type Catalog = {
     data: Array<CatalogEgg>;
 };
@@ -205,6 +207,13 @@ export type ChmodFiles = {
 
 export type CommandInput = {
     command: string;
+};
+
+export type Connection = {
+    database: string;
+    host: string;
+    port: number;
+    username: string;
 };
 
 export type CopyFile = {
@@ -271,6 +280,8 @@ export type DatabaseAddress = {
     address: string;
     port: number;
 };
+
+export type DatabaseEngine = 'postgresql';
 
 /**
  * A database host with its databases.
@@ -374,9 +385,9 @@ export type DockerImage = {
 };
 
 /**
- * One of the game icons the panel ships, shown for an egg's servers that have no icon of their own.
+ * One of the icons the panel ships, shown for an egg's servers that have no icon of their own.
  */
-export type EggIcon = 'minecraft' | 'cs2' | 'rust' | 'ark' | 'gmod' | 'insurgency' | 'tf2' | 'teamspeak' | 'mumble';
+export type EggIcon = 'minecraft' | 'cs2' | 'rust' | 'ark' | 'gmod' | 'insurgency' | 'tf2' | 'teamspeak' | 'mumble' | 'postgresql' | 'mariadb' | 'redis';
 
 /**
  * An egg's settings. Creating and updating take the full set; variables are managed on their own.
@@ -411,6 +422,7 @@ export type EggInput = {
     file_denylist?: Array<string>;
     force_outgoing_ip: boolean;
     icon?: EggIcon | null;
+    kind?: EggKind | null;
     name: string;
     script_container: string;
     script_entry: string;
@@ -424,7 +436,7 @@ export type EggInput = {
 /**
  * What an egg runs.
  */
-export type EggKind = 'game';
+export type EggKind = 'game' | 'database';
 
 /**
  * Everything about an egg.
@@ -788,12 +800,14 @@ export type MountedOn = {
  */
 export type MyServer = {
     allocation: PrimaryAllocation;
+    capabilities: Array<Capability>;
     description: string;
     /**
      * The egg's features, like `eula` or `java_version`, which turn on helpers in the console.
      */
     egg_features: Array<string>;
     egg_icon?: EggIcon | null;
+    engine?: DatabaseEngine | null;
     feature_limits: FeatureLimits;
     /**
      * Where to load the server's icon from, if it has one. The URL changes whenever the icon does.
@@ -806,6 +820,7 @@ export type MyServer = {
      * Moving to another node. Only root admins can use it meanwhile, to watch.
      */
     is_transferring: boolean;
+    kind: EggKind;
     limits: Limits;
     name: string;
     node: string;
@@ -1104,12 +1119,14 @@ export type PageMyServer = {
     current_page: number;
     data: Array<{
         allocation: PrimaryAllocation;
+        capabilities: Array<Capability>;
         description: string;
         /**
          * The egg's features, like `eula` or `java_version`, which turn on helpers in the console.
          */
         egg_features: Array<string>;
         egg_icon?: EggIcon | null;
+        engine?: DatabaseEngine | null;
         feature_limits: FeatureLimits;
         /**
          * Where to load the server's icon from, if it has one. The URL changes whenever the icon does.
@@ -1122,6 +1139,7 @@ export type PageMyServer = {
          * Moving to another node. Only root admins can use it meanwhile, to watch.
          */
         is_transferring: boolean;
+        kind: EggKind;
         limits: Limits;
         name: string;
         node: string;
@@ -1305,6 +1323,10 @@ export type PasskeyResource = {
     id: number;
     last_used_at?: string | null;
     name: string;
+};
+
+export type Password = {
+    password: string;
 };
 
 export type Permission = 'websocket.connect' | 'control.console' | 'control.start' | 'control.stop' | 'control.restart' | 'user.create' | 'user.read' | 'user.update' | 'user.delete' | 'file.create' | 'file.read' | 'file.read-content' | 'file.update' | 'file.delete' | 'file.archive' | 'file.sftp' | 'backup.create' | 'backup.read' | 'backup.delete' | 'backup.download' | 'backup.restore' | 'allocation.read' | 'allocation.create' | 'allocation.update' | 'allocation.delete' | 'startup.read' | 'startup.update' | 'startup.docker-image' | 'database.create' | 'database.read' | 'database.update' | 'database.delete' | 'database.view_password' | 'schedule.create' | 'schedule.read' | 'schedule.update' | 'schedule.delete' | 'settings.rename' | 'settings.reinstall' | 'activity.read';
@@ -5046,6 +5068,79 @@ export type SendMyServerCommandResponses = {
 };
 
 export type SendMyServerCommandResponse = SendMyServerCommandResponses[keyof SendMyServerCommandResponses];
+
+export type GetMyServerConnectionData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/connection';
+};
+
+export type GetMyServerConnectionErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type GetMyServerConnectionResponses = {
+    200: Connection;
+};
+
+export type GetMyServerConnectionResponse = GetMyServerConnectionResponses[keyof GetMyServerConnectionResponses];
+
+export type RevealMyServerPasswordData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/connection/password';
+};
+
+export type RevealMyServerPasswordErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type RevealMyServerPasswordResponses = {
+    200: Password;
+};
+
+export type RevealMyServerPasswordResponse = RevealMyServerPasswordResponses[keyof RevealMyServerPasswordResponses];
+
+export type RotateMyServerPasswordData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/connection/password';
+};
+
+export type RotateMyServerPasswordErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type RotateMyServerPasswordResponses = {
+    200: Password;
+};
+
+export type RotateMyServerPasswordResponse = RotateMyServerPasswordResponses[keyof RotateMyServerPasswordResponses];
 
 export type ListMyServerDatabasesData = {
     body?: never;

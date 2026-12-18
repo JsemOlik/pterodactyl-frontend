@@ -46,7 +46,9 @@ function SettingsPage() {
 					<IconForm server={server} />
 				</>
 			) : null}
-			<Sftp server={server} />
+			{server.capabilities.includes("sftp") && can(server, "file.sftp") ? (
+				<Sftp server={server} />
+			) : null}
 			{can(server, "settings.reinstall") ? <Reinstall server={server} /> : null}
 		</div>
 	);
