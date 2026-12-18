@@ -161,13 +161,14 @@ export type Catalog = {
  */
 export type CatalogEgg = {
     /**
-     * `games`, `applications` or `generic`, or empty.
+     * `managed`, `games`, `applications` or `generic`, or empty.
      */
     category: string;
     /**
      * Empty when the catalog has none.
      */
     description: string;
+    icon?: EggIcon | null;
     /**
      * Pass this to the import endpoint.
      */
@@ -176,7 +177,7 @@ export type CatalogEgg = {
     /**
      * The egg's page on eggs.pterodactyl.io.
      */
-    source_url: string;
+    source_url?: string | null;
 };
 
 export type Checkpoint = {
@@ -2920,6 +2921,19 @@ export type ImportCatalogEggResponses = {
 };
 
 export type ImportCatalogEggResponse = ImportCatalogEggResponses[keyof ImportCatalogEggResponses];
+
+export type ListManagedEggsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/eggs/catalog/managed';
+};
+
+export type ListManagedEggsResponses = {
+    200: Catalog;
+};
+
+export type ListManagedEggsResponse = ListManagedEggsResponses[keyof ListManagedEggsResponses];
 
 export type RefreshEggCatalogData = {
     body?: never;

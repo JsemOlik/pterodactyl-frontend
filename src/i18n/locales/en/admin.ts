@@ -239,12 +239,13 @@ export const admin = {
 	catalog: {
 		title: "Egg catalog",
 		description:
-			"Eggs maintained by the Pterodactyl community at eggs.pterodactyl.io. Importing one adds it to this panel; you can change it afterwards.",
+			"Managed eggs come with the panel and include built-in credential management. Community eggs come from eggs.pterodactyl.io.",
 		browse: "Browse catalog",
 		refresh: "Refresh",
 		allCategories: "All categories",
 		category: "Category",
 		categories: {
+			managed: "Managed",
 			games: "Games",
 			applications: "Applications",
 			generic: "Generic",
@@ -257,7 +258,8 @@ export const admin = {
 		view: "View {{name}} on eggs.pterodactyl.io",
 		noResults: "No catalog eggs match these filters.",
 		count: "Showing {{shown}} of {{total}} eggs.",
-		errorTitle: "The catalog couldn't be loaded",
+		managedError: "Couldn’t load the managed eggs.",
+		communityError: "Couldn’t load the community catalog.",
 		retry: "Try again",
 	},
 	egg: {

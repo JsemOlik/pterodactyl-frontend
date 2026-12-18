@@ -71,3 +71,19 @@ describe("catalogCategories", () => {
 		]);
 	});
 });
+
+it("puts bundled eggs first and keeps them searchable and filterable", () => {
+	const managed = {
+		...egg("managed:postgres-17", "Managed PostgreSQL 17", "managed"),
+		source_url: null,
+	};
+	const catalog = [
+		...eggs,
+		egg("postgres", "Community PostgreSQL", "applications"),
+		managed,
+	];
+	expect(filterCatalog(catalog, undefined, undefined)[0]).toBe(managed);
+	expect(filterCatalog(catalog, "postgres", undefined)[0]).toBe(managed);
+	expect(filterCatalog(catalog, undefined, "managed")).toEqual([managed]);
+	expect(filterCatalog(catalog, "rust", undefined)).not.toContain(managed);
+});
