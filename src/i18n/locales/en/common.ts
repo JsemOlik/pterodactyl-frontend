@@ -20,6 +20,7 @@ export const common = {
 		admin: "Admin",
 		adminOverview: "Overview",
 		adminLocations: "Locations",
+		adminUsers: "Users",
 		adminServers: "Servers",
 		adminNodes: "Nodes",
 		adminEggs: "Eggs",

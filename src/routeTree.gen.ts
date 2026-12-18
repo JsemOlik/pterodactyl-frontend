@@ -42,6 +42,9 @@ import { Route as AppAdminNodesNewRouteImport } from './routes/_app/admin/nodes/
 import { Route as AppAdminServersIndexRouteImport } from './routes/_app/admin/servers/index'
 import { Route as AppAdminServersServerIdRouteRouteImport } from './routes/_app/admin/servers/$serverId/route'
 import { Route as AppAdminServersNewRouteImport } from './routes/_app/admin/servers/new'
+import { Route as AppAdminUsersIndexRouteImport } from './routes/_app/admin/users/index'
+import { Route as AppAdminUsersUserIdRouteImport } from './routes/_app/admin/users/$userId'
+import { Route as AppAdminUsersNewRouteImport } from './routes/_app/admin/users/new'
 import { Route as AppServerServerIndexRouteImport } from './routes/_app/server/$server/index'
 import { Route as AppServerServerActivityRouteImport } from './routes/_app/server/$server/activity'
 import { Route as AppServerServerBackupsRouteImport } from './routes/_app/server/$server/backups'
@@ -237,6 +240,21 @@ const AppAdminServersNewRoute = AppAdminServersNewRouteImport.update({
   path: '/servers/new',
   getParentRoute: () => AppAdminRouteRoute,
 } as any)
+const AppAdminUsersIndexRoute = AppAdminUsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => AppAdminRouteRoute,
+} as any)
+const AppAdminUsersUserIdRoute = AppAdminUsersUserIdRouteImport.update({
+  id: '/users/$userId',
+  path: '/users/$userId',
+  getParentRoute: () => AppAdminRouteRoute,
+} as any)
+const AppAdminUsersNewRoute = AppAdminUsersNewRouteImport.update({
+  id: '/users/new',
+  path: '/users/new',
+  getParentRoute: () => AppAdminRouteRoute,
+} as any)
 const AppServerServerIndexRoute = AppServerServerIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -411,6 +429,8 @@ export interface FileRoutesByFullPath {
   '/admin/mounts/new': typeof AppAdminMountsNewRoute
   '/admin/nodes/new': typeof AppAdminNodesNewRoute
   '/admin/servers/new': typeof AppAdminServersNewRoute
+  '/admin/users/$userId': typeof AppAdminUsersUserIdRoute
+  '/admin/users/new': typeof AppAdminUsersNewRoute
   '/server/$server/activity': typeof AppServerServerActivityRoute
   '/server/$server/backups': typeof AppServerServerBackupsRoute
   '/server/$server/databases': typeof AppServerServerDatabasesRoute
@@ -423,6 +443,7 @@ export interface FileRoutesByFullPath {
   '/admin/mounts/': typeof AppAdminMountsIndexRoute
   '/admin/nodes/': typeof AppAdminNodesIndexRoute
   '/admin/servers/': typeof AppAdminServersIndexRoute
+  '/admin/users/': typeof AppAdminUsersIndexRoute
   '/server/$server/': typeof AppServerServerIndexRoute
   '/admin/eggs/$eggId/script': typeof AppAdminEggsEggIdScriptRoute
   '/admin/eggs/$eggId/variables': typeof AppAdminEggsEggIdVariablesRoute
@@ -465,6 +486,8 @@ export interface FileRoutesByTo {
   '/admin/mounts/new': typeof AppAdminMountsNewRoute
   '/admin/nodes/new': typeof AppAdminNodesNewRoute
   '/admin/servers/new': typeof AppAdminServersNewRoute
+  '/admin/users/$userId': typeof AppAdminUsersUserIdRoute
+  '/admin/users/new': typeof AppAdminUsersNewRoute
   '/server/$server/activity': typeof AppServerServerActivityRoute
   '/server/$server/backups': typeof AppServerServerBackupsRoute
   '/server/$server/databases': typeof AppServerServerDatabasesRoute
@@ -477,6 +500,7 @@ export interface FileRoutesByTo {
   '/admin/mounts': typeof AppAdminMountsIndexRoute
   '/admin/nodes': typeof AppAdminNodesIndexRoute
   '/admin/servers': typeof AppAdminServersIndexRoute
+  '/admin/users': typeof AppAdminUsersIndexRoute
   '/server/$server': typeof AppServerServerIndexRoute
   '/admin/eggs/$eggId/script': typeof AppAdminEggsEggIdScriptRoute
   '/admin/eggs/$eggId/variables': typeof AppAdminEggsEggIdVariablesRoute
@@ -527,6 +551,8 @@ export interface FileRoutesById {
   '/_app/admin/mounts/new': typeof AppAdminMountsNewRoute
   '/_app/admin/nodes/new': typeof AppAdminNodesNewRoute
   '/_app/admin/servers/new': typeof AppAdminServersNewRoute
+  '/_app/admin/users/$userId': typeof AppAdminUsersUserIdRoute
+  '/_app/admin/users/new': typeof AppAdminUsersNewRoute
   '/_app/server/$server/activity': typeof AppServerServerActivityRoute
   '/_app/server/$server/backups': typeof AppServerServerBackupsRoute
   '/_app/server/$server/databases': typeof AppServerServerDatabasesRoute
@@ -539,6 +565,7 @@ export interface FileRoutesById {
   '/_app/admin/mounts/': typeof AppAdminMountsIndexRoute
   '/_app/admin/nodes/': typeof AppAdminNodesIndexRoute
   '/_app/admin/servers/': typeof AppAdminServersIndexRoute
+  '/_app/admin/users/': typeof AppAdminUsersIndexRoute
   '/_app/server/$server/': typeof AppServerServerIndexRoute
   '/_app/admin/eggs/$eggId/script': typeof AppAdminEggsEggIdScriptRoute
   '/_app/admin/eggs/$eggId/variables': typeof AppAdminEggsEggIdVariablesRoute
@@ -588,6 +615,8 @@ export interface FileRouteTypes {
     | '/admin/mounts/new'
     | '/admin/nodes/new'
     | '/admin/servers/new'
+    | '/admin/users/$userId'
+    | '/admin/users/new'
     | '/server/$server/activity'
     | '/server/$server/backups'
     | '/server/$server/databases'
@@ -600,6 +629,7 @@ export interface FileRouteTypes {
     | '/admin/mounts/'
     | '/admin/nodes/'
     | '/admin/servers/'
+    | '/admin/users/'
     | '/server/$server/'
     | '/admin/eggs/$eggId/script'
     | '/admin/eggs/$eggId/variables'
@@ -642,6 +672,8 @@ export interface FileRouteTypes {
     | '/admin/mounts/new'
     | '/admin/nodes/new'
     | '/admin/servers/new'
+    | '/admin/users/$userId'
+    | '/admin/users/new'
     | '/server/$server/activity'
     | '/server/$server/backups'
     | '/server/$server/databases'
@@ -654,6 +686,7 @@ export interface FileRouteTypes {
     | '/admin/mounts'
     | '/admin/nodes'
     | '/admin/servers'
+    | '/admin/users'
     | '/server/$server'
     | '/admin/eggs/$eggId/script'
     | '/admin/eggs/$eggId/variables'
@@ -703,6 +736,8 @@ export interface FileRouteTypes {
     | '/_app/admin/mounts/new'
     | '/_app/admin/nodes/new'
     | '/_app/admin/servers/new'
+    | '/_app/admin/users/$userId'
+    | '/_app/admin/users/new'
     | '/_app/server/$server/activity'
     | '/_app/server/$server/backups'
     | '/_app/server/$server/databases'
@@ -715,6 +750,7 @@ export interface FileRouteTypes {
     | '/_app/admin/mounts/'
     | '/_app/admin/nodes/'
     | '/_app/admin/servers/'
+    | '/_app/admin/users/'
     | '/_app/server/$server/'
     | '/_app/admin/eggs/$eggId/script'
     | '/_app/admin/eggs/$eggId/variables'
@@ -972,6 +1008,27 @@ declare module '@tanstack/react-router' {
       path: '/servers/new'
       fullPath: '/admin/servers/new'
       preLoaderRoute: typeof AppAdminServersNewRouteImport
+      parentRoute: typeof AppAdminRouteRoute
+    }
+    '/_app/admin/users/': {
+      id: '/_app/admin/users/'
+      path: '/users'
+      fullPath: '/admin/users/'
+      preLoaderRoute: typeof AppAdminUsersIndexRouteImport
+      parentRoute: typeof AppAdminRouteRoute
+    }
+    '/_app/admin/users/$userId': {
+      id: '/_app/admin/users/$userId'
+      path: '/users/$userId'
+      fullPath: '/admin/users/$userId'
+      preLoaderRoute: typeof AppAdminUsersUserIdRouteImport
+      parentRoute: typeof AppAdminRouteRoute
+    }
+    '/_app/admin/users/new': {
+      id: '/_app/admin/users/new'
+      path: '/users/new'
+      fullPath: '/admin/users/new'
+      preLoaderRoute: typeof AppAdminUsersNewRouteImport
       parentRoute: typeof AppAdminRouteRoute
     }
     '/_app/server/$server/': {
@@ -1235,11 +1292,14 @@ interface AppAdminRouteRouteChildren {
   AppAdminMountsNewRoute: typeof AppAdminMountsNewRoute
   AppAdminNodesNewRoute: typeof AppAdminNodesNewRoute
   AppAdminServersNewRoute: typeof AppAdminServersNewRoute
+  AppAdminUsersUserIdRoute: typeof AppAdminUsersUserIdRoute
+  AppAdminUsersNewRoute: typeof AppAdminUsersNewRoute
   AppAdminDatabaseHostsIndexRoute: typeof AppAdminDatabaseHostsIndexRoute
   AppAdminEggsIndexRoute: typeof AppAdminEggsIndexRoute
   AppAdminMountsIndexRoute: typeof AppAdminMountsIndexRoute
   AppAdminNodesIndexRoute: typeof AppAdminNodesIndexRoute
   AppAdminServersIndexRoute: typeof AppAdminServersIndexRoute
+  AppAdminUsersIndexRoute: typeof AppAdminUsersIndexRoute
 }
 
 const AppAdminRouteRouteChildren: AppAdminRouteRouteChildren = {
@@ -1260,11 +1320,14 @@ const AppAdminRouteRouteChildren: AppAdminRouteRouteChildren = {
   AppAdminMountsNewRoute: AppAdminMountsNewRoute,
   AppAdminNodesNewRoute: AppAdminNodesNewRoute,
   AppAdminServersNewRoute: AppAdminServersNewRoute,
+  AppAdminUsersUserIdRoute: AppAdminUsersUserIdRoute,
+  AppAdminUsersNewRoute: AppAdminUsersNewRoute,
   AppAdminDatabaseHostsIndexRoute: AppAdminDatabaseHostsIndexRoute,
   AppAdminEggsIndexRoute: AppAdminEggsIndexRoute,
   AppAdminMountsIndexRoute: AppAdminMountsIndexRoute,
   AppAdminNodesIndexRoute: AppAdminNodesIndexRoute,
   AppAdminServersIndexRoute: AppAdminServersIndexRoute,
+  AppAdminUsersIndexRoute: AppAdminUsersIndexRoute,
 }
 
 const AppAdminRouteRouteWithChildren = AppAdminRouteRoute._addFileChildren(

@@ -1764,6 +1764,18 @@ export type StoreSshKey = {
     public_key: string;
 };
 
+export type StoreUser = {
+    email: string;
+    external_id?: string | null;
+    name: string;
+    /**
+     * Leave out to email the user a link to choose their own.
+     */
+    password?: string | null;
+    root_admin?: boolean;
+    username: string;
+};
+
 export type Subuser = {
     created_at: string;
     email: string;
@@ -1981,6 +1993,18 @@ export type UpdateSubuser = {
     permissions: Array<Permission>;
 };
 
+export type UpdateUser = {
+    email: string;
+    external_id?: string | null;
+    name: string;
+    /**
+     * A new password, which signs the user out everywhere. Leave out to keep theirs.
+     */
+    password?: string | null;
+    root_admin: boolean;
+    username: string;
+};
+
 export type UpdateVariable = {
     /**
      * The variable's environment name, like `SERVER_JARFILE`.
@@ -2034,6 +2058,25 @@ export type Usage = {
      * Milliseconds since the server started.
      */
     uptime: number;
+};
+
+/**
+ * A user, with what an admin needs to edit or delete them.
+ */
+export type UserResource = UserSummary & {
+    /**
+     * An ID another system, like a billing panel, knows the user by.
+     */
+    external_id?: string | null;
+    /**
+     * Servers the user owns. They have to be deleted or given to someone else before the user can be deleted.
+     */
+    servers_count: number;
+    /**
+     * Servers the user was invited to as a subuser.
+     */
+    subuser_count: number;
+    updated_at: string;
 };
 
 /**
@@ -3861,6 +3904,104 @@ export type ListUsersResponses = {
 };
 
 export type ListUsersResponse = ListUsersResponses[keyof ListUsersResponses];
+
+export type CreateUserData = {
+    body: StoreUser;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/users';
+};
+
+export type CreateUserErrors = {
+    422: unknown;
+};
+
+export type CreateUserResponses = {
+    201: UserResource;
+};
+
+export type CreateUserResponse = CreateUserResponses[keyof CreateUserResponses];
+
+export type DeleteUserData = {
+    body?: never;
+    path: {
+        user: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/users/{user}';
+};
+
+export type DeleteUserErrors = {
+    404: unknown;
+    /**
+     * The user owns servers, or is the admin making the request
+     */
+    409: unknown;
+};
+
+export type DeleteUserResponses = {
+    204: void;
+};
+
+export type DeleteUserResponse = DeleteUserResponses[keyof DeleteUserResponses];
+
+export type GetUserData = {
+    body?: never;
+    path: {
+        user: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/users/{user}';
+};
+
+export type GetUserErrors = {
+    404: unknown;
+};
+
+export type GetUserResponses = {
+    200: UserResource;
+};
+
+export type GetUserResponse = GetUserResponses[keyof GetUserResponses];
+
+export type UpdateUserData = {
+    body: UpdateUser;
+    path: {
+        user: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/users/{user}';
+};
+
+export type UpdateUserErrors = {
+    404: unknown;
+    422: unknown;
+};
+
+export type UpdateUserResponses = {
+    200: UserResource;
+};
+
+export type UpdateUserResponse = UpdateUserResponses[keyof UpdateUserResponses];
+
+export type DisableUserTwoFactorData = {
+    body?: never;
+    path: {
+        user: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/users/{user}/two-factor';
+};
+
+export type DisableUserTwoFactorErrors = {
+    404: unknown;
+};
+
+export type DisableUserTwoFactorResponses = {
+    204: void;
+};
+
+export type DisableUserTwoFactorResponse = DisableUserTwoFactorResponses[keyof DisableUserTwoFactorResponses];
 
 export type LoginData = {
     body: Login;

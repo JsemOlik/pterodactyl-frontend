@@ -18,6 +18,7 @@ import {
 	ShieldEllipsis,
 	Tags,
 	UserRound,
+	Users,
 } from "lucide-react";
 import { useAccount } from "#/api/use-account";
 
@@ -102,6 +103,12 @@ export const navSections: NavSection[] = [
 				label: (t) => t("nav.adminOverview"),
 				icon: ShieldCheck,
 				exact: true,
+			},
+			{
+				id: "admin.users",
+				to: "/admin/users",
+				label: (t) => t("nav.adminUsers"),
+				icon: Users,
 			},
 			{
 				id: "admin.servers",

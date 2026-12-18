@@ -11,6 +11,7 @@ import {
 	Server,
 	Settings,
 	Tags,
+	Users,
 } from "lucide-react";
 import type * as React from "react";
 import { useTranslation } from "react-i18next";
@@ -30,6 +31,12 @@ function AdminPage() {
 				description={t("admin.description")}
 			/>
 			<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				<Section
+					to="/admin/users"
+					icon={<Users />}
+					title={t("admin.overview.users")}
+					body={t("admin.overview.usersBody")}
+				/>
 				<Section
 					to="/admin/nodes"
 					icon={<Server />}

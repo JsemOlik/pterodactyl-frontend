@@ -1,6 +1,6 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Plus, Server } from "lucide-react";
+import { Plus, Server, X } from "lucide-react";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -11,7 +11,7 @@ import { SearchInput } from "#/components/admin/search-input";
 import { ServerStatusBadge } from "#/components/admin/server-status";
 import { Pagination } from "#/components/pagination";
 import { EmptyState, Page, PageHeader } from "#/components/shell/page";
-import { buttonVariants } from "#/components/ui/button";
+import { Button, buttonVariants } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
 import {
 	Select,
@@ -36,9 +36,10 @@ const PER_PAGE = 50;
 export const Route = createFileRoute("/_app/admin/servers/")({
 	validateSearch: (
 		search: Record<string, unknown>,
-	): { search?: string; node?: number; page?: number } => ({
+	): { search?: string; node?: number; owner?: number; page?: number } => ({
 		search: textParam(search.search),
 		node: idParam(search.node),
+		owner: idParam(search.owner),
 		page: pageParam(search.page),
 	}),
 	component: ServersPage,
@@ -46,7 +47,7 @@ export const Route = createFileRoute("/_app/admin/servers/")({
 
 function ServersPage() {
 	const { t } = useTranslation();
-	const { search, node, page = 1 } = Route.useSearch();
+	const { search, node, owner, page = 1 } = Route.useSearch();
 	const navigate = useNavigate({ from: Route.fullPath });
 	const { data: nodes } = useQuery({
 		...listNodesOptions({ query: { per_page: 100 } }),
@@ -54,7 +55,13 @@ function ServersPage() {
 	});
 	const { data, isPending } = useQuery({
 		...listServersOptions({
-			query: { search, node_id: node, page, per_page: PER_PAGE },
+			query: {
+				search,
+				node_id: node,
+				owner_id: owner,
+				page,
+				per_page: PER_PAGE,
+			},
 		}),
 		placeholderData: keepPreviousData,
 	});
@@ -76,7 +83,7 @@ function ServersPage() {
 			{t("admin.servers.create")}
 		</Link>
 	);
-	const empty = data?.total === 0 && !search && !node;
+	const empty = data?.total === 0 && !search && !node && !owner;
 	const nodeItems = [
 		{ value: "all", label: t("admin.servers.allNodes") },
 		...(nodes ?? []).map((item) => ({
@@ -104,6 +111,25 @@ function ServersPage() {
 				<>
 					<div className="flex flex-wrap items-center gap-2">
 						<SearchInput value={search} onSearch={onSearch} />
+						{owner ? (
+							<Button
+								variant="secondary"
+								onClick={() =>
+									navigate({
+										search: (prev) => ({
+											...prev,
+											owner: undefined,
+											page: undefined,
+										}),
+									})
+								}
+							>
+								{t("admin.servers.ownedBy", {
+									username: data?.data[0]?.owner.username ?? `#${owner}`,
+								})}
+								<X />
+							</Button>
+						) : null}
 						<Select
 							items={nodeItems}
 							value={node ? String(node) : "all"}
@@ -177,7 +203,13 @@ function ServersPage() {
 												</div>
 											</TableCell>
 											<TableCell className="text-fg-muted">
-												{server.owner.username}
+												<Link
+													to="/admin/users/$userId"
+													params={{ userId: server.owner.id }}
+													className="hover:text-fg hover:underline"
+												>
+													{server.owner.username}
+												</Link>
 											</TableCell>
 											<TableCell className="text-fg-muted">
 												{server.node.name}
