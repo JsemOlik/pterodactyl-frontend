@@ -337,3 +337,36 @@
 		}
 	}
 }
+
+/*
+ * Stat cards stretch to the console's height on wide screens. There, each card is a size container and its
+ * contents grow with it (bounded by its width too), so a tall card isn't a small row floating in space.
+ */
+@media (width >= 64rem) {
+	.stat-card {
+		container-type: size;
+		min-height: 4.25rem;
+	}
+}
+
+@container (height >= 4.75rem) {
+	.stat-card-tile {
+		margin-inline-end: clamp(0rem, min(5cqh, 1.5cqw), 0.375rem);
+		width: clamp(2.75rem, min(58cqh, 22cqw), 4.5rem);
+		height: clamp(2.75rem, min(58cqh, 22cqw), 4.5rem);
+		border-radius: clamp(0.5rem, min(12cqh, 4cqw), 0.875rem);
+	}
+	.stat-card-tile svg {
+		width: clamp(22px, min(28cqh, 10.5cqw), 2.125rem);
+		height: clamp(22px, min(28cqh, 10.5cqw), 2.125rem);
+	}
+	.stat-card-label {
+		font-size: clamp(0.875rem, min(15cqh, 5cqw), 1.0625rem);
+	}
+	.stat-card-value {
+		font-size: clamp(1.125rem, min(24cqh, 7.25cqw), 1.625rem);
+	}
+	.stat-card-limit {
+		font-size: clamp(0.875rem, min(15cqh, 5cqw), 1.0625rem);
+	}
+}

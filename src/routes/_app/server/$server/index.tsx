@@ -23,7 +23,7 @@ function ConsolePage() {
 	return (
 		<div className="flex flex-col gap-4">
 			<ConnectionStatus status={status} error={error} />
-			<div className="grid gap-4 lg:grid-cols-[1fr_19rem]">
+			<div className="grid gap-4 lg:grid-cols-[1fr_19rem] 2xl:grid-cols-[1fr_22rem]">
 				<div className="flex min-w-0 flex-col">
 					{/* Grows with the window; never so short that the seven stat cards beside it get squeezed. */}
 					<ConsoleOutput className="h-[max(32rem,calc(100dvh-24rem))]" />
