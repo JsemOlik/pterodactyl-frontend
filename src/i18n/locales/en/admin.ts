@@ -281,6 +281,10 @@ export const admin = {
 		author: "Author",
 		authorHint: "An email address, usually.",
 		description: "Description",
+		icon: "Icon",
+		iconHint:
+			"Shown for this egg's servers that don't have an icon of their own.",
+		noIcon: "No icon",
 		tags: "Tags",
 		noTags: "No tags yet. Create some on the Tags page.",
 		updateUrl: "Update URL",

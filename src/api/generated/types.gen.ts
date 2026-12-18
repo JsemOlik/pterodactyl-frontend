@@ -374,6 +374,11 @@ export type DockerImage = {
 };
 
 /**
+ * One of the game icons the panel ships, shown for an egg's servers that have no icon of their own.
+ */
+export type EggIcon = 'minecraft' | 'cs2' | 'rust' | 'ark' | 'gmod' | 'insurgency' | 'tf2' | 'teamspeak' | 'mumble';
+
+/**
  * An egg's settings. Creating and updating take the full set; variables are managed on their own.
  */
 export type EggInput = {
@@ -405,6 +410,7 @@ export type EggInput = {
     features?: Array<string>;
     file_denylist?: Array<string>;
     force_outgoing_ip: boolean;
+    icon?: EggIcon | null;
     name: string;
     script_container: string;
     script_entry: string;
@@ -441,6 +447,7 @@ export type EggResource = {
     features: Array<string>;
     file_denylist: Array<string>;
     force_outgoing_ip: boolean;
+    icon?: EggIcon | null;
     id: number;
     kind: EggKind;
     name: string;
@@ -463,6 +470,7 @@ export type EggSummary = {
     author: string;
     description?: string | null;
     docker_images: Array<DockerImage>;
+    icon?: EggIcon | null;
     id: number;
     kind: EggKind;
     name: string;
@@ -774,13 +782,10 @@ export type MyServer = {
     allocation: PrimaryAllocation;
     description: string;
     /**
-     * The egg's name, like `Paper` or `Rust`. The panel picks a game icon from it when the server has none.
-     */
-    egg: string;
-    /**
      * The egg's features, like `eula` or `java_version`, which turn on helpers in the console.
      */
     egg_features: Array<string>;
+    egg_icon?: EggIcon | null;
     feature_limits: FeatureLimits;
     /**
      * Where to load the server's icon from, if it has one. The URL changes whenever the icon does.
@@ -1016,6 +1021,7 @@ export type PageEggSummary = {
         author: string;
         description?: string | null;
         docker_images: Array<DockerImage>;
+        icon?: EggIcon | null;
         id: number;
         kind: EggKind;
         name: string;
@@ -1092,13 +1098,10 @@ export type PageMyServer = {
         allocation: PrimaryAllocation;
         description: string;
         /**
-         * The egg's name, like `Paper` or `Rust`. The panel picks a game icon from it when the server has none.
-         */
-        egg: string;
-        /**
          * The egg's features, like `eula` or `java_version`, which turn on helpers in the console.
          */
         egg_features: Array<string>;
+        egg_icon?: EggIcon | null;
         feature_limits: FeatureLimits;
         /**
          * Where to load the server's icon from, if it has one. The URL changes whenever the icon does.
