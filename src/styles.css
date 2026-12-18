@@ -88,6 +88,9 @@
 	--surface: var(--color-gray-0);
 	--surface-raised: var(--color-gray-0);
 	--surface-sunken: var(--color-gray-50);
+	/* The square behind a stat card's icon. */
+	--stat-tile: var(--surface-sunken);
+	--stat-tile-ring: transparent;
 	--hover: oklch(0.5 0.01 255 / 0.06);
 	--active: oklch(0.5 0.01 255 / 0.1);
 
@@ -202,9 +205,14 @@
 	--fg-subtle: oklch(0.617 0.023 250);
 	--fg-faint: oklch(0.53 0.026 250.1);
 
-	--border: oklch(0.478 0.027 246.6);
-	--border-strong: oklch(0.53 0.026 248);
-	--input: oklch(0.478 0.027 246.6);
+	--stat-tile: oklch(0.413 0.029 246.8);
+	/* The tile is the card's own colour here, so an outline keeps the square visible. */
+	--stat-tile-ring: var(--border-strong);
+
+	/* Lighter than the official 0.478 so edges stay visible on cards as well as on the page. */
+	--border: oklch(0.54 0.026 248);
+	--border-strong: oklch(0.6 0.024 249);
+	--input: oklch(0.56 0.026 248);
 
 	--accent: oklch(0.55 0.188 259.8);
 	--accent-hover: oklch(0.5 0.188 259.8);

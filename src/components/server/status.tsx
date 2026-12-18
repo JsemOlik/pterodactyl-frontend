@@ -186,7 +186,8 @@ export function StatCards({ server }: { server: MyServer }) {
 }
 
 const levelTile: Record<UsageLevel | "copied", string> = {
-	normal: "bg-surface-sunken text-fg-muted",
+	normal:
+		"bg-(--stat-tile) text-fg-muted ring-1 ring-(--stat-tile-ring) ring-inset",
 	copied: "bg-success text-white",
 	high: "bg-warning text-gray-950",
 	critical: "bg-danger text-white",
