@@ -15,7 +15,6 @@ import {
 import { useTranslation } from "react-i18next";
 import { getMyServerOptions } from "#/api/generated/@tanstack/react-query.gen";
 import type { MyServer } from "#/api/generated/types.gen";
-import { CopyButton } from "#/components/copy-button";
 import {
 	ServerSocketProvider,
 	useServerSocket,
@@ -25,7 +24,7 @@ import {
 	PowerButtons,
 	PowerStateIndicator,
 } from "#/components/server/status";
-import { addressOf, useMyServer } from "#/components/server/use-server";
+import { useMyServer } from "#/components/server/use-server";
 import { Page } from "#/components/shell/page";
 import { TabNav, tabLinkClass } from "#/components/shell/tab-nav";
 
@@ -62,7 +61,6 @@ function ServerLayout() {
 
 function Header({ server }: { server: MyServer }) {
 	const { state } = useServerSocket();
-	const address = addressOf(server);
 	return (
 		<header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
 			<div className="flex min-w-0 flex-col gap-1.5">
@@ -72,20 +70,9 @@ function Header({ server }: { server: MyServer }) {
 					</h1>
 					{server.status ? null : <PowerStateIndicator state={state} />}
 				</div>
-				<div className="flex flex-wrap items-center gap-x-3 text-sm text-fg-muted">
-					<span className="flex items-center gap-1">
-						<code className="font-mono text-xs">{address}</code>
-						<CopyButton
-							value={address}
-							iconOnly
-							variant="ghost"
-							size="icon-sm"
-						/>
-					</span>
-					{server.description ? (
-						<span className="truncate">{server.description}</span>
-					) : null}
-				</div>
+				{server.description ? (
+					<p className="truncate text-sm text-fg-muted">{server.description}</p>
+				) : null}
 			</div>
 			<PowerButtons server={server} />
 		</header>

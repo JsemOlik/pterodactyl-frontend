@@ -474,6 +474,7 @@ export const server = {
 		accepted: "EULA accepted. Starting the server…",
 	},
 	stats: {
+		address: "Address",
 		uptime: "Uptime",
 		cpu: "CPU",
 		memory: "Memory",

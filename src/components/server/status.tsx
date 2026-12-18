@@ -8,10 +8,12 @@ import {
 	Skull,
 	Square,
 	Timer,
+	Wifi,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { MyServer } from "#/api/generated/types.gen";
+import { CopyButton } from "#/components/copy-button";
 import { Button } from "#/components/ui/button";
 import {
 	formatBytes,
@@ -22,6 +24,7 @@ import {
 import { cn } from "#/lib/utils";
 import type { PowerState } from "#/lib/wings-socket";
 import { useServerSocket } from "./socket";
+import { addressOf } from "./use-server";
 
 /** Whether the signed-in user holds a permission on this server. */
 export function can(server: Pick<MyServer, "permissions">, permission: string) {
@@ -126,7 +129,7 @@ export function PowerButtons({ server }: { server: MyServer }) {
 
 const MIB = 1024 * 1024;
 
-/** CPU, memory, disk, network and uptime, live from Wings. Stretches to the height of what sits beside it. */
+/** The address, then uptime, CPU, memory, disk and network, live from Wings. Stretches to the height of what sits beside it. */
 export function StatCards({ server }: { server: MyServer }) {
 	const { t } = useTranslation();
 	const { stats, state } = useServerSocket();
@@ -135,9 +138,18 @@ export function StatCards({ server }: { server: MyServer }) {
 	const unlimited = t("server.stats.unlimited");
 	const { cpu, memory, disk } = server.limits;
 	const mib = (value: number) => (value > 0 ? formatBytes(value * MIB) : null);
+	const address = addressOf(server);
 
 	return (
-		<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-5">
+		<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-6">
+			<Stat
+				icon={<Wifi />}
+				label={t("server.stats.address")}
+				value={address}
+				action={
+					<CopyButton value={address} iconOnly variant="ghost" size="icon-sm" />
+				}
+			/>
 			<Stat
 				icon={<Timer />}
 				label={t("server.stats.uptime")}
@@ -189,12 +201,14 @@ function Stat({
 	value,
 	limit,
 	level = "normal",
+	action,
 }: {
 	icon: ReactNode;
 	label: string;
 	value: string;
 	limit?: string;
 	level?: UsageLevel;
+	action?: ReactNode;
 }) {
 	return (
 		<div className="flex items-center gap-4 rounded-xl border border-border bg-surface px-4 py-3.5">
@@ -206,7 +220,7 @@ function Stat({
 			>
 				{icon}
 			</span>
-			<div className="min-w-0">
+			<div className="min-w-0 flex-1">
 				<p className="text-sm text-fg-muted">{label}</p>
 				<p className="truncate font-mono text-lg font-medium text-fg tabular-nums">
 					{value}
@@ -218,6 +232,7 @@ function Stat({
 					) : null}
 				</p>
 			</div>
+			{action}
 		</div>
 	);
 }
