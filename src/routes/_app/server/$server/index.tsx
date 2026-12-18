@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { CommandInput, ConsoleOutput } from "#/components/server/console";
 import { EulaPrompt } from "#/components/server/eula-prompt";
+import { ResourceGraphs } from "#/components/server/resource-graphs";
 import { useServerSocket } from "#/components/server/socket";
 import { can, StatCards } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
@@ -24,12 +25,13 @@ function ConsolePage() {
 			<ConnectionStatus status={status} error={error} />
 			<div className="grid gap-4 lg:grid-cols-[1fr_19rem]">
 				<div className="flex min-w-0 flex-col">
-					{/* Fills the window below the header, so there's as much output on screen as fits. */}
-					<ConsoleOutput className="h-[max(28rem,calc(100dvh-20rem))]" />
+					{/* Grows with the window; never so short that the seven stat cards beside it get squeezed. */}
+					<ConsoleOutput className="h-[max(32rem,calc(100dvh-24rem))]" />
 					<CommandInput disabled={!canType} />
 				</div>
 				<StatCards server={server} />
 			</div>
+			<ResourceGraphs server={server} />
 			<EulaPrompt server={server} />
 			<p className="sr-only" aria-live="polite">
 				{state ? t(`server.state.${state}`) : null}

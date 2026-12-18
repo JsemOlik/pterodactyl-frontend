@@ -10,6 +10,7 @@ import {
 } from "react";
 import { getMyServerWebsocket } from "#/api/generated";
 import { listMyServerBackupsQueryKey } from "#/api/generated/@tanstack/react-query.gen";
+import { addSample, type StatsSample } from "#/lib/stats-history";
 import {
 	type PowerState,
 	parseStats,
@@ -33,6 +34,8 @@ interface ServerSocket {
 	/** The process state Wings last reported, or null before it has. */
 	state: PowerState | null;
 	stats: Stats | null;
+	/** Recent stats, oldest first, for the resource graphs. */
+	history: StatsSample[];
 	/** Why the socket gave up, when `status` is "failed". */
 	error: string | null;
 	send: (event: string, ...args: string[]) => boolean;
@@ -59,6 +62,7 @@ export function ServerSocketProvider({
 	const [status, setStatus] = useState<SocketStatus>("connecting");
 	const [state, setState] = useState<PowerState | null>(null);
 	const [stats, setStats] = useState<Stats | null>(null);
+	const [history, setHistory] = useState<StatsSample[]>([]);
 	const [error, setError] = useState<string | null>(null);
 	const socket = useRef<WingsSocket | null>(null);
 	const backlog = useRef<ConsoleLine[]>([]);
@@ -98,6 +102,7 @@ export function ServerSocketProvider({
 						const next = parseStats(args[0]);
 						if (next) {
 							setStats(next);
+							setHistory((history) => addSample(history, next, Date.now()));
 							setState(next.state);
 						}
 						return;
@@ -158,8 +163,8 @@ export function ServerSocketProvider({
 	}, []);
 
 	const value = useMemo(
-		() => ({ status, state, stats, error, send, subscribe }),
-		[status, state, stats, error, send, subscribe],
+		() => ({ status, state, stats, history, error, send, subscribe }),
+		[status, state, stats, history, error, send, subscribe],
 	);
 	return <Context.Provider value={value}>{children}</Context.Provider>;
 }
