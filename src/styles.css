@@ -204,7 +204,8 @@
 	--fg-subtle: oklch(0.617 0.023 250);
 	--fg-faint: oklch(0.53 0.026 250.1);
 
-	--stat-tile: oklch(0.413 0.029 246.8);
+	/* A step darker than the card, so the square stands apart from it. */
+	--stat-tile: oklch(0.375 0.028 247);
 
 	/* Translucent, so an edge shows the same on the page, on cards and on the console. */
 	--border: oklch(0.86 0.013 248 / 0.11);
