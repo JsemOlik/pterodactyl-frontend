@@ -582,6 +582,10 @@ export type ForgotPassword = {
 
 export type GeneralResource = {
     /**
+     * The theme for browsers where nobody picked one.
+     */
+    default_theme: Theme;
+    /**
      * Shown in the browser tab, emails and authenticator apps.
      */
     name: string;
@@ -698,6 +702,10 @@ export type MailResource = {
 };
 
 export type Meta = {
+    /**
+     * The theme for browsers where nobody picked one.
+     */
+    default_theme: Theme;
     /**
      * The uploaded logo, for the sidebar, sign-in pages and favicon. None means the default mark.
      */
@@ -1323,6 +1331,11 @@ export type PermissionsInput = {
     servers?: Access;
     settings?: Access;
     users?: Access;
+};
+
+export type PlayerCount = {
+    max: number;
+    online: number;
 };
 
 export type PowerInput = {
@@ -2015,6 +2028,11 @@ export type TaskInput = {
 };
 
 /**
+ * A look for the panel. `System` follows the device's light or dark setting.
+ */
+export type Theme = 'light' | 'dark' | 'classic' | 'system';
+
+/**
  * A new secret for the user to add to their authenticator app.
  */
 export type TwoFactorSetup = {
@@ -2092,6 +2110,10 @@ export type UpdateEmail = {
 };
 
 export type UpdateGeneral = {
+    /**
+     * The theme for browsers where nobody picked one.
+     */
+    default_theme: Theme;
     name: string;
 };
 
@@ -5617,6 +5639,36 @@ export type UpdateMyServerImageResponses = {
 };
 
 export type UpdateMyServerImageResponse = UpdateMyServerImageResponses[keyof UpdateMyServerImageResponses];
+
+export type GetMyServerPlayersData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/players';
+};
+
+export type GetMyServerPlayersErrors = {
+    /**
+     * The server doesn't run Minecraft: Java Edition
+     */
+    404: unknown;
+    409: unknown;
+    /**
+     * The server didn't answer, usually because it isn't running
+     */
+    502: unknown;
+};
+
+export type GetMyServerPlayersResponses = {
+    200: PlayerCount;
+};
+
+export type GetMyServerPlayersResponse = GetMyServerPlayersResponses[keyof GetMyServerPlayersResponses];
 
 export type SendMyServerPowerData = {
     body: PowerInput;
