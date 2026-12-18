@@ -15,6 +15,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { getMyServerOptions } from "#/api/generated/@tanstack/react-query.gen";
 import type { MyServer } from "#/api/generated/types.gen";
+import { ServerIcon } from "#/components/server/server-icon";
 import {
 	ServerSocketProvider,
 	useServerSocket,
@@ -63,16 +64,21 @@ function Header({ server }: { server: MyServer }) {
 	const { state } = useServerSocket();
 	return (
 		<header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-			<div className="flex min-w-0 flex-col gap-1.5">
-				<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-					<h1 className="text-xl font-semibold tracking-tight text-fg">
-						{server.name}
-					</h1>
-					{server.status ? null : <PowerStateIndicator state={state} />}
+			<div className="flex min-w-0 items-center gap-3.5">
+				<ServerIcon server={server} className="size-12 text-xl" />
+				<div className="flex min-w-0 flex-col gap-1.5">
+					<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+						<h1 className="text-xl font-semibold tracking-tight text-fg">
+							{server.name}
+						</h1>
+						{server.status ? null : <PowerStateIndicator state={state} />}
+					</div>
+					{server.description ? (
+						<p className="truncate text-sm text-fg-muted">
+							{server.description}
+						</p>
+					) : null}
 				</div>
-				{server.description ? (
-					<p className="truncate text-sm text-fg-muted">{server.description}</p>
-				) : null}
 			</div>
 			<PowerButtons server={server} />
 		</header>

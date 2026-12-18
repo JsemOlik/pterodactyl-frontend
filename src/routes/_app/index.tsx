@@ -11,6 +11,7 @@ import type { MyServer } from "#/api/generated/types.gen";
 import { useAccount } from "#/api/use-account";
 import { SearchInput } from "#/components/admin/search-input";
 import { Pagination } from "#/components/pagination";
+import { ServerIcon } from "#/components/server/server-icon";
 import { PowerStateIndicator } from "#/components/server/status";
 import { addressOf } from "#/components/server/use-server";
 import { EmptyState, Page, PageHeader } from "#/components/shell/page";
@@ -140,12 +141,15 @@ function ServerRow({ server }: { server: MyServer }) {
 				params={{ server: server.short_id }}
 				className="flex flex-col gap-3 rounded-lg border border-border bg-surface px-4 py-3 outline-none hover:border-border-strong focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:items-center"
 			>
-				<div className="min-w-0 flex-1">
-					<p className="truncate font-medium text-fg">{server.name}</p>
-					<p className="truncate text-xs text-fg-muted">
-						<span className="font-mono">{addressOf(server)}</span>
-						{server.description ? ` · ${server.description}` : null}
-					</p>
+				<div className="flex min-w-0 flex-1 items-center gap-3">
+					<ServerIcon server={server} />
+					<div className="min-w-0 flex-1">
+						<p className="truncate font-medium text-fg">{server.name}</p>
+						<p className="truncate text-xs text-fg-muted">
+							<span className="font-mono">{addressOf(server)}</span>
+							{server.description ? ` · ${server.description}` : null}
+						</p>
+					</div>
 				</div>
 				{blocked ? (
 					<Badge
