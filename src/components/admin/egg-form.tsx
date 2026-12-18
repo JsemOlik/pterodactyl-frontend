@@ -24,6 +24,7 @@ import { gameIcons } from "#/lib/game-icons";
 import { cn } from "#/lib/utils";
 
 export const blankEgg: EggInput = {
+	kind: "game",
 	name: "",
 	author: "",
 	description: null,
@@ -48,6 +49,7 @@ export const blankEgg: EggInput = {
 /** The full settings of an egg, as its update endpoint takes them. */
 export function eggInput(egg: EggResource): EggInput {
 	return {
+		kind: egg.kind,
 		name: egg.name,
 		author: egg.author,
 		description: egg.description ?? null,
@@ -215,6 +217,23 @@ export function EggForm({
 							value={input.description ?? ""}
 							onChange={(e) => set("description", e.target.value || null)}
 						/>
+					</FormField>
+					<FormField
+						label={t("admin.eggForm.kind")}
+						htmlFor="kind"
+						error={errors.message("kind")}
+					>
+						<select
+							id="kind"
+							className="h-8 rounded-md border border-border-strong bg-surface px-2 text-sm text-fg"
+							value={input.kind ?? "game"}
+							onChange={(e) =>
+								set("kind", e.target.value === "database" ? "database" : "game")
+							}
+						>
+							<option value="game">{t("admin.eggForm.game")}</option>
+							<option value="database">{t("admin.eggForm.database")}</option>
+						</select>
 					</FormField>
 					<IconPicker
 						value={input.icon ?? null}

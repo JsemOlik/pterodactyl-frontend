@@ -275,6 +275,9 @@ export const admin = {
 		deleted: "Egg deleted.",
 	},
 	eggForm: {
+		kind: "Server kind",
+		game: "Game",
+		database: "Database",
 		basics: "Basics",
 		basicsBody: "What the egg is called and who made it.",
 		name: "Name",

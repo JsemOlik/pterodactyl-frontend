@@ -133,7 +133,13 @@ export function PowerButtons({ server }: { server: MyServer }) {
 const MIB = 1024 * 1024;
 
 /** The address, then uptime, CPU, memory, disk and network in and out, live from Wings. Stretches to the height of what sits beside it. */
-export function StatCards({ server }: { server: MyServer }) {
+export function StatCards({
+	server,
+	showAddress = true,
+}: {
+	server: MyServer;
+	showAddress?: boolean;
+}) {
 	const { t } = useTranslation();
 	const { stats, state } = useServerSocket();
 	const offline = state === "offline" || state === null;
@@ -149,10 +155,14 @@ export function StatCards({ server }: { server: MyServer }) {
 		<div
 			className={cn(
 				"grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1",
-				minecraft ? "lg:grid-rows-8" : "lg:grid-rows-7",
+				!showAddress
+					? "lg:grid-rows-6"
+					: minecraft
+						? "lg:grid-rows-8"
+						: "lg:grid-rows-7",
 			)}
 		>
-			<AddressStat address={address} />
+			{showAddress ? <AddressStat address={address} /> : null}
 			<Stat
 				icon={<Timer />}
 				label={t("server.stats.uptime")}

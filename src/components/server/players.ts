@@ -2,11 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { getMyServerPlayersOptions } from "#/api/generated/@tanstack/react-query.gen";
 import type { MyServer } from "#/api/generated/types.gen";
 
-/** Minecraft: Java Edition eggs, the ones the panel can count players for, are the ones with a EULA. */
+/** Whether the panel can count players for this server. */
 export function reportsPlayers(
-	server: Pick<MyServer, "egg_features">,
+	server: Pick<MyServer, "capabilities">,
 ): boolean {
-	return server.egg_features.includes("eula");
+	return server.capabilities.includes("players");
 }
 
 /**
@@ -14,7 +14,7 @@ export function reportsPlayers(
  * games, while it loads, or when the server doesn't answer.
  */
 export function usePlayers(
-	server: Pick<MyServer, "uuid" | "egg_features">,
+	server: Pick<MyServer, "uuid" | "capabilities">,
 	running: boolean,
 ) {
 	const enabled = running && reportsPlayers(server);

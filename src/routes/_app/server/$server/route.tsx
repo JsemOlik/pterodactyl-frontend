@@ -9,7 +9,6 @@ import {
 	Network,
 	Settings,
 	SlidersHorizontal,
-	SquareTerminal,
 	Users,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -28,6 +27,7 @@ import {
 import { useMyServer } from "#/components/server/use-server";
 import { Page } from "#/components/shell/page";
 import { TabNav, tabLinkClass } from "#/components/shell/tab-nav";
+import { kinds } from "#/kinds";
 
 export const Route = createFileRoute("/_app/server/$server")({
 	loader: async ({ context, params }) => {
@@ -112,6 +112,7 @@ function Notice({ server }: { server: MyServer }) {
 function Tabs({ server }: { server: MyServer }) {
 	const { t } = useTranslation();
 	const params = { server: server.short_id };
+	const { icon: Icon, label, tabs } = kinds[server.kind];
 	return (
 		<TabNav>
 			<Link
@@ -120,10 +121,12 @@ function Tabs({ server }: { server: MyServer }) {
 				activeOptions={{ exact: true }}
 				className={tabLinkClass}
 			>
-				<SquareTerminal />
-				{t("server.tabs.console")}
+				<Icon />
+				{t(label)}
 			</Link>
-			{can(server, "file.read") ? (
+			{tabs.includes("files") &&
+			server.capabilities.includes("files") &&
+			can(server, "file.read") ? (
 				<Link
 					to="/server/$server/files"
 					params={params}
@@ -133,7 +136,7 @@ function Tabs({ server }: { server: MyServer }) {
 					{t("server.tabs.files")}
 				</Link>
 			) : null}
-			{can(server, "user.read") ? (
+			{tabs.includes("users") && can(server, "user.read") ? (
 				<Link
 					to="/server/$server/users"
 					params={params}
@@ -143,7 +146,7 @@ function Tabs({ server }: { server: MyServer }) {
 					{t("server.tabs.users")}
 				</Link>
 			) : null}
-			{can(server, "backup.read") ? (
+			{tabs.includes("backups") && can(server, "backup.read") ? (
 				<Link
 					to="/server/$server/backups"
 					params={params}
@@ -153,7 +156,7 @@ function Tabs({ server }: { server: MyServer }) {
 					{t("server.tabs.backups")}
 				</Link>
 			) : null}
-			{can(server, "database.read") ? (
+			{tabs.includes("databases") && can(server, "database.read") ? (
 				<Link
 					to="/server/$server/databases"
 					params={params}
@@ -163,7 +166,7 @@ function Tabs({ server }: { server: MyServer }) {
 					{t("server.tabs.databases")}
 				</Link>
 			) : null}
-			{can(server, "schedule.read") ? (
+			{tabs.includes("schedules") && can(server, "schedule.read") ? (
 				<Link
 					to="/server/$server/schedules"
 					params={params}
@@ -173,7 +176,7 @@ function Tabs({ server }: { server: MyServer }) {
 					{t("server.tabs.schedules")}
 				</Link>
 			) : null}
-			{can(server, "startup.read") ? (
+			{tabs.includes("startup") && can(server, "startup.read") ? (
 				<Link
 					to="/server/$server/startup"
 					params={params}
@@ -183,7 +186,7 @@ function Tabs({ server }: { server: MyServer }) {
 					{t("server.tabs.startup")}
 				</Link>
 			) : null}
-			{can(server, "allocation.read") ? (
+			{tabs.includes("network") && can(server, "allocation.read") ? (
 				<Link
 					to="/server/$server/network"
 					params={params}
@@ -193,7 +196,7 @@ function Tabs({ server }: { server: MyServer }) {
 					{t("server.tabs.network")}
 				</Link>
 			) : null}
-			{can(server, "activity.read") ? (
+			{tabs.includes("activity") && can(server, "activity.read") ? (
 				<Link
 					to="/server/$server/activity"
 					params={params}
@@ -203,7 +206,8 @@ function Tabs({ server }: { server: MyServer }) {
 					{t("server.tabs.activity")}
 				</Link>
 			) : null}
-			{can(server, "settings.rename") || can(server, "settings.reinstall") ? (
+			{tabs.includes("settings") &&
+			(can(server, "settings.rename") || can(server, "settings.reinstall")) ? (
 				<Link
 					to="/server/$server/settings"
 					params={params}

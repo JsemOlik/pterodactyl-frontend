@@ -93,7 +93,7 @@ export function DatabaseDetailsDialog({
 	);
 }
 
-function Detail({
+export function Detail({
 	label,
 	value,
 	display = value,
