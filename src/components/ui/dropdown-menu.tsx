@@ -12,8 +12,9 @@ export const DropdownMenuSub = Menu.SubmenuRoot;
 /** Shared look for every floating panel (menus, selects, popovers). */
 export const popupClass = cn(
 	"min-w-40 rounded-lg border border-border bg-surface-raised p-1 text-sm text-fg shadow-popover outline-none",
-	"origin-(--transform-origin) transition-[opacity,scale] duration-100 ease-(--ease-snappy)",
-	"data-starting-style:scale-[0.97] data-starting-style:opacity-0 data-ending-style:opacity-0",
+	"origin-(--transform-origin) transition-[opacity,scale] duration-200 ease-(--ease-enter)",
+	"data-starting-style:scale-90 data-starting-style:opacity-0",
+	"data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-100 data-ending-style:ease-(--ease-exit)",
 );
 
 export const itemClass = cn(

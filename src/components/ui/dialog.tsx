@@ -9,8 +9,19 @@ export const DialogTrigger = BaseDialog.Trigger;
 export const DialogClose = BaseDialog.Close;
 export const DialogPortal = BaseDialog.Portal;
 
-export const overlayClass =
-	"fixed inset-0 z-50 bg-overlay transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute";
+export const overlayClass = cn(
+	"fixed inset-0 z-50 bg-overlay backdrop-blur-[2px] supports-[-webkit-touch-callout:none]:absolute",
+	"transition-opacity duration-300 ease-(--ease-enter) data-ending-style:duration-200 data-ending-style:ease-(--ease-exit)",
+	"data-starting-style:opacity-0 data-ending-style:opacity-0",
+);
+
+/** Centered panels rise and grow into place, then drop back and fade on the way out. */
+export const dialogMotion = cn(
+	"transition-[opacity,scale,translate] duration-300 ease-(--ease-enter)",
+	"data-starting-style:translate-y-3 data-starting-style:scale-95 data-starting-style:opacity-0",
+	"data-ending-style:translate-y-1.5 data-ending-style:scale-[0.97] data-ending-style:opacity-0",
+	"data-ending-style:duration-150 data-ending-style:ease-(--ease-exit)",
+);
 
 export function DialogBackdrop({
 	className,
@@ -47,8 +58,7 @@ export function DialogContent({
 				className={cn(
 					"fixed top-[max(3rem,12vh)] left-1/2 z-50 flex max-h-[calc(100dvh-6rem)] w-[min(32rem,calc(100vw-2rem))] -translate-x-1/2 flex-col",
 					"rounded-xl border border-border bg-surface-raised text-fg shadow-popover outline-none",
-					"transition-[opacity,scale,translate] duration-150 ease-(--ease-snappy)",
-					"data-starting-style:scale-[0.97] data-starting-style:opacity-0 data-ending-style:scale-[0.98] data-ending-style:opacity-0",
+					dialogMotion,
 					className,
 				)}
 				{...props}

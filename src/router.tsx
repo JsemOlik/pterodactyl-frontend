@@ -13,6 +13,7 @@ export function getRouter() {
 		routeTree,
 		context: { queryClient },
 		scrollRestoration: true,
+		defaultViewTransition: true,
 		defaultPreload: "intent",
 		// Let TanStack Query own data freshness.
 		defaultPreloadStaleTime: 0,
