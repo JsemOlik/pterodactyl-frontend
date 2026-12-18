@@ -85,7 +85,7 @@ export function CommandInput({
 			<Cmdk.Input
 				data-slot="command-input"
 				className={cn(
-					"h-full w-full bg-transparent text-base text-fg outline-none placeholder:text-fg-faint focus-visible:outline-none",
+					"h-full w-full bg-transparent text-base text-fg outline-none placeholder:text-placeholder focus-visible:outline-none",
 					className,
 				)}
 				{...props}

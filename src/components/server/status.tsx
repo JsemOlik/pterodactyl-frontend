@@ -217,25 +217,25 @@ function Stat({
 			onClick={onClick}
 			title={title}
 			className={cn(
-				"flex items-center gap-3.5 rounded-xl bg-surface px-3.5 py-2.5 text-left",
+				"stat-card flex items-center gap-3.5 rounded-xl bg-surface px-3.5 py-2.5 text-left",
 				onClick &&
 					"cursor-pointer transition-[background-color,scale] duration-150 ease-(--ease-snappy) hover:bg-hover active:scale-[0.98]",
 			)}
 		>
 			<span
 				className={cn(
-					"flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors duration-300 [&_svg]:size-[22px]",
+					"stat-card-tile flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors duration-300 [&_svg]:size-[22px]",
 					levelTile[level],
 				)}
 			>
 				{icon}
 			</span>
 			<div className="min-w-0 flex-1">
-				<p className="text-sm text-fg-muted">{label}</p>
-				<p className="truncate text-lg font-medium text-fg tabular-nums">
+				<p className="stat-card-label text-sm text-fg-muted">{label}</p>
+				<p className="stat-card-value truncate text-lg font-medium text-fg tabular-nums">
 					{value}
 					{limit ? (
-						<span className="text-sm font-normal text-fg-subtle">
+						<span className="stat-card-limit text-sm font-normal text-fg-subtle">
 							{" "}
 							/ {limit}
 						</span>

@@ -25,6 +25,7 @@ import { Page, PageHeader } from "#/components/shell/page";
 import { Badge } from "#/components/ui/badge";
 import { Button, buttonVariants } from "#/components/ui/button";
 import { toast } from "#/components/ui/toaster";
+import { UserAvatar } from "#/components/user-avatar";
 import { formatDate } from "#/lib/format";
 
 export const Route = createFileRoute("/_app/admin/users/$userId")({
@@ -94,6 +95,12 @@ function UserPage() {
 			<PageHeader
 				title={
 					<span className="flex items-center gap-2">
+						<UserAvatar
+							email={user.email}
+							name={user.name || user.username}
+							size={36}
+							className="mr-1"
+						/>
 						{user.username}
 						{user.root_admin ? (
 							<Badge variant="accent">{t("admin.users.admin")}</Badge>

@@ -27,6 +27,7 @@ import {
 } from "#/components/ui/dropdown-menu";
 import { Kbd } from "#/components/ui/kbd";
 import { Tooltip } from "#/components/ui/tooltip";
+import { UserAvatar } from "#/components/user-avatar";
 import { type ThemePreference, useTheme } from "#/lib/theme";
 import { LogoMark } from "./logo";
 import { modKey, useShell } from "./shell-state";
@@ -102,21 +103,18 @@ function UserMenu() {
 	const { t } = useTranslation();
 	const account = useAccount();
 	const signOut = useSignOut();
-	const initials = (account.name || account.username)
-		.split(/\s+/)
-		.map((part) => part[0])
-		.join("")
-		.slice(0, 2)
-		.toUpperCase();
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger
 				aria-label={t("topbar.userMenu")}
 				className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full outline-offset-2 hover:opacity-90"
 			>
-				<span className="inline-flex size-7 items-center justify-center rounded-full bg-gradient-to-br from-gray-300 to-gray-400 text-[11px] font-semibold text-gray-900 dark:from-gray-600 dark:to-gray-700 dark:text-gray-50">
-					{initials || <UserRound className="size-3.5" aria-hidden />}
-				</span>
+				<UserAvatar
+					email={account.email}
+					name={account.name || account.username}
+					size={28}
+					className="bg-gradient-to-br from-gray-300 to-gray-400 text-gray-900 dark:from-gray-600 dark:to-gray-700 dark:text-gray-50"
+				/>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end" className="min-w-56">
 				<DropdownMenuGroup>

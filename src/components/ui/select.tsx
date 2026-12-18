@@ -26,7 +26,7 @@ export function SelectTrigger({
 			{...props}
 		>
 			<BaseSelect.Value
-				className="truncate data-placeholder:text-fg-faint"
+				className="truncate data-placeholder:text-placeholder"
 				placeholder={placeholder}
 			/>
 			<BaseSelect.Icon className="flex text-fg-subtle">

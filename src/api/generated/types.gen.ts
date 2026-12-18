@@ -774,6 +774,10 @@ export type MyServer = {
     allocation: PrimaryAllocation;
     description: string;
     /**
+     * The egg's name, like `Paper` or `Rust`. The panel picks a game icon from it when the server has none.
+     */
+    egg: string;
+    /**
      * The egg's features, like `eula` or `java_version`, which turn on helpers in the console.
      */
     egg_features: Array<string>;
@@ -1087,6 +1091,10 @@ export type PageMyServer = {
     data: Array<{
         allocation: PrimaryAllocation;
         description: string;
+        /**
+         * The egg's name, like `Paper` or `Rust`. The panel picks a game icon from it when the server has none.
+         */
+        egg: string;
         /**
          * The egg's features, like `eula` or `java_version`, which turn on helpers in the console.
          */
