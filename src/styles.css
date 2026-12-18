@@ -200,9 +200,12 @@
 	--active: oklch(0.858 0.013 248 / 0.13);
 
 	--fg: oklch(0.858 0.013 248);
-	--fg-muted: oklch(0.72 0.02 249);
-	--fg-subtle: oklch(0.617 0.023 250);
-	--fg-faint: oklch(0.53 0.026 250.1);
+	/* A step lighter than the official greys, which are hard to read on these mid-tone surfaces. */
+	--fg-muted: oklch(0.775 0.018 249);
+	--fg-subtle: oklch(0.705 0.021 250);
+	--fg-faint: oklch(0.645 0.024 250);
+	/* Inputs sit on the lighter raised surface here, so their placeholder needs more than fg-faint. */
+	--placeholder: oklch(0.74 0.018 249);
 
 	/* A step darker than the card, so the square stands apart from it. */
 	--stat-tile: oklch(0.375 0.028 247);
@@ -250,6 +253,7 @@
 	--color-fg-muted: var(--fg-muted);
 	--color-fg-subtle: var(--fg-subtle);
 	--color-fg-faint: var(--fg-faint);
+	--color-placeholder: var(--placeholder, var(--fg-faint));
 	--color-border: var(--border);
 	--color-border-strong: var(--border-strong);
 	--color-input: var(--input);

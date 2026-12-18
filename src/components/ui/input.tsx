@@ -4,7 +4,7 @@ import { cn } from "#/lib/utils";
 
 export const inputClass = cn(
 	"w-full min-w-0 rounded-md border border-input bg-surface px-2.5 text-sm text-fg shadow-xs",
-	"placeholder:text-fg-faint transition-[border-color,box-shadow] duration-100",
+	"placeholder:text-placeholder transition-[border-color,box-shadow] duration-100",
 	"outline-none focus-visible:border-accent focus-visible:ring-3 focus-visible:ring-ring/40",
 	"aria-invalid:border-danger data-invalid:border-danger",
 	"disabled:cursor-not-allowed disabled:opacity-50 dark:bg-surface-raised",
