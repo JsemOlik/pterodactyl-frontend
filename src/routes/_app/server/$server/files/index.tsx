@@ -46,9 +46,10 @@ import {
 import {
 	downloadFile,
 	toastFileError,
-	uploadFiles,
 	useRefreshFiles,
 } from "#/components/server/files/shared";
+import { UploadPanel } from "#/components/server/files/upload-panel";
+import { UploadQueue } from "#/components/server/files/uploads";
 import { can } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
 import { Button, buttonVariants } from "#/components/ui/button";
@@ -111,6 +112,10 @@ function FilesPage() {
 	);
 	const files = useMemo(() => sortFiles(list.data ?? []), [list.data]);
 	const refresh = useRefreshFiles(server.uuid);
+	const queue = useMemo(
+		() => new UploadQueue(server.uuid, refresh),
+		[server.uuid, refresh],
+	);
 	const [selected, setSelected] = useState<Set<string>>(new Set());
 	const [dialog, setDialog] = useState<Dialog | null>(null);
 
@@ -171,10 +176,11 @@ function FilesPage() {
 					dir={dir}
 					onNewFolder={() => setDialog({ kind: "folder" })}
 					onPull={() => setDialog({ kind: "pull" })}
-					onUploaded={refresh}
+					queue={queue}
 				/>
 			</div>
 
+			<UploadPanel queue={queue} />
 			{selected.size > 0 ? (
 				<div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface-raised px-3 py-2 text-sm">
 					<span className="mr-auto font-medium">
@@ -217,7 +223,7 @@ function FilesPage() {
 				</div>
 			) : null}
 
-			<UploadDropZone server={server} dir={dir} onUploaded={refresh}>
+			<UploadDropZone server={server} dir={dir} queue={queue}>
 				{list.isPending ? (
 					<div className="flex flex-col gap-2 p-3">
 						<Skeleton className="h-8" />
@@ -230,7 +236,7 @@ function FilesPage() {
 						<Link
 							to="/server/$server/files"
 							params={{ server: server.short_id }}
-							className="text-accent hover:underline"
+							className="text-accent hover:underline [.classic_&]:text-accent-soft-fg"
 						>
 							{t("server.files.backToRoot")}
 						</Link>
@@ -244,7 +250,7 @@ function FilesPage() {
 							<Link
 								to="/server/$server/files"
 								params={{ server: server.short_id }}
-								className="text-accent hover:underline"
+								className="text-accent hover:underline [.classic_&]:text-accent-soft-fg"
 							>
 								{t("server.files.backToRoot")}
 							</Link>
@@ -487,19 +493,18 @@ function Toolbar({
 	dir,
 	onNewFolder,
 	onPull,
-	onUploaded,
+	queue,
 }: {
 	server: MyServer;
 	dir: string;
 	onNewFolder: () => void;
 	onPull: () => void;
-	onUploaded: () => Promise<unknown>;
+	queue: UploadQueue;
 }) {
 	const { t } = useTranslation();
 	const input = useRef<HTMLInputElement>(null);
 	const canCreate = can(server, "file.create");
 	const canUpload = canCreate && can(server, "file.update");
-	const upload = useUpload(server, dir, onUploaded);
 
 	return (
 		<div className="flex flex-wrap items-center gap-2">
@@ -526,15 +531,9 @@ function Toolbar({
 						<Globe />
 						{t("server.files.pull")}
 					</Button>
-					<Button
-						variant="primary"
-						disabled={upload.pending}
-						onClick={() => input.current?.click()}
-					>
+					<Button variant="primary" onClick={() => input.current?.click()}>
 						<Upload />
-						{upload.pending
-							? t("server.files.uploading")
-							: t("server.files.upload")}
+						{t("server.files.upload")}
 					</Button>
 					<input
 						ref={input}
@@ -544,7 +543,7 @@ function Toolbar({
 						onChange={(event) => {
 							const chosen = [...(event.target.files ?? [])];
 							event.target.value = "";
-							if (chosen.length) upload.send(chosen);
+							if (chosen.length) queue.add(dir, chosen);
 						}}
 					/>
 				</>
@@ -553,47 +552,21 @@ function Toolbar({
 	);
 }
 
-function useUpload(
-	server: MyServer,
-	dir: string,
-	onUploaded: () => Promise<unknown>,
-) {
-	const { t } = useTranslation();
-	const [pending, setPending] = useState(false);
-	const send = async (files: File[]) => {
-		setPending(true);
-		try {
-			await uploadFiles(server.uuid, dir, files);
-			await onUploaded();
-			toast.success(t("server.files.uploaded", { count: files.length }));
-		} catch (error) {
-			toast.error(
-				t("server.files.uploadFailed", {
-					error: error instanceof Error ? error.message : String(error),
-				}),
-			);
-		} finally {
-			setPending(false);
-		}
-	};
-	return { pending, send };
-}
-
 /** The listing, which also takes files dropped onto it. */
 function UploadDropZone({
 	server,
 	dir,
-	onUploaded,
+	queue,
 	children,
 }: {
 	server: MyServer;
 	dir: string;
-	onUploaded: () => Promise<unknown>;
+	queue: UploadQueue;
 	children: React.ReactNode;
 }) {
 	const { t } = useTranslation();
 	const [over, setOver] = useState(false);
-	const upload = useUpload(server, dir, onUploaded);
+
 	const enabled = can(server, "file.create") && can(server, "file.update");
 	const hasFiles = (event: React.DragEvent) =>
 		event.dataTransfer.types.includes("Files");
@@ -619,15 +592,13 @@ function UploadDropZone({
 				event.preventDefault();
 				setOver(false);
 				const files = [...event.dataTransfer.files];
-				if (files.length) upload.send(files);
+				if (files.length) queue.add(dir, files);
 			}}
 		>
 			{children}
-			{over || upload.pending ? (
+			{over ? (
 				<div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-surface/80 text-sm font-medium text-fg">
-					{upload.pending
-						? t("server.files.uploading")
-						: t("server.files.dropToUpload", { dir })}
+					{t("server.files.dropToUpload", { dir })}
 				</div>
 			) : null}
 		</div>
@@ -754,9 +725,15 @@ function FileRow({
 							to="/server/$server/files"
 							params={params}
 							search={{ dir: location }}
-							className={nameClass}
+							className={cn(
+								nameClass,
+								"[.classic_&]:font-medium [.classic_&]:text-white",
+							)}
 						>
-							<Icon className="size-4 shrink-0 text-accent" aria-hidden />
+							<Icon
+								className="size-4 shrink-0 text-accent [.classic_&]:fill-current [.classic_&]:text-amber-300"
+								aria-hidden
+							/>
 							<span className="truncate">{file.name}</span>
 						</Link>
 					) : editable ? (
