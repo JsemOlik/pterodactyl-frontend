@@ -465,9 +465,15 @@ export const server = {
 			"Some uploads haven't finished. Signing out cancels them; files already uploaded stay.",
 		clearUploads: "Clear uploads",
 		dropToUpload: "Drop files and folders here",
-		readingDrop: "Reading files and folders…",
-		dropFailed:
-			"Couldn’t read all dropped files and folders. Nothing from this drop was uploaded.",
+		pickFiles: "Files",
+		pickFolder: "Folder",
+		folderPickerFailed:
+			"Couldn’t open this folder. Try dragging it onto the file list.",
+		emptySelection:
+			"The folder picker returned no files. Drag the folder onto the file list to upload empty folders.",
+		readingSelection: "Reading files and folders…",
+		selectionFailed:
+			"Couldn’t read all files and folders. Nothing from this selection was uploaded.",
 		pull: "From URL",
 		pullTitle: "Download from a URL",
 		pullBody:
