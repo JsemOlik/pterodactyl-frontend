@@ -4,6 +4,7 @@ import { AppSidebar, MobileNav } from "#/components/shell/app-sidebar";
 import { CommandPalette } from "#/components/shell/command-palette";
 import { ShellProvider } from "#/components/shell/shell-state";
 import { TopBar } from "#/components/shell/top-bar";
+import { UploadsProvider } from "#/components/uploads/uploads-provider";
 
 export const Route = createFileRoute("/_app")({
 	beforeLoad: async ({ context, location }) => {
@@ -18,18 +19,20 @@ export const Route = createFileRoute("/_app")({
 
 function AppLayout() {
 	return (
-		<ShellProvider>
-			<div className="flex min-h-dvh">
-				<AppSidebar />
-				<MobileNav />
-				<div className="flex min-w-0 flex-1 flex-col">
-					<TopBar />
-					<main id="main" className="flex flex-1 flex-col">
-						<Outlet />
-					</main>
+		<UploadsProvider>
+			<ShellProvider>
+				<div className="flex min-h-dvh">
+					<AppSidebar />
+					<MobileNav />
+					<div className="flex min-w-0 flex-1 flex-col">
+						<TopBar />
+						<main id="main" className="flex flex-1 flex-col">
+							<Outlet />
+						</main>
+					</div>
 				</div>
-			</div>
-			<CommandPalette />
-		</ShellProvider>
+				<CommandPalette />
+			</ShellProvider>
+		</UploadsProvider>
 	);
 }

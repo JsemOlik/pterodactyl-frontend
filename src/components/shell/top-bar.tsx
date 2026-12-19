@@ -10,12 +10,12 @@ import {
 	Sun,
 	UserRound,
 } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAccount } from "#/api/use-account";
 import { usePanelName } from "#/api/use-panel-name";
 import { useSignOut } from "#/api/use-sign-out";
-import { UploadPanel } from "#/components/server/files/upload-panel";
-import { totals } from "#/components/server/files/uploads";
+import { ConfirmDialog } from "#/components/confirm-dialog";
 import { Button } from "#/components/ui/button";
 import {
 	DropdownMenu,
@@ -30,8 +30,11 @@ import {
 } from "#/components/ui/dropdown-menu";
 import { Kbd } from "#/components/ui/kbd";
 import { Tooltip } from "#/components/ui/tooltip";
+import { UploadPanel } from "#/components/uploads/upload-panel";
+import { useUploadQueue } from "#/components/uploads/uploads-provider";
 import { UserAvatar } from "#/components/user-avatar";
 import { type ThemePreference, useTheme } from "#/lib/theme";
+import { totals } from "#/lib/uploads/queue";
 import { LogoMark } from "./logo";
 import { modKey, useShell } from "./shell-state";
 
@@ -112,51 +115,62 @@ function UserMenu() {
 	const { t } = useTranslation();
 	const account = useAccount();
 	const signOut = useSignOut();
-	const { uploads } = useShell();
+	const uploads = useUploadQueue();
+	const [confirming, setConfirming] = useState(false);
+	const leave = async () => {
+		uploads.cancel();
+		signOut();
+	};
 	return (
-		<DropdownMenu>
-			<DropdownMenuTrigger
-				aria-label={t("topbar.userMenu")}
-				className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full outline-offset-2 hover:opacity-90"
-			>
-				<UserAvatar
-					email={account.email}
-					name={account.name || account.username}
-					size={28}
-					className="bg-gradient-to-br from-gray-300 to-gray-400 text-gray-900 dark:from-gray-600 dark:to-gray-700 dark:text-gray-50"
-				/>
-			</DropdownMenuTrigger>
-			<DropdownMenuContent align="end" className="min-w-56">
-				<DropdownMenuGroup>
-					<DropdownMenuLabel className="flex flex-col gap-0.5 pb-1.5">
-						<span className="text-sm font-medium text-fg">
-							{account.name || account.username}
-						</span>
-						<span className="truncate">{account.email}</span>
-					</DropdownMenuLabel>
-				</DropdownMenuGroup>
-				<DropdownMenuSeparator />
-				<DropdownMenuItem render={<Link to="/account" />}>
-					<UserRound />
-					{t("user.account")}
-				</DropdownMenuItem>
-				<DropdownMenuSeparator />
-				<DropdownMenuItem
-					onClick={() => {
-						if (
-							totals(uploads.snapshot()).pending &&
-							!window.confirm(t("server.files.signOutUploads"))
-						)
-							return;
-						uploads.cancel();
-						signOut();
-					}}
+		<>
+			<DropdownMenu>
+				<DropdownMenuTrigger
+					aria-label={t("topbar.userMenu")}
+					className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full outline-offset-2 hover:opacity-90"
 				>
-					<LogOut />
-					{t("user.signOut")}
-				</DropdownMenuItem>
-			</DropdownMenuContent>
-		</DropdownMenu>
+					<UserAvatar
+						email={account.email}
+						name={account.name || account.username}
+						size={28}
+						className="bg-gradient-to-br from-gray-300 to-gray-400 text-gray-900 dark:from-gray-600 dark:to-gray-700 dark:text-gray-50"
+					/>
+				</DropdownMenuTrigger>
+				<DropdownMenuContent align="end" className="min-w-56">
+					<DropdownMenuGroup>
+						<DropdownMenuLabel className="flex flex-col gap-0.5 pb-1.5">
+							<span className="text-sm font-medium text-fg">
+								{account.name || account.username}
+							</span>
+							<span className="truncate">{account.email}</span>
+						</DropdownMenuLabel>
+					</DropdownMenuGroup>
+					<DropdownMenuSeparator />
+					<DropdownMenuItem render={<Link to="/account" />}>
+						<UserRound />
+						{t("user.account")}
+					</DropdownMenuItem>
+					<DropdownMenuSeparator />
+					<DropdownMenuItem
+						onClick={() => {
+							if (totals(uploads.snapshot().entries).pending)
+								setConfirming(true);
+							else void leave();
+						}}
+					>
+						<LogOut />
+						{t("user.signOut")}
+					</DropdownMenuItem>
+				</DropdownMenuContent>
+			</DropdownMenu>
+			<ConfirmDialog
+				open={confirming}
+				onOpenChange={setConfirming}
+				title={t("server.files.signOutUploadsTitle")}
+				description={t("server.files.signOutUploads")}
+				confirmLabel={t("user.signOut")}
+				onConfirm={leave}
+			/>
+		</>
 	);
 }
 
