@@ -11,7 +11,7 @@ import {
 	RotateCw,
 	X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "#/components/ui/button";
 import {
@@ -38,63 +38,109 @@ export function UploadPanel() {
 	const queue = useUploadQueue();
 	const { entries, speed } = useUploads();
 	const [open, setOpen] = useState(false);
+	const [dismiss, setDismiss] = useState<"closing" | "exiting" | null>(null);
+	const trigger = useRef<HTMLDivElement>(null);
 	const { sent, size, pending, done, failed } = totals(entries);
 	const busy = pending > 0;
+	const exiting = dismiss === "exiting" && !busy;
 
-	// A batch that went fine leaves by itself; failures stay until dealt with.
+	// Let the menu close first, then collapse the trigger. Keep a new
+	// batch visible even if it arrives during the exit animation.
 	useEffect(() => {
-		if (busy || failed || open || !entries.length) return;
-		const timer = setTimeout(() => queue.clear(), CLEAR_AFTER_MS);
+		if (busy || open) {
+			setDismiss(null);
+			return;
+		}
+		if (!entries.length) return;
+		if (exiting) {
+			let canceled = false;
+			const animations = trigger.current?.getAnimations() ?? [];
+			void Promise.allSettled(animations.map((a) => a.finished)).then(() => {
+				if (!canceled && queue.snapshot().entries === entries) {
+					queue.clear();
+					setDismiss(null);
+				}
+			});
+			return () => {
+				canceled = true;
+			};
+		}
+		if (failed || dismiss) return;
+		const timer = setTimeout(() => setDismiss("exiting"), CLEAR_AFTER_MS);
 		return () => clearTimeout(timer);
-	}, [busy, failed, open, entries.length, queue]);
-
+	}, [busy, failed, open, entries, queue, dismiss, exiting]);
 	if (!entries.length) return null;
 	const label = t("server.files.uploads");
 	const percent = percentOf(sent, size);
 
 	return (
-		<Popover open={open} onOpenChange={setOpen}>
-			<PopoverTrigger
-				render={
-					<Button variant="ghost" className="gap-2 px-2 text-xs tabular-nums" />
-				}
-				aria-label={label}
-			>
-				{busy ? (
-					<>
-						<ArrowUpFromLine />
-						<Progress
-							value={percent}
-							aria-label={label}
-							className="hidden w-16 sm:block"
-						/>
-						{percent}%
-					</>
-				) : failed > 0 ? (
-					<>
-						<CircleAlert className="text-danger" />
-						<span className="text-danger">
-							{t("server.files.uploadFailed", { count: failed })}
-						</span>
-					</>
-				) : (
-					<>
-						<Check className="text-success" />
-						{t("server.files.uploadCount", { done, count: entries.length })}
-					</>
+		<Popover
+			open={open}
+			onOpenChange={setOpen}
+			onOpenChangeComplete={(shown) => {
+				if (!shown && dismiss === "closing") setDismiss("exiting");
+			}}
+		>
+			<div
+				ref={trigger}
+				inert={exiting}
+				className={cn(
+					"grid transition-[grid-template-columns,opacity,translate] ease-(--ease-enter) starting:grid-cols-[0fr] starting:translate-y-1 starting:opacity-0",
+					exiting
+						? "grid-cols-[0fr] translate-y-1 opacity-0 duration-150 ease-(--ease-exit)"
+						: "grid-cols-[1fr] duration-200",
 				)}
-			</PopoverTrigger>
+			>
+				<div className="min-w-0 overflow-clip">
+					<PopoverTrigger
+						render={
+							<Button
+								variant="ghost"
+								className="gap-2 px-2 text-xs tabular-nums"
+							/>
+						}
+						aria-label={label}
+					>
+						{busy ? (
+							<>
+								<ArrowUpFromLine />
+								<Progress
+									value={percent}
+									aria-label={label}
+									className="hidden w-16 sm:block"
+								/>
+								{percent}%
+							</>
+						) : failed > 0 ? (
+							<>
+								<CircleAlert className="text-danger" />
+								<span className="text-danger">
+									{t("server.files.uploadFailed", { count: failed })}
+								</span>
+							</>
+						) : (
+							<>
+								<Check className="text-success" />
+								{t("server.files.uploadCount", { done, count: entries.length })}
+							</>
+						)}
+					</PopoverTrigger>
+				</div>
+			</div>
 			<PopoverContent
 				align="end"
-				className="w-[min(26rem,calc(100vw-1.5rem))] tabular-nums"
+				className={cn(
+					"w-[min(26rem,calc(100vw-1.5rem))] tabular-nums",
+					"transition-[opacity,scale,translate] duration-250 data-starting-style:-translate-y-2 data-starting-style:scale-95 data-ending-style:-translate-y-1 data-ending-style:scale-[0.97] data-ending-style:duration-150",
+				)}
 			>
 				<Summary
 					entries={entries}
 					speed={speed}
 					onCancelAll={() => queue.cancel()}
 					onClear={() => {
+						setDismiss("closing");
 						setOpen(false);
-						queue.clear();
 					}}
 				/>
 				<ul className="max-h-80 overflow-auto border-t border-border py-1">
