@@ -14,6 +14,8 @@ import { useTranslation } from "react-i18next";
 import { useAccount } from "#/api/use-account";
 import { usePanelName } from "#/api/use-panel-name";
 import { useSignOut } from "#/api/use-sign-out";
+import { UploadPanel } from "#/components/server/files/upload-panel";
+import { totals } from "#/components/server/files/uploads";
 import { Button } from "#/components/ui/button";
 import {
 	DropdownMenu,
@@ -110,6 +112,7 @@ function UserMenu() {
 	const { t } = useTranslation();
 	const account = useAccount();
 	const signOut = useSignOut();
+	const { uploads } = useShell();
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger
@@ -138,7 +141,17 @@ function UserMenu() {
 					{t("user.account")}
 				</DropdownMenuItem>
 				<DropdownMenuSeparator />
-				<DropdownMenuItem onClick={() => signOut()}>
+				<DropdownMenuItem
+					onClick={() => {
+						if (
+							totals(uploads.snapshot()).pending &&
+							!window.confirm(t("server.files.signOutUploads"))
+						)
+							return;
+						uploads.cancel();
+						signOut();
+					}}
+				>
 					<LogOut />
 					{t("user.signOut")}
 				</DropdownMenuItem>
@@ -169,6 +182,7 @@ export function TopBar() {
 				<CommandTrigger />
 			</div>
 			<div className="flex items-center gap-1">
+				<UploadPanel />
 				<ThemeMenu />
 				<UserMenu />
 			</div>

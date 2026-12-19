@@ -48,10 +48,9 @@ import {
 	toastFileError,
 	useRefreshFiles,
 } from "#/components/server/files/shared";
-import { UploadPanel } from "#/components/server/files/upload-panel";
-import { UploadQueue } from "#/components/server/files/uploads";
 import { can } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
+import { useShell } from "#/components/shell/shell-state";
 import { Button, buttonVariants } from "#/components/ui/button";
 import { Checkbox } from "#/components/ui/checkbox";
 import { DialogPresence } from "#/components/ui/dialog";
@@ -112,10 +111,6 @@ function FilesPage() {
 	);
 	const files = useMemo(() => sortFiles(list.data ?? []), [list.data]);
 	const refresh = useRefreshFiles(server.uuid);
-	const queue = useMemo(
-		() => new UploadQueue(server.uuid, refresh),
-		[server.uuid, refresh],
-	);
 	const [selected, setSelected] = useState<Set<string>>(new Set());
 	const [dialog, setDialog] = useState<Dialog | null>(null);
 
@@ -176,11 +171,9 @@ function FilesPage() {
 					dir={dir}
 					onNewFolder={() => setDialog({ kind: "folder" })}
 					onPull={() => setDialog({ kind: "pull" })}
-					queue={queue}
 				/>
 			</div>
 
-			<UploadPanel queue={queue} />
 			{selected.size > 0 ? (
 				<div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface-raised px-3 py-2 text-sm">
 					<span className="mr-auto font-medium">
@@ -223,7 +216,7 @@ function FilesPage() {
 				</div>
 			) : null}
 
-			<UploadDropZone server={server} dir={dir} queue={queue}>
+			<UploadDropZone server={server} dir={dir}>
 				{list.isPending ? (
 					<div className="flex flex-col gap-2 p-3">
 						<Skeleton className="h-8" />
@@ -493,15 +486,14 @@ function Toolbar({
 	dir,
 	onNewFolder,
 	onPull,
-	queue,
 }: {
 	server: MyServer;
 	dir: string;
 	onNewFolder: () => void;
 	onPull: () => void;
-	queue: UploadQueue;
 }) {
 	const { t } = useTranslation();
+	const { uploads } = useShell();
 	const input = useRef<HTMLInputElement>(null);
 	const canCreate = can(server, "file.create");
 	const canUpload = canCreate && can(server, "file.update");
@@ -543,7 +535,7 @@ function Toolbar({
 						onChange={(event) => {
 							const chosen = [...(event.target.files ?? [])];
 							event.target.value = "";
-							if (chosen.length) queue.add(dir, chosen);
+							if (chosen.length) uploads.add(server, dir, chosen);
 						}}
 					/>
 				</>
@@ -556,15 +548,14 @@ function Toolbar({
 function UploadDropZone({
 	server,
 	dir,
-	queue,
 	children,
 }: {
 	server: MyServer;
 	dir: string;
-	queue: UploadQueue;
 	children: React.ReactNode;
 }) {
 	const { t } = useTranslation();
+	const { uploads } = useShell();
 	const [over, setOver] = useState(false);
 
 	const enabled = can(server, "file.create") && can(server, "file.update");
@@ -592,7 +583,7 @@ function UploadDropZone({
 				event.preventDefault();
 				setOver(false);
 				const files = [...event.dataTransfer.files];
-				if (files.length) queue.add(dir, files);
+				if (files.length) uploads.add(server, dir, files);
 			}}
 		>
 			{children}

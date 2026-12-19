@@ -1,11 +1,15 @@
-import { useBlocker } from "@tanstack/react-router";
-import { ArrowUpFromLine, ChevronDown, RotateCw, X } from "lucide-react";
-import { useEffect, useId, useState, useSyncExternalStore } from "react";
+import { Popover } from "@base-ui/react/popover";
+import { Link } from "@tanstack/react-router";
+import { ArrowUpFromLine, Check, CircleAlert, RotateCw, X } from "lucide-react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
+import { useShell } from "#/components/shell/shell-state";
 import { Button } from "#/components/ui/button";
+import { popupClass } from "#/components/ui/dropdown-menu";
 import { formatBytes } from "#/lib/units";
+import { cn } from "#/lib/utils";
 import { join } from "./paths";
-import { totals, type UploadQueue } from "./uploads";
+import { totals } from "./uploads";
 
 function Meter({
 	sent,
@@ -27,10 +31,10 @@ function Meter({
 	);
 }
 
-export function UploadPanel({ queue }: { queue: UploadQueue }) {
+export function UploadPanel() {
 	const { t } = useTranslation();
-	const id = useId();
-	const [expanded, setExpanded] = useState(false);
+	const { uploads: queue } = useShell();
+	const [open, setOpen] = useState(false);
 	const entries = useSyncExternalStore(queue.subscribe, queue.snapshot);
 	const { sent, size, pending, done, failed } = totals(entries);
 	const canceled = entries.length - pending - done - failed;
@@ -39,140 +43,183 @@ export function UploadPanel({ queue }: { queue: UploadQueue }) {
 			sent: formatBytes(sent),
 			size: formatBytes(size),
 		});
-	useEffect(() => () => queue.cancel(), [queue]);
-	useBlocker({
-		shouldBlockFn: ({ current, next }) =>
-			Boolean(pending) &&
-			current.pathname !== next.pathname &&
-			!window.confirm(t("server.files.leaveUploads")),
-		enableBeforeUnload: Boolean(pending),
-	});
+	const busy = pending > 0;
+	useEffect(() => {
+		if (!busy) return;
+		const warn = (event: BeforeUnloadEvent) => {
+			event.preventDefault();
+			event.returnValue = true;
+		};
+		window.addEventListener("beforeunload", warn);
+		return () => window.removeEventListener("beforeunload", warn);
+	}, [busy]);
 	if (!entries.length) return null;
 	const label = t("server.files.uploads");
+	const count = t("server.files.uploadCount", { done, count: entries.length });
+	const percent = size ? Math.floor((100 * sent) / size) : 0;
+	const Icon = failed
+		? CircleAlert
+		: busy
+			? ArrowUpFromLine
+			: canceled
+				? X
+				: Check;
 	return (
-		<section
-			aria-label={label}
-			className="rounded-lg border border-border bg-surface text-sm tabular-nums"
-		>
-			<div className="flex items-center gap-2 pr-3">
-				<button
-					type="button"
-					className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-lg p-3 text-left hover:bg-hover"
-					aria-expanded={expanded}
-					aria-controls={id}
-					onClick={() => setExpanded(!expanded)}
-				>
-					<ArrowUpFromLine className="size-4 shrink-0 text-accent-soft-fg" />
-					<div className="min-w-0 flex-1 space-y-2">
-						<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-							<span className="font-medium">{label}</span>
-							<span className="text-xs text-fg-muted" aria-live="polite">
-								{t("server.files.uploadCount", { done, count: entries.length })}
-							</span>
-							{canceled > 0 && (
-								<span className="text-xs text-fg-muted">
-									{t("server.files.cancelCount", { count: canceled })}
-								</span>
-							)}
-							{failed > 0 && (
-								<span className="text-xs text-danger">
-									{t("server.files.uploadFailed", { count: failed })}
-								</span>
-							)}
-							{pending > 0 && (
-								<span className="ml-auto text-xs text-fg-muted">
-									{bytes(sent, size)} ·{" "}
-									{size ? Math.floor((100 * sent) / size) : 0}%
-								</span>
-							)}
-						</div>
-						{pending > 0 && <Meter sent={sent} size={size} label={label} />}
-					</div>
-					<ChevronDown className={expanded ? "size-4 rotate-180" : "size-4"} />
-				</button>
-				{pending ? (
-					<Button size="sm" onClick={() => queue.cancel()}>
-						{t("server.files.cancelAll")}
-					</Button>
-				) : (
-					<Button
-						variant="ghost"
-						size="icon-sm"
-						aria-label={t("common.close")}
-						onClick={() => {
-							queue.clear();
-							setExpanded(false);
-						}}
-					>
-						<X />
-					</Button>
-				)}
-			</div>
-			<ul
-				hidden={!expanded}
-				id={id}
-				className="max-h-72 divide-y divide-border overflow-auto border-t border-border"
+		<Popover.Root open={open} onOpenChange={setOpen}>
+			<Popover.Trigger
+				render={
+					<Button variant="ghost" className="gap-2 px-2 text-xs tabular-nums" />
+				}
+				aria-label={label}
+				title={count}
 			>
-				{expanded &&
-					entries.map(({ id, dir, file, status, sent, error }) => {
-						const active = status === "sending";
-						const cancelable = active || status === "queued";
-						const path = join(dir, file.name);
-						return (
-							<li key={id} className="flex items-center gap-3 px-3 py-2">
-								<div className="min-w-0 flex-1 space-y-1.5">
-									<div className="flex flex-wrap items-center gap-x-3">
-										<span className="mr-auto truncate font-medium" title={path}>
-											{path}
-										</span>
-										<span className="text-xs text-fg-muted">
-											{active
-												? sent === file.size
-													? t("server.files.finishing")
-													: bytes(sent, file.size)
-												: formatBytes(file.size)}
-											{status === "queued" && (
-												<> · {t("server.files.queued")}</>
-											)}
-											{status === "done" && (
-												<> · {t("server.files.complete")}</>
-											)}
-											{status === "canceled" && (
-												<> · {t("server.files.canceled")}</>
-											)}
-										</span>
-									</div>
-									{active && (
-										<Meter sent={sent} size={file.size} label={path} />
-									)}
-									{error && (
-										<p className="text-xs text-danger wrap-anywhere">{error}</p>
-									)}
-								</div>
-								{cancelable && (
-									<Button
-										variant="ghost"
-										size="icon-sm"
-										aria-label={t("server.files.cancelUpload", { name: path })}
-										onClick={() => queue.cancel(id)}
-									>
-										<X />
+				<Icon className={failed ? "text-danger" : "text-fg"} />
+				{busy ? (
+					<>
+						<span className="hidden w-16 sm:block">
+							<Meter sent={sent} size={size} label={label} />
+						</span>
+						{percent}%
+					</>
+				) : (
+					<span>
+						{done}/{entries.length}
+					</span>
+				)}
+			</Popover.Trigger>
+			<Popover.Portal>
+				<Popover.Positioner align="end" sideOffset={8} className="z-50">
+					<Popover.Popup
+						className={cn(
+							popupClass,
+							"w-[min(26rem,calc(100vw-1.5rem))] max-h-(--available-height) overflow-auto p-0 tabular-nums",
+						)}
+					>
+						<div className="space-y-2 p-3">
+							<div className="flex items-center justify-between gap-2">
+								<Popover.Title className="font-semibold">{label}</Popover.Title>
+								{busy ? (
+									<Button size="sm" onClick={() => queue.cancel()}>
+										{t("server.files.cancelAll")}
 									</Button>
-								)}
-								{status === "failed" && (
+								) : (
 									<Button
 										size="sm"
-										aria-label={t("server.files.retryUpload", { name: path })}
-										onClick={() => queue.retry(id)}
+										onClick={() => {
+											setOpen(false);
+											queue.clear();
+										}}
 									>
-										<RotateCw />
-										{t("errors.retry")}
+										{t("server.files.clearUploads")}
 									</Button>
 								)}
-							</li>
-						);
-					})}
-			</ul>
-		</section>
+							</div>
+							<div
+								className="flex flex-wrap gap-x-2 text-xs text-fg-muted"
+								aria-live="polite"
+							>
+								<span>{count}</span>
+								{canceled > 0 && (
+									<span>
+										{t("server.files.cancelCount", { count: canceled })}
+									</span>
+								)}
+								{failed > 0 && (
+									<span className="text-danger">
+										{t("server.files.uploadFailed", { count: failed })}
+									</span>
+								)}
+								{busy && <span className="ml-auto">{bytes(sent, size)}</span>}
+							</div>
+							{busy && <Meter sent={sent} size={size} label={label} />}
+						</div>
+						<ul className="max-h-80 divide-y divide-border overflow-auto border-t border-border">
+							{entries.map(({ server, id, dir, file, status, sent, error }) => {
+								const active = status === "sending";
+								const cancelable = active || status === "queued";
+								const path = join(dir, file.name);
+								const destination = `${server.name} · ${path}`;
+								return (
+									<li key={id} className="flex items-center gap-3 px-3 py-2">
+										<div className="min-w-0 flex-1 space-y-1.5">
+											<Link
+												to="/server/$server/files"
+												params={{ server: server.short_id }}
+												search={{ dir }}
+												onClick={() => setOpen(false)}
+												title={destination}
+												className="block truncate text-xs text-fg-muted hover:underline"
+											>
+												{server.name} · {dir}
+											</Link>
+											<div className="flex flex-wrap items-center gap-x-3">
+												<span
+													className="mr-auto truncate font-medium"
+													title={path}
+												>
+													{file.name}
+												</span>
+												<span className="text-xs text-fg-muted">
+													{active
+														? sent === file.size
+															? t("server.files.finishing")
+															: bytes(sent, file.size)
+														: formatBytes(file.size)}
+													{status === "queued" && (
+														<> · {t("server.files.queued")}</>
+													)}
+													{status === "done" && (
+														<> · {t("server.files.complete")}</>
+													)}
+													{status === "canceled" && (
+														<> · {t("server.files.canceled")}</>
+													)}
+												</span>
+											</div>
+											{active && (
+												<Meter
+													sent={sent}
+													size={file.size}
+													label={destination}
+												/>
+											)}
+											{error && (
+												<p className="text-xs text-danger wrap-anywhere">
+													{error}
+												</p>
+											)}
+										</div>
+										{cancelable && (
+											<Button
+												variant="ghost"
+												size="icon-sm"
+												aria-label={t("server.files.cancelUpload", {
+													name: destination,
+												})}
+												onClick={() => queue.cancel(id)}
+											>
+												<X />
+											</Button>
+										)}
+										{status === "failed" && (
+											<Button
+												size="sm"
+												aria-label={t("server.files.retryUpload", {
+													name: destination,
+												})}
+												onClick={() => queue.retry(id)}
+											>
+												<RotateCw />
+												{t("errors.retry")}
+											</Button>
+										)}
+									</li>
+								);
+							})}
+						</ul>
+					</Popover.Popup>
+				</Popover.Positioner>
+			</Popover.Portal>
+		</Popover.Root>
 	);
 }

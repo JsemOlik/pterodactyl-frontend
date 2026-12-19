@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
 	createContext,
 	type ReactNode,
@@ -7,10 +8,13 @@ import {
 	useMemo,
 	useState,
 } from "react";
+import { listMyServerFilesQueryKey } from "#/api/generated/@tanstack/react-query.gen";
+import { UploadQueue } from "#/components/server/files/uploads";
 
 const SIDEBAR_KEY = "panel:sidebar-collapsed";
 
 interface ShellState {
+	uploads: UploadQueue;
 	sidebarCollapsed: boolean;
 	toggleSidebar: () => void;
 	mobileNavOpen: boolean;
@@ -30,6 +34,16 @@ function readCollapsed(): boolean {
 }
 
 export function ShellProvider({ children }: { children: ReactNode }) {
+	const queryClient = useQueryClient();
+	const [uploads] = useState(
+		() =>
+			new UploadQueue((server) =>
+				queryClient.invalidateQueries({
+					queryKey: listMyServerFilesQueryKey({ path: { server } }),
+				}),
+			),
+	);
+	useEffect(() => () => uploads.cancel(), [uploads]);
 	const [sidebarCollapsed, setCollapsed] = useState(readCollapsed);
 	const [mobileNavOpen, setMobileNavOpen] = useState(false);
 	const [commandOpen, setCommandOpen] = useState(false);
@@ -65,6 +79,7 @@ export function ShellProvider({ children }: { children: ReactNode }) {
 
 	const value = useMemo(
 		() => ({
+			uploads,
 			sidebarCollapsed,
 			toggleSidebar,
 			mobileNavOpen,
@@ -72,7 +87,7 @@ export function ShellProvider({ children }: { children: ReactNode }) {
 			commandOpen,
 			setCommandOpen,
 		}),
-		[sidebarCollapsed, toggleSidebar, mobileNavOpen, commandOpen],
+		[uploads, sidebarCollapsed, toggleSidebar, mobileNavOpen, commandOpen],
 	);
 
 	return (
