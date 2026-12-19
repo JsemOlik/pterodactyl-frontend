@@ -1,4 +1,10 @@
 import {
+	type ConflictChoice,
+	copyName,
+	type Existing,
+	listDestination,
+} from "./conflicts";
+import {
 	readSelection,
 	type UploadInput,
 	type UploadSelection,
@@ -13,10 +19,14 @@ export type UploadStatus =
 	| "sending"
 	| "done"
 	| "failed"
+	| "skipped"
 	| "canceled";
 
 export type Upload = UploadInput & {
 	id: number;
+	batch: number;
+	policy?: ConflictChoice;
+	filename?: string;
 	server: Destination;
 	/** File bytes sent so far. */
 	sent: number;
@@ -38,9 +48,11 @@ export function totals(entries: readonly Upload[]) {
 	let done = 0;
 	let failed = 0;
 	let canceled = 0;
+	let skipped = 0;
 	for (const item of entries) {
 		if (item.status === "failed") failed++;
 		else if (item.status === "canceled") canceled++;
+		else if (item.status === "skipped") skipped++;
 		else {
 			if (item.status === "done") done++;
 			else pending++;
@@ -48,7 +60,7 @@ export function totals(entries: readonly Upload[]) {
 			size += item.source.size;
 		}
 	}
-	return { sent, size, pending, done, failed, canceled };
+	return { sent, size, pending, done, failed, canceled, skipped };
 }
 
 /** The bytes left to send and, once there's a measured speed, how long that takes. */
@@ -87,7 +99,19 @@ export class TransferRate {
 	}
 }
 
-type State = { entries: readonly Upload[]; speed?: number };
+export type Conflict = {
+	item: Upload;
+	existing: Existing;
+	suggestion: string;
+	canOverwrite: boolean;
+	more: boolean;
+	choose: (choice: ConflictChoice, applyAll: boolean) => void;
+};
+type State = {
+	entries: readonly Upload[];
+	speed?: number;
+	conflict?: Conflict;
+};
 
 /**
  * Uploads files one after another, so two drops onto the same path can't interleave.
@@ -99,6 +123,7 @@ export class UploadQueue {
 	private state: State = { entries: [] };
 	private listeners = new Set<() => void>();
 	private nextId = 0;
+	private nextBatch = 0;
 	private scans = new Set<AbortController>();
 	private current?: { id: number; controller: AbortController; sent: number };
 	private rate?: TransferRate;
@@ -112,6 +137,7 @@ export class UploadQueue {
 			/** Everything queued has finished. */
 			settled?: (result: Settled) => void;
 			send?: typeof uploadFile;
+			list?: typeof listDestination;
 			createFolder?: typeof createFolder;
 			now?: () => number;
 		},
@@ -167,8 +193,12 @@ export class UploadQueue {
 
 	private enqueue(server: Destination, inputs: UploadInput[]) {
 		// Finished uploads make way for the new ones; failed ones stay until retried or cleared.
+		const batch = this.nextBatch++;
 		const kept = this.state.entries.filter(
-			(item) => item.status !== "done" && item.status !== "canceled",
+			(item) =>
+				item.status !== "done" &&
+				item.status !== "canceled" &&
+				item.status !== "skipped",
 		);
 		const busy = kept.some(
 			(item) => item.status === "queued" || item.status === "sending",
@@ -178,6 +208,7 @@ export class UploadQueue {
 				...(busy ? this.state.entries : kept),
 				...inputs.map(({ dir, source }) => ({
 					id: this.nextId++,
+					batch,
 					server: {
 						uuid: server.uuid,
 						name: server.name,
@@ -217,7 +248,14 @@ export class UploadQueue {
 		this.publish({
 			entries: this.state.entries.map((item) =>
 				item.id === id && item.status === "failed"
-					? { ...item, status: "queued", sent: 0, error: undefined }
+					? {
+							...item,
+							batch: this.nextBatch++,
+							policy: undefined,
+							status: "queued",
+							sent: 0,
+							error: undefined,
+						}
 					: item,
 			),
 		});
@@ -264,6 +302,100 @@ export class UploadQueue {
 		this.publish({ speed: undefined });
 	}
 
+	private ask(
+		item: Upload,
+		existing: Existing,
+		suggestion: string,
+		canOverwrite: boolean,
+		signal: AbortSignal,
+	) {
+		const remaining = (other: Upload) =>
+			other.batch === item.batch &&
+			other.status === "queued" &&
+			!("kind" in other.source);
+		return new Promise<ConflictChoice>((resolve, reject) => {
+			const abort = () => {
+				this.publish({ conflict: undefined });
+				reject(signal.reason);
+			};
+			signal.addEventListener("abort", abort, { once: true });
+			const choose = (choice: ConflictChoice, applyAll: boolean) => {
+				if (
+					this.state.conflict?.choose !== choose ||
+					(choice === "overwrite" && !canOverwrite)
+				)
+					return;
+				signal.removeEventListener("abort", abort);
+				this.publish({
+					conflict: undefined,
+					entries: applyAll
+						? this.state.entries.map((other) =>
+								remaining(other) ? { ...other, policy: choice } : other,
+							)
+						: this.state.entries,
+				});
+				resolve(choice);
+			};
+			this.publish({
+				conflict: {
+					item,
+					existing,
+					suggestion,
+					canOverwrite,
+					more: this.state.entries.some(remaining),
+					choose,
+				},
+			});
+		});
+	}
+
+	private async destination(item: Upload, signal: AbortSignal) {
+		const name = item.filename ?? item.source.name;
+		const list = this.options.list ?? listDestination;
+		const suggest = (listing: Existing[]) => {
+			const taken = new Set(listing.map((e) => e.name));
+			for (const other of this.state.entries) {
+				if (
+					other.server.uuid === item.server.uuid &&
+					other.dir === item.dir &&
+					other.status === "queued"
+				)
+					taken.add(other.filename ?? other.source.name);
+			}
+			return copyName(name, taken);
+		};
+		let entries = await list(item.server.uuid, item.dir, signal);
+		let choice = item.policy;
+		while (true) {
+			signal.throwIfAborted();
+			const existing = entries.find((e) => e.name === name);
+			if (!existing) return name;
+			const canOverwrite =
+				existing.file && !existing.directory && !existing.symlink;
+			if (choice === "skip") return null;
+			if (choice === "keep") return suggest(entries);
+			if (choice === "overwrite" && canOverwrite) return name;
+			const selected = await this.ask(
+				item,
+				existing,
+				suggest(entries),
+				canOverwrite,
+				signal,
+			);
+			signal.throwIfAborted();
+			if (selected === "skip") return null;
+			// Refresh after the prompt. Never replace a different version on
+			// the strength of the size and timestamp shown for the old one.
+			entries = await list(item.server.uuid, item.dir, signal);
+			if (selected === "keep") return suggest(entries);
+			const latest = entries.find((e) => e.name === name);
+			choice =
+				latest?.modified === existing.modified && latest.size === existing.size
+					? "overwrite"
+					: undefined;
+		}
+	}
+
 	private async run() {
 		if (this.current) return;
 		const item = this.state.entries.find((entry) => entry.status === "queued");
@@ -295,12 +427,20 @@ export class UploadQueue {
 					controller.signal,
 				);
 			} else {
+				const filename = await this.destination(item, controller.signal);
+				controller.signal.throwIfAborted();
+				if (filename === null) {
+					this.patch(item.id, { status: "skipped" });
+					return;
+				}
+				if (filename !== item.source.name) this.patch(item.id, { filename });
 				await (this.options.send ?? uploadFile)(
 					item.server.uuid,
 					item.dir,
 					item.source,
 					controller.signal,
 					progress,
+					filename,
 				);
 			}
 			progress(item.source.size);

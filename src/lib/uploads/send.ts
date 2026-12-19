@@ -8,6 +8,7 @@ export async function uploadFile(
 	file: File,
 	signal: AbortSignal,
 	progress: (bytes: number) => void,
+	filename = file.name,
 ) {
 	// Wings consumes the signed URL on first use, including aborted requests.
 	const { data } = await getMyServerFileUpload({
@@ -19,7 +20,7 @@ export async function uploadFile(
 	const url = new URL(data.url);
 	url.searchParams.set("directory", dir);
 	const form = new FormData();
-	form.append("files", file, file.name);
+	form.append("files", file, filename);
 	await new Promise<void>((resolve, reject) => {
 		const xhr = new XMLHttpRequest();
 		const abort = () => xhr.abort();
