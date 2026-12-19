@@ -6,10 +6,10 @@ import { useTranslation } from "react-i18next";
 import { useShell } from "#/components/shell/shell-state";
 import { Button } from "#/components/ui/button";
 import { popupClass } from "#/components/ui/dropdown-menu";
-import { formatBytes } from "#/lib/units";
+import { formatBytes, formatUptime } from "#/lib/units";
 import { cn } from "#/lib/utils";
 import { join } from "./paths";
-import { totals } from "./uploads";
+import { estimates, totals } from "./uploads";
 
 function Meter({
 	sent,
@@ -31,12 +31,46 @@ function Meter({
 	);
 }
 
+function TransferStats({
+	speed,
+	seconds,
+}: {
+	speed?: number;
+	seconds?: number;
+}) {
+	const { t } = useTranslation();
+	return (
+		<div className="flex flex-wrap justify-between gap-x-2 text-xs text-fg-muted">
+			{speed === undefined ? (
+				t("server.files.uploadEstimating")
+			) : (
+				<>
+					<span>
+						{t("server.files.uploadSpeed", {
+							speed: formatBytes(Math.round(speed)),
+						})}
+					</span>
+					<span>
+						{seconds
+							? t("server.files.uploadRemaining", {
+									time: formatUptime(seconds * 1000),
+								})
+							: t("server.files.uploadWaiting")}
+					</span>
+				</>
+			)}
+		</div>
+	);
+}
+
 export function UploadPanel() {
 	const { t } = useTranslation();
 	const { uploads: queue } = useShell();
 	const [open, setOpen] = useState(false);
 	const entries = useSyncExternalStore(queue.subscribe, queue.snapshot);
 	const { sent, size, pending, done, failed } = totals(entries);
+	const { speed, overallSpeed, fileSeconds, totalSeconds, queued } =
+		estimates(entries);
 	const canceled = entries.length - pending - done - failed;
 	const bytes = (sent: number, size: number) =>
 		t("server.files.uploadBytes", {
@@ -132,9 +166,18 @@ export function UploadPanel() {
 								{busy && <span className="ml-auto">{bytes(sent, size)}</span>}
 							</div>
 							{busy && <Meter sent={sent} size={size} label={label} />}
+							{busy &&
+								(sent === size ? (
+									<p className="text-xs text-fg-muted">
+										{t("server.files.finishing")}
+									</p>
+								) : (
+									<TransferStats speed={overallSpeed} seconds={totalSeconds} />
+								))}
 						</div>
 						<ul className="max-h-80 divide-y divide-border overflow-auto border-t border-border">
 							{entries.map(({ server, id, dir, file, status, sent, error }) => {
+								const queuedSeconds = queued.get(id);
 								const active = status === "sending";
 								const cancelable = active || status === "queued";
 								const path = join(dir, file.name);
@@ -182,6 +225,16 @@ export function UploadPanel() {
 													size={file.size}
 													label={destination}
 												/>
+											)}
+											{active && sent < file.size && (
+												<TransferStats speed={speed} seconds={fileSeconds} />
+											)}
+											{queuedSeconds !== undefined && (
+												<p className="text-xs text-fg-muted">
+													{t("server.files.uploadQueuedEta", {
+														time: formatUptime(queuedSeconds * 1000),
+													})}
+												</p>
 											)}
 											{error && (
 												<p className="text-xs text-danger wrap-anywhere">
