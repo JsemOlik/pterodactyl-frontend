@@ -321,7 +321,8 @@ function UploadRow({
 	const { t } = useTranslation();
 	const { icon: Icon, className } = statusIcons[item.status];
 	const sending = item.status === "sending";
-	const name = `${item.server.name} · ${item.dir === "/" ? "" : item.dir}/${item.file.name}`;
+	const folder = "kind" in item.source;
+	const name = `${item.server.name} · ${item.dir === "/" ? "" : item.dir}/${item.source.name}`;
 
 	return (
 		<li className="grid grid-cols-[1rem_minmax(0,1fr)_1.75rem] items-center gap-x-2.5 px-3 py-1.5">
@@ -333,26 +334,28 @@ function UploadRow({
 							"truncate text-sm",
 							item.status === "canceled" && "text-fg-subtle line-through",
 						)}
-						title={item.file.name}
+						title={item.source.name}
 					>
-						{item.file.name}
+						{item.source.name}
 						<span className="sr-only">, {t(statusLabels[item.status])}</span>
 					</span>
 					<span className="shrink-0 text-xs text-fg-muted">
-						{sending
-							? item.sent >= item.file.size
-								? t("server.files.finishing")
-								: t("server.files.uploadBytes", {
-										sent: formatBytes(item.sent),
-										size: formatBytes(item.file.size),
-									})
-							: formatBytes(item.file.size)}
+						{folder
+							? t("server.files.location")
+							: sending
+								? item.sent >= item.source.size
+									? t("server.files.finishing")
+									: t("server.files.uploadBytes", {
+											sent: formatBytes(item.sent),
+											size: formatBytes(item.source.size),
+										})
+								: formatBytes(item.source.size)}
 					</span>
 				</div>
-				{sending ? (
+				{sending && !folder ? (
 					<Progress
-						value={percentOf(item.sent, item.file.size)}
-						aria-label={item.file.name}
+						value={percentOf(item.sent, item.source.size)}
+						aria-label={item.source.name}
 						className="mt-1.5"
 					/>
 				) : null}

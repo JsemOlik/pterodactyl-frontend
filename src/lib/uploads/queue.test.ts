@@ -168,7 +168,7 @@ describe("UploadQueue", () => {
 		requests[1].reject(new Error("failure"));
 		await flush();
 		queue.add(paper, "/", [bytes(1, "c")]);
-		expect(queue.snapshot().entries.map((item) => item.file.name)).toEqual([
+		expect(queue.snapshot().entries.map((item) => item.source.name)).toEqual([
 			"b",
 			"c",
 		]);

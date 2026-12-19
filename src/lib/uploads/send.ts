@@ -1,4 +1,4 @@
-import { getMyServerFileUpload } from "#/api/generated";
+import { createMyServerFolder, getMyServerFileUpload } from "#/api/generated";
 import i18n from "#/i18n";
 
 /** Sends one file straight to Wings with a one-time upload URL, reporting the file bytes sent so far. */
@@ -47,5 +47,19 @@ export async function uploadFile(
 		signal.addEventListener("abort", abort, { once: true });
 		progress(0);
 		xhr.send(form);
+	});
+}
+
+export async function createFolder(
+	server: string,
+	root: string,
+	name: string,
+	signal: AbortSignal,
+) {
+	await createMyServerFolder({
+		path: { server },
+		body: { root, name },
+		signal,
+		throwOnError: true,
 	});
 }

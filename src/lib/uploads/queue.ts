@@ -1,4 +1,5 @@
-import { uploadFile } from "./send";
+import { readDrop, type UploadInput } from "./drop";
+import { createFolder, uploadFile } from "./send";
 
 /** Where an upload goes. */
 export type Destination = { uuid: string; name: string; short_id: string };
@@ -10,11 +11,9 @@ export type UploadStatus =
 	| "failed"
 	| "canceled";
 
-export type Upload = {
+export type Upload = UploadInput & {
 	id: number;
 	server: Destination;
-	dir: string;
-	file: File;
 	/** File bytes sent so far. */
 	sent: number;
 	status: UploadStatus;
@@ -42,7 +41,7 @@ export function totals(entries: readonly Upload[]) {
 			if (item.status === "done") done++;
 			else pending++;
 			sent += item.sent;
-			size += item.file.size;
+			size += item.source.size;
 		}
 	}
 	return { sent, size, pending, done, failed, canceled };
@@ -96,6 +95,7 @@ export class UploadQueue {
 	private state: State = { entries: [] };
 	private listeners = new Set<() => void>();
 	private nextId = 0;
+	private scans = new Set<AbortController>();
 	private current?: { id: number; controller: AbortController; sent: number };
 	private rate?: TransferRate;
 	private lastSample = 0;
@@ -108,6 +108,7 @@ export class UploadQueue {
 			/** Everything queued has finished. */
 			settled?: (result: Settled) => void;
 			send?: typeof uploadFile;
+			createFolder?: typeof createFolder;
 			now?: () => number;
 		},
 	) {}
@@ -139,6 +140,28 @@ export class UploadQueue {
 	}
 
 	add(server: Destination, dir: string, files: File[]) {
+		this.enqueue(
+			server,
+			files.map((source) => ({ dir, source })),
+		);
+	}
+
+	async drop(
+		server: Destination,
+		dir: string,
+		transfer: DataTransfer,
+		controller: AbortController,
+	) {
+		this.scans.add(controller);
+		try {
+			const inputs = await readDrop(transfer, dir, controller.signal);
+			if (!controller.signal.aborted) this.enqueue(server, inputs);
+		} finally {
+			this.scans.delete(controller);
+		}
+	}
+
+	private enqueue(server: Destination, inputs: UploadInput[]) {
 		// Finished uploads make way for the new ones; failed ones stay until retried or cleared.
 		const kept = this.state.entries.filter(
 			(item) => item.status !== "done" && item.status !== "canceled",
@@ -149,7 +172,7 @@ export class UploadQueue {
 		this.publish({
 			entries: [
 				...(busy ? this.state.entries : kept),
-				...files.map((file) => ({
+				...inputs.map(({ dir, source }) => ({
 					id: this.nextId++,
 					server: {
 						uuid: server.uuid,
@@ -157,7 +180,7 @@ export class UploadQueue {
 						short_id: server.short_id,
 					},
 					dir,
-					file,
+					source,
 					sent: 0,
 					status: "queued" as const,
 				})),
@@ -168,6 +191,7 @@ export class UploadQueue {
 
 	/** Cancels one upload, or all of them. */
 	cancel(id?: number) {
+		if (id === undefined) for (const scan of this.scans) scan.abort();
 		this.publish({
 			entries: this.state.entries.map((item) =>
 				(id === undefined || item.id === id) &&
@@ -259,16 +283,25 @@ export class UploadQueue {
 			current.sent = sent;
 		};
 		try {
-			await (this.options.send ?? uploadFile)(
-				item.server.uuid,
-				item.dir,
-				item.file,
-				controller.signal,
-				progress,
-			);
-			progress(item.file.size);
+			if ("kind" in item.source) {
+				await (this.options.createFolder ?? createFolder)(
+					item.server.uuid,
+					item.dir,
+					item.source.name,
+					controller.signal,
+				);
+			} else {
+				await (this.options.send ?? uploadFile)(
+					item.server.uuid,
+					item.dir,
+					item.source,
+					controller.signal,
+					progress,
+				);
+			}
+			progress(item.source.size);
 			if (!controller.signal.aborted)
-				this.patch(item.id, { status: "done", sent: item.file.size });
+				this.patch(item.id, { status: "done", sent: item.source.size });
 		} catch (error) {
 			if (!controller.signal.aborted)
 				this.patch(item.id, {

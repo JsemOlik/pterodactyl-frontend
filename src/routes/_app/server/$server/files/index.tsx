@@ -566,7 +566,7 @@ function UploadDropZone({
 		// biome-ignore lint/a11y/noStaticElementInteractions: dropping is a shortcut; the Upload button does the same
 		<div
 			className={cn(
-				"relative overflow-hidden rounded-lg border border-border bg-surface",
+				"relative overflow-clip rounded-lg border border-border bg-surface",
 				over && "border-accent ring-2 ring-accent/30",
 			)}
 			onDragOver={(event) => {
@@ -582,14 +582,45 @@ function UploadDropZone({
 				if (!enabled || !hasFiles(event)) return;
 				event.preventDefault();
 				setOver(false);
-				const files = [...event.dataTransfer.files];
-				if (files.length) uploads.add(server, dir, files);
+				const controller = new AbortController();
+				let toastId: string | number | undefined;
+				const id = setTimeout(() => {
+					toastId = toast.loading(t("server.files.readingDrop"), {
+						action: {
+							label: t("common.cancel"),
+							onClick: () => controller.abort(),
+						},
+					});
+				}, 300);
+				void uploads
+					.drop(server, dir, event.dataTransfer, controller)
+					.catch(() => {
+						if (!controller.signal.aborted)
+							toast.error(t("server.files.dropFailed"));
+					})
+					.finally(() => {
+						clearTimeout(id);
+						if (toastId !== undefined) toast.dismiss(toastId);
+					});
 			}}
 		>
 			{children}
 			{over ? (
-				<div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-surface/80 text-sm font-medium text-fg">
-					{t("server.files.dropToUpload", { dir })}
+				<div className="pointer-events-none absolute inset-0 z-10 bg-surface/80 p-2">
+					<div className="sticky top-16 mx-auto flex w-fit max-w-full items-center gap-3 rounded-lg border border-border-strong bg-surface-raised px-4 py-2.5 text-sm shadow-xs">
+						<Upload aria-hidden className="size-5 shrink-0 text-link" />
+						<div className="min-w-0">
+							<p className="font-medium text-fg">
+								{t("server.files.dropToUpload")}
+							</p>
+							<p
+								className="truncate text-left font-mono text-xs text-fg-muted"
+								dir="rtl"
+							>
+								<bdi dir="ltr">{dir}</bdi>
+							</p>
+						</div>
+					</div>
 				</div>
 			) : null}
 		</div>
