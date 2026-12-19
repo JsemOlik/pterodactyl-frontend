@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { readDrop } from "./drop";
 import { UploadQueue } from "./queue";
+import { readSelection } from "./selection";
 
 function file(name: string) {
 	return {
@@ -46,7 +46,11 @@ describe("folder drops", () => {
 			file("loose.txt"),
 			folder("other", [folder("empty")]),
 		);
-		const reading = readDrop(data, "/backups", new AbortController().signal);
+		const reading = readSelection(
+			data,
+			"/backups",
+			new AbortController().signal,
+		);
 		for (const item of Array.from(data.items))
 			item.webkitGetAsEntry = () => null;
 		const result = await reading;
@@ -61,7 +65,7 @@ describe("folder drops", () => {
 
 	it("reads every page of a large directory", async () => {
 		const first = Array.from({ length: 100 }, (_, i) => file(String(i)));
-		const result = await readDrop(
+		const result = await readSelection(
 			transfer(folder("logs", first, [file("last")])),
 			"/",
 			new AbortController().signal,
@@ -76,9 +80,9 @@ describe("folder drops", () => {
 	it("accepts ordinary file drops without the entries API", async () => {
 		const plain = new File(["data"], "plain.txt");
 		const data = { items: [], files: [plain] } as unknown as DataTransfer;
-		expect(await readDrop(data, "/", new AbortController().signal)).toEqual([
-			{ dir: "/", source: plain },
-		]);
+		expect(
+			await readSelection(data, "/", new AbortController().signal),
+		).toEqual([{ dir: "/", source: plain }]);
 	});
 
 	it("preserves relative paths on FileList fallback", async () => {
@@ -87,9 +91,9 @@ describe("folder drops", () => {
 			value: "pack/docs/note.txt",
 		});
 		const data = { items: [], files: [nested] } as unknown as DataTransfer;
-		expect(await readDrop(data, "/dest", new AbortController().signal)).toEqual(
-			[{ dir: "/dest/pack/docs", source: nested }],
-		);
+		expect(
+			await readSelection(data, "/dest", new AbortController().signal),
+		).toEqual([{ dir: "/dest/pack/docs", source: nested }]);
 	});
 	it("rejects unsafe path components and queues nothing on a read error", async () => {
 		const send = vi.fn();
@@ -98,7 +102,7 @@ describe("folder drops", () => {
 		unreadable.file = (_ok, fail) => fail?.(new DOMException("unreadable"));
 		for (const bad of [folder(".."), file("a/b"), unreadable]) {
 			await expect(
-				queue.drop(
+				queue.addSelection(
 					server,
 					"/",
 					transfer(file("valid"), bad),
@@ -114,7 +118,7 @@ describe("folder drops", () => {
 		const send = vi.fn();
 		const queue = new UploadQueue({ refresh: vi.fn(), send });
 		const controller = new AbortController();
-		const reading = queue.drop(
+		const reading = queue.addSelection(
 			server,
 			"/",
 			transfer(folder("pack", [file("one")])),
@@ -133,7 +137,7 @@ describe("folder drops", () => {
 			.mockResolvedValue(undefined);
 		const send = vi.fn();
 		const queue = new UploadQueue({ refresh: vi.fn(), createFolder, send });
-		await queue.drop(
+		await queue.addSelection(
 			server,
 			"/target",
 			transfer(folder("new", [folder("empty")])),
@@ -150,5 +154,71 @@ describe("folder drops", () => {
 		);
 		expect(queue.snapshot().entries[0].status).toBe("done");
 		expect(send).not.toHaveBeenCalled();
+	});
+});
+
+describe("folder picker", () => {
+	function directory(
+		name: string,
+		...children: (FileSystemDirectoryHandle | FileSystemFileHandle)[]
+	) {
+		return {
+			kind: "directory",
+			name,
+			async *values() {
+				yield* children;
+			},
+		} as FileSystemDirectoryHandle;
+	}
+	it("keeps the selected root, nested files and empty folders", async () => {
+		const file = new File(["data"], "world.dat");
+		const handle = {
+			kind: "file",
+			name: file.name,
+			getFile: async () => file,
+		} as FileSystemFileHandle;
+		const root = directory(
+			"World",
+			directory("data", handle),
+			directory("empty"),
+		);
+		expect(
+			await readSelection(root, "/backups", new AbortController().signal),
+		).toEqual([
+			{ dir: "/backups/World/data", source: file },
+			{
+				dir: "/backups/World",
+				source: { kind: "directory", name: "empty", size: 0 },
+			},
+		]);
+	});
+	it("queues a completely empty root as a directory", async () => {
+		const result = await readSelection(
+			directory("empty"),
+			"/",
+			new AbortController().signal,
+		);
+		expect(result).toEqual([
+			{ dir: "/", source: { kind: "directory", name: "empty", size: 0 } },
+		]);
+	});
+	it("preserves the input picker paths and rejects traversal", async () => {
+		const picked = (path: string) =>
+			Object.defineProperty(new File(["x"], "a"), "webkitRelativePath", {
+				value: path,
+			});
+		const signal = new AbortController().signal;
+		const result = await readSelection(
+			[picked("Pack/one/a"), picked("Pack/two/a")],
+			"/dest",
+			signal,
+		);
+		expect(result.map((item) => item.dir)).toEqual([
+			"/dest/Pack/one",
+			"/dest/Pack/two",
+		]);
+		await expect(
+			readSelection([picked("Pack/../a")], "/dest", signal),
+		).rejects.toThrow();
 	});
 });

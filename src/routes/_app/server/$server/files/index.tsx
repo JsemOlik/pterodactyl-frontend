@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
 	Archive,
 	ArchiveRestore,
+	ChevronDown,
 	Copy,
 	Download,
 	File,
@@ -76,6 +77,7 @@ import { toast } from "#/components/ui/toaster";
 import { useUploadQueue } from "#/components/uploads/uploads-provider";
 import { textParam } from "#/lib/search";
 import { formatBytes } from "#/lib/units";
+import type { UploadSelection } from "#/lib/uploads/selection";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/_app/server/$server/files/")({
@@ -495,6 +497,26 @@ function Toolbar({
 	const { t } = useTranslation();
 	const uploads = useUploadQueue();
 	const input = useRef<HTMLInputElement>(null);
+	const folderInput = useRef<HTMLInputElement>(null);
+	const uploadSelection = useUploadSelection(server, dir);
+
+	async function chooseFolder() {
+		// Directory handles include empty folders. The input fallback only
+		// exposes files and their paths relative to the selected folder.
+		const browser = window as Window & {
+			showDirectoryPicker?: () => Promise<FileSystemDirectoryHandle>;
+		};
+		if (typeof browser.showDirectoryPicker !== "function") {
+			folderInput.current?.click();
+			return;
+		}
+		try {
+			uploadSelection(await browser.showDirectoryPicker());
+		} catch (error) {
+			if (error instanceof DOMException && error.name === "AbortError") return;
+			toast.error(t("server.files.folderPickerFailed"));
+		}
+	}
 	const canCreate = can(server, "file.create");
 	const canUpload = canCreate && can(server, "file.update");
 
@@ -523,10 +545,23 @@ function Toolbar({
 						<Globe />
 						{t("server.files.pull")}
 					</Button>
-					<Button variant="primary" onClick={() => input.current?.click()}>
-						<Upload />
-						{t("server.files.upload")}
-					</Button>
+					<DropdownMenu>
+						<DropdownMenuTrigger render={<Button variant="primary" />}>
+							<Upload />
+							{t("server.files.upload")}
+							<ChevronDown className="size-3.5" />
+						</DropdownMenuTrigger>
+						<DropdownMenuContent align="end">
+							<DropdownMenuItem onClick={() => input.current?.click()}>
+								<File />
+								{t("server.files.pickFiles")}
+							</DropdownMenuItem>
+							<DropdownMenuItem onClick={chooseFolder}>
+								<Folder />
+								{t("server.files.pickFolder")}
+							</DropdownMenuItem>
+						</DropdownMenuContent>
+					</DropdownMenu>
 					<input
 						ref={input}
 						type="file"
@@ -538,10 +573,56 @@ function Toolbar({
 							if (chosen.length) uploads.add(server, dir, chosen);
 						}}
 					/>
+					<input
+						ref={folderInput}
+						type="file"
+						webkitdirectory=""
+						hidden
+						onChange={(event) => {
+							const files = Array.from(event.currentTarget.files ?? []);
+							event.currentTarget.value = "";
+							if (!files.length) {
+								toast.info(t("server.files.emptySelection"));
+								return;
+							}
+							if (files.some((file) => !file.webkitRelativePath)) {
+								toast.error(t("server.files.folderPickerFailed"));
+								return;
+							}
+							uploadSelection(files);
+						}}
+					/>
 				</>
 			) : null}
 		</div>
 	);
+}
+
+function useUploadSelection(server: MyServer, dir: string) {
+	const { t } = useTranslation();
+	const uploads = useUploadQueue();
+	return (selection: UploadSelection) => {
+		const controller = new AbortController();
+		let toastId: string | number | undefined;
+		const id = setTimeout(() => {
+			toastId = toast.loading(t("server.files.readingSelection"), {
+				action: {
+					label: t("common.cancel"),
+					onClick: () => controller.abort(),
+				},
+			});
+		}, 300);
+		void uploads
+			.addSelection(server, dir, selection, controller)
+			.catch(() => {
+				if (!controller.signal.aborted)
+					toast.error(t("server.files.selectionFailed"));
+			})
+			.finally(() => {
+				clearTimeout(id);
+				if (toastId !== undefined) toast.dismiss(toastId);
+			});
+	};
 }
 
 /** The listing, which also takes files dropped onto it. */
@@ -555,7 +636,7 @@ function UploadDropZone({
 	children: React.ReactNode;
 }) {
 	const { t } = useTranslation();
-	const uploads = useUploadQueue();
+	const uploadSelection = useUploadSelection(server, dir);
 	const [over, setOver] = useState(false);
 
 	const enabled = can(server, "file.create") && can(server, "file.update");
@@ -582,26 +663,7 @@ function UploadDropZone({
 				if (!enabled || !hasFiles(event)) return;
 				event.preventDefault();
 				setOver(false);
-				const controller = new AbortController();
-				let toastId: string | number | undefined;
-				const id = setTimeout(() => {
-					toastId = toast.loading(t("server.files.readingDrop"), {
-						action: {
-							label: t("common.cancel"),
-							onClick: () => controller.abort(),
-						},
-					});
-				}, 300);
-				void uploads
-					.drop(server, dir, event.dataTransfer, controller)
-					.catch(() => {
-						if (!controller.signal.aborted)
-							toast.error(t("server.files.dropFailed"));
-					})
-					.finally(() => {
-						clearTimeout(id);
-						if (toastId !== undefined) toast.dismiss(toastId);
-					});
+				uploadSelection(event.dataTransfer);
 			}}
 		>
 			{children}

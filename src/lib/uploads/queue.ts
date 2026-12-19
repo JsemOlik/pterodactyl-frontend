@@ -1,4 +1,8 @@
-import { readDrop, type UploadInput } from "./drop";
+import {
+	readSelection,
+	type UploadInput,
+	type UploadSelection,
+} from "./selection";
 import { createFolder, uploadFile } from "./send";
 
 /** Where an upload goes. */
@@ -146,15 +150,15 @@ export class UploadQueue {
 		);
 	}
 
-	async drop(
+	async addSelection(
 		server: Destination,
 		dir: string,
-		transfer: DataTransfer,
+		selection: UploadSelection,
 		controller: AbortController,
 	) {
 		this.scans.add(controller);
 		try {
-			const inputs = await readDrop(transfer, dir, controller.signal);
+			const inputs = await readSelection(selection, dir, controller.signal);
 			if (!controller.signal.aborted) this.enqueue(server, inputs);
 		} finally {
 			this.scans.delete(controller);
