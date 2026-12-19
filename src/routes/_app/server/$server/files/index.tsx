@@ -50,7 +50,6 @@ import {
 } from "#/components/server/files/shared";
 import { can } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
-import { useShell } from "#/components/shell/shell-state";
 import { Button, buttonVariants } from "#/components/ui/button";
 import { Checkbox } from "#/components/ui/checkbox";
 import { DialogPresence } from "#/components/ui/dialog";
@@ -74,6 +73,7 @@ import {
 	TableRow,
 } from "#/components/ui/table";
 import { toast } from "#/components/ui/toaster";
+import { useUploadQueue } from "#/components/uploads/uploads-provider";
 import { textParam } from "#/lib/search";
 import { formatBytes } from "#/lib/units";
 import { cn } from "#/lib/utils";
@@ -229,7 +229,7 @@ function FilesPage() {
 						<Link
 							to="/server/$server/files"
 							params={{ server: server.short_id }}
-							className="text-accent hover:underline [.classic_&]:text-accent-soft-fg"
+							className="text-link hover:underline"
 						>
 							{t("server.files.backToRoot")}
 						</Link>
@@ -243,7 +243,7 @@ function FilesPage() {
 							<Link
 								to="/server/$server/files"
 								params={{ server: server.short_id }}
-								className="text-accent hover:underline [.classic_&]:text-accent-soft-fg"
+								className="text-link hover:underline"
 							>
 								{t("server.files.backToRoot")}
 							</Link>
@@ -493,7 +493,7 @@ function Toolbar({
 	onPull: () => void;
 }) {
 	const { t } = useTranslation();
-	const { uploads } = useShell();
+	const uploads = useUploadQueue();
 	const input = useRef<HTMLInputElement>(null);
 	const canCreate = can(server, "file.create");
 	const canUpload = canCreate && can(server, "file.update");
@@ -555,7 +555,7 @@ function UploadDropZone({
 	children: React.ReactNode;
 }) {
 	const { t } = useTranslation();
-	const { uploads } = useShell();
+	const uploads = useUploadQueue();
 	const [over, setOver] = useState(false);
 
 	const enabled = can(server, "file.create") && can(server, "file.update");
@@ -718,11 +718,11 @@ function FileRow({
 							search={{ dir: location }}
 							className={cn(
 								nameClass,
-								"[.classic_&]:font-medium [.classic_&]:text-white",
+								"text-folder-fg [font-weight:var(--folder-weight)]",
 							)}
 						>
 							<Icon
-								className="size-4 shrink-0 text-accent [.classic_&]:fill-current [.classic_&]:text-amber-300"
+								className="size-4 shrink-0 fill-(--folder-fill) text-folder"
 								aria-hidden
 							/>
 							<span className="truncate">{file.name}</span>

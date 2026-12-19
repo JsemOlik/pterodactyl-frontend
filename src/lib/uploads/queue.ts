@@ -1,278 +1,290 @@
-import { getMyServerFileUpload } from "#/api/generated";
-import i18n from "#/i18n";
+import { uploadFile } from "./send";
 
-export async function uploadFile(
-	server: string,
-	dir: string,
-	file: File,
-	signal: AbortSignal,
-	progress: (bytes: number) => void,
-) {
-	// Wings consumes the signed URL on first use, including aborted requests.
-	const { data } = await getMyServerFileUpload({
-		path: { server },
-		signal,
-		throwOnError: true,
-	});
-	signal.throwIfAborted();
-	const url = new URL(data.url);
-	url.searchParams.set("directory", dir);
-	const form = new FormData();
-	form.append("files", file, file.name);
-	await new Promise<void>((resolve, reject) => {
-		const xhr = new XMLHttpRequest();
-		const abort = () => xhr.abort();
-		xhr.upload.onprogress = (event) => {
-			// Include only file bytes in the total, excluding multipart framing.
-			if (event.lengthComputable && event.total)
-				progress(Math.floor(file.size * (event.loaded / event.total)));
-		};
-		xhr.onload = () => {
-			if (xhr.status >= 200 && xhr.status < 300) return resolve();
-			const message = xhr.response?.error;
-			reject(
-				new Error(
-					typeof message === "string"
-						? message
-						: i18n.t("server.files.uploadStatus", { status: xhr.status }),
-				),
-			);
-		};
-		xhr.onerror = () => reject(new Error(i18n.t("server.files.uploadNetwork")));
-		xhr.onabort = () => reject(signal.reason);
-		xhr.onloadend = () => signal.removeEventListener("abort", abort);
-		xhr.open("POST", url);
-		xhr.responseType = "json";
-		signal.addEventListener("abort", abort, { once: true });
-		progress(0);
-		xhr.send(form);
-	});
-}
+/** Where an upload goes. */
+export type Destination = { uuid: string; name: string; short_id: string };
 
-type Destination = { uuid: string; name: string; short_id: string };
+export type UploadStatus =
+	| "queued"
+	| "sending"
+	| "done"
+	| "failed"
+	| "canceled";
 
-type Entry = {
-	server: Destination;
+export type Upload = {
 	id: number;
+	server: Destination;
 	dir: string;
 	file: File;
+	/** File bytes sent so far. */
 	sent: number;
-	speed?: number;
-	overallSpeed?: number;
-	status: "queued" | "sending" | "done" | "failed" | "canceled";
+	status: UploadStatus;
 	error?: string;
 };
 
-export function totals(entries: readonly Entry[]) {
-	let sent = 0,
-		size = 0,
-		pending = 0,
-		done = 0,
-		failed = 0;
+/** How a batch ended, once nothing is left to send. */
+export type Settled = { done: number; failed: number };
+
+/** How often progress and speed reach the screen, at most. */
+export const TICK_MS = 250;
+const SPEED_WINDOW_MS = 5000;
+
+export function totals(entries: readonly Upload[]) {
+	let sent = 0;
+	let size = 0;
+	let pending = 0;
+	let done = 0;
+	let failed = 0;
+	let canceled = 0;
 	for (const item of entries) {
-		if (item.status === "failed") {
-			failed++;
-			continue;
+		if (item.status === "failed") failed++;
+		else if (item.status === "canceled") canceled++;
+		else {
+			if (item.status === "done") done++;
+			else pending++;
+			sent += item.sent;
+			size += item.file.size;
 		}
-		if (item.status === "canceled") continue;
-		if (item.status === "done") done++;
-		else pending++;
-		sent += item.sent;
-		size += item.file.size;
 	}
-	return { sent, size, pending, done, failed };
+	return { sent, size, pending, done, failed, canceled };
 }
 
-// Only one transfer is active. Queued completion times include the wait
-// behind that transfer and all earlier queued files, even across servers.
-export function estimates(entries: readonly Entry[]) {
-	const current = entries.find((item) => item.status === "sending");
-	const queued = new Map<number, number>();
-	if (!current) return { queued };
-	const { speed, overallSpeed } = current;
-	let remaining = current.file.size - current.sent;
-	const fileSeconds =
-		speed && remaining ? Math.ceil(remaining / speed) : undefined;
-	for (const entry of entries) {
-		if (entry.status !== "queued") continue;
-		remaining += entry.file.size;
-		if (overallSpeed && remaining)
-			queued.set(entry.id, Math.ceil(remaining / overallSpeed));
-	}
-	const totalSeconds =
-		overallSpeed && remaining ? Math.ceil(remaining / overallSpeed) : undefined;
-	return { speed, overallSpeed, fileSeconds, totalSeconds, queued };
+/** The bytes left to send and, once there's a measured speed, how long that takes. */
+export function estimate(
+	entries: readonly Upload[],
+	speed: number | undefined,
+) {
+	const { sent, size } = totals(entries);
+	const remaining = size - sent;
+	const seconds =
+		speed && remaining > 0 ? Math.ceil(remaining / speed) : undefined;
+	return { remaining, seconds };
 }
 
-// Keep five seconds of samples. Measure actual elapsed time because
-// browsers throttle timers in background tabs.
-class TransferRate {
+/** Bytes per second over the last few seconds, by real elapsed time (timers slow down in background tabs). */
+export class TransferRate {
 	bytes = 0;
-	speed?: number;
-	private samples = [{ time: performance.now(), bytes: 0 }];
+	private samples: { time: number; bytes: number }[];
 
-	sample(now: number) {
+	constructor(now: number) {
+		this.samples = [{ time: now, bytes: 0 }];
+	}
+
+	sample(now: number): number | undefined {
 		this.samples.push({ time: now, bytes: this.bytes });
-		while (this.samples.length > 2 && this.samples[1].time <= now - 5000)
+		while (
+			this.samples.length > 2 &&
+			this.samples[1].time <= now - SPEED_WINDOW_MS
+		)
 			this.samples.shift();
 		const first = this.samples[0];
 		const elapsed = now - first.time;
-		if (elapsed >= 500)
-			this.speed = (1000 * (this.bytes - first.bytes)) / elapsed;
-		return this.speed;
+		return elapsed >= 500
+			? (1000 * (this.bytes - first.bytes)) / elapsed
+			: undefined;
 	}
 }
 
-// Serialize writes so two drops targeting the same path cannot interleave.
+type State = { entries: readonly Upload[]; speed?: number };
+
+/**
+ * Uploads files one after another, so two drops onto the same path can't interleave.
+ *
+ * Progress is gathered as it arrives but published at most every {@link TICK_MS}, so a fast
+ * upload doesn't redraw the page hundreds of times a second. Status changes publish at once.
+ */
 export class UploadQueue {
-	private entries: Entry[] = [];
+	private state: State = { entries: [] };
 	private listeners = new Set<() => void>();
 	private nextId = 0;
-	private overall?: TransferRate;
+	private current?: { id: number; controller: AbortController; sent: number };
+	private rate?: TransferRate;
+	private lastSample = 0;
 	private timer?: ReturnType<typeof setInterval>;
-	private current?: {
-		id: number;
-		controller: AbortController;
-		rate?: TransferRate;
-	};
-	private send: typeof uploadFile;
 
-	private refresh: (server: string) => void;
+	constructor(
+		private readonly options: {
+			/** A server's files changed; called once its uploads are all finished. */
+			refresh: (server: string) => void;
+			/** Everything queued has finished. */
+			settled?: (result: Settled) => void;
+			send?: typeof uploadFile;
+			now?: () => number;
+		},
+	) {}
 
-	constructor(refresh: (server: string) => void, send = uploadFile) {
-		this.refresh = refresh;
-		this.send = send;
-	}
 	subscribe = (notify: () => void) => {
 		this.listeners.add(notify);
 		return () => {
 			this.listeners.delete(notify);
 		};
 	};
-	snapshot = () => this.entries;
 
-	private publish(entries: Entry[]) {
-		this.entries = entries;
+	snapshot = () => this.state;
+
+	private now() {
+		return (this.options.now ?? (() => performance.now()))();
+	}
+
+	private publish(next: Partial<State>) {
+		this.state = { ...this.state, ...next };
 		for (const notify of this.listeners) notify();
 	}
 
-	add({ uuid, name, short_id }: Destination, dir: string, files: File[]) {
-		const previous = this.entries.some(
-			(item) =>
-				item.status === "failed" ||
-				item.status === "sending" ||
-				item.status === "queued",
-		)
-			? this.entries
-			: [];
-		this.publish([
-			...previous,
-			...files.map((file) => ({
-				id: this.nextId++,
-				server: { uuid, name, short_id },
-				dir,
-				file,
-				sent: 0,
-				status: "queued" as const,
-			})),
-		]);
+	private patch(id: number, patch: Partial<Upload>) {
+		this.publish({
+			entries: this.state.entries.map((item) =>
+				item.id === id ? { ...item, ...patch } : item,
+			),
+		});
+	}
+
+	add(server: Destination, dir: string, files: File[]) {
+		// Finished uploads make way for the new ones; failed ones stay until retried or cleared.
+		const kept = this.state.entries.filter(
+			(item) => item.status !== "done" && item.status !== "canceled",
+		);
+		const busy = kept.some(
+			(item) => item.status === "queued" || item.status === "sending",
+		);
+		this.publish({
+			entries: [
+				...(busy ? this.state.entries : kept),
+				...files.map((file) => ({
+					id: this.nextId++,
+					server: {
+						uuid: server.uuid,
+						name: server.name,
+						short_id: server.short_id,
+					},
+					dir,
+					file,
+					sent: 0,
+					status: "queued" as const,
+				})),
+			],
+		});
 		void this.run();
 	}
 
+	/** Cancels one upload, or all of them. */
 	cancel(id?: number) {
-		this.publish(
-			this.entries.map((item) =>
+		this.publish({
+			entries: this.state.entries.map((item) =>
 				(id === undefined || item.id === id) &&
 				(item.status === "sending" || item.status === "queued")
 					? { ...item, status: "canceled" }
 					: item,
 			),
-		);
-		if (id === undefined || this.current?.id === id)
-			this.current?.controller.abort();
+		});
+		if (this.current && (id === undefined || this.current.id === id))
+			this.current.controller.abort();
 	}
 
+	/** Removes finished uploads, if nothing is still going. */
 	clear() {
-		if (!totals(this.entries).pending) this.publish([]);
+		if (!totals(this.state.entries).pending) this.publish({ entries: [] });
 	}
 
 	retry(id: number) {
-		this.publish(
-			this.entries.map((item) =>
+		this.publish({
+			entries: this.state.entries.map((item) =>
 				item.id === id && item.status === "failed"
 					? { ...item, status: "queued", sent: 0, error: undefined }
 					: item,
 			),
-		);
+		});
 		void this.run();
 	}
 
-	private patch(id: number, patch: Partial<Entry>) {
-		this.publish(
-			this.entries.map((e) => (e.id === id ? { ...e, ...patch } : e)),
-		);
+	/** Moves the latest progress and speed onto the screen. */
+	private tick() {
+		const current = this.current;
+		const now = this.now();
+		let speed = this.state.speed;
+		if (this.rate && now - this.lastSample >= 1000) {
+			this.lastSample = now;
+			speed = this.rate.sample(now) ?? speed;
+		}
+		const entry = current
+			? this.state.entries.find((item) => item.id === current.id)
+			: undefined;
+		const moved = entry?.status === "sending" && entry.sent !== current?.sent;
+		if (!moved && speed === this.state.speed) return;
+		this.publish({
+			speed,
+			entries:
+				moved && current
+					? this.state.entries.map((item) =>
+							item.id === current.id ? { ...item, sent: current.sent } : item,
+						)
+					: this.state.entries,
+		});
 	}
 
-	private sample() {
-		if (!this.current || this.current.controller.signal.aborted) return;
-		const now = performance.now();
-		this.patch(this.current.id, {
-			speed: this.current.rate?.sample(now),
-			overallSpeed: this.overall?.sample(now),
-		});
+	private start() {
+		if (this.timer) return;
+		const now = this.now();
+		this.rate = new TransferRate(now);
+		this.lastSample = now;
+		this.timer = setInterval(() => this.tick(), TICK_MS);
+	}
+
+	private stop() {
+		clearInterval(this.timer);
+		this.timer = undefined;
+		this.rate = undefined;
+		this.publish({ speed: undefined });
 	}
 
 	private async run() {
 		if (this.current) return;
-		const item = this.entries.find((e) => e.status === "queued");
+		const item = this.state.entries.find((entry) => entry.status === "queued");
 		if (!item) {
-			clearInterval(this.timer);
-			this.overall = undefined;
+			if (this.timer) {
+				this.stop();
+				const { done, failed } = totals(this.state.entries);
+				this.options.settled?.({ done, failed });
+			}
 			return;
 		}
+		this.start();
 		const controller = new AbortController();
-		this.current = { id: item.id, controller };
-		const update = (patch: Partial<Entry>) => {
-			if (!controller.signal.aborted) this.patch(item.id, patch);
-		};
-		update({
-			status: "sending",
-			speed: undefined,
-			overallSpeed: this.overall?.speed,
-		});
+		const current = { id: item.id, controller, sent: 0 };
+		this.current = current;
+		this.patch(item.id, { status: "sending", sent: 0 });
 		const progress = (sent: number) => {
-			if (controller.signal.aborted || this.current?.id !== item.id) return;
-			if (!this.overall) {
-				this.overall = new TransferRate();
-				this.timer = setInterval(() => this.sample(), 1000);
-			}
-			this.current.rate ??= new TransferRate();
-			const rate = this.current.rate;
-			// Count new wire bytes only. Removing a canceled file from the
-			// remaining work must never make the measured throughput negative.
-			this.overall.bytes += sent - rate.bytes;
-			rate.bytes = sent;
-			update({ sent });
+			if (controller.signal.aborted) return;
+			// Count only new bytes, so the speed never goes backwards.
+			if (this.rate) this.rate.bytes += Math.max(0, sent - current.sent);
+			current.sent = sent;
 		};
 		try {
-			await this.send(
+			await (this.options.send ?? uploadFile)(
 				item.server.uuid,
 				item.dir,
 				item.file,
 				controller.signal,
 				progress,
 			);
-			if (this.current.rate?.bytes !== item.file.size) progress(item.file.size);
-			update({ status: "done", sent: item.file.size });
+			progress(item.file.size);
+			if (!controller.signal.aborted)
+				this.patch(item.id, { status: "done", sent: item.file.size });
 		} catch (error) {
-			update({
-				status: "failed",
-				error: error instanceof Error ? error.message : String(error),
-			});
+			if (!controller.signal.aborted)
+				this.patch(item.id, {
+					status: "failed",
+					error: error instanceof Error ? error.message : String(error),
+				});
 		} finally {
 			this.current = undefined;
+			const uuid = item.server.uuid;
+			const more = this.state.entries.some(
+				(entry) =>
+					entry.server.uuid === uuid &&
+					(entry.status === "queued" || entry.status === "sending"),
+			);
+			if (!more) this.options.refresh(uuid);
 			void this.run();
-			this.refresh(item.server.uuid);
 		}
 	}
 }
