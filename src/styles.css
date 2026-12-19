@@ -90,6 +90,13 @@
 	--surface-sunken: var(--color-gray-50);
 	/* The square behind a stat card's icon. */
 	--stat-tile: var(--surface-sunken);
+	/* Progress bars, links in text, and folders in the file list. */
+	--progress: var(--accent);
+	--link: var(--accent);
+	--folder: var(--accent);
+	--folder-fill: none;
+	--folder-fg: var(--fg);
+	--folder-weight: inherit;
 	--hover: oklch(0.5 0.01 255 / 0.06);
 	--active: oklch(0.5 0.01 255 / 0.1);
 
@@ -209,6 +216,13 @@
 
 	/* A step darker than the card, so the square stands apart from it. */
 	--stat-tile: oklch(0.375 0.028 247);
+	/* The official panel: light-blue bars and links, and filled yellow folders with bright names. */
+	--progress: oklch(0.828 0.111 230.318);
+	--link: var(--accent-soft-fg);
+	--folder: oklch(0.879 0.169 91.605);
+	--folder-fill: currentColor;
+	--folder-fg: oklch(1 0 0);
+	--folder-weight: 500;
 
 	/* Translucent, so an edge shows the same on the page, on cards and on the console. */
 	--border: oklch(0.86 0.013 248 / 0.11);
@@ -262,6 +276,10 @@
 	--color-accent-fg: var(--accent-fg);
 	--color-accent-soft: var(--accent-soft);
 	--color-accent-soft-fg: var(--accent-soft-fg);
+	--color-progress: var(--progress);
+	--color-link: var(--link);
+	--color-folder: var(--folder);
+	--color-folder-fg: var(--folder-fg);
 	--color-ring: var(--ring);
 	--color-success: var(--success);
 	--color-success-soft: var(--success-soft);
