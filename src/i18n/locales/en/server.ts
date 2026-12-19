@@ -444,8 +444,8 @@ export const server = {
 		uploadStatus: "Upload failed (HTTP {{status}}).",
 		uploadNetwork:
 			"Lost connection to the node. Check your connection and try again.",
-		uploaded_one: "Uploaded {{count}} file.",
-		uploaded_other: "Uploaded {{count}} files.",
+		uploaded_one: "Uploaded {{count}} item.",
+		uploaded_other: "Uploaded {{count}} items.",
 		uploadsFailed_one:
 			"{{count}} upload failed. Open Uploads in the top bar to retry it.",
 		uploadsFailed_other:
@@ -464,7 +464,10 @@ export const server = {
 		signOutUploads:
 			"Some uploads haven't finished. Signing out cancels them; files already uploaded stay.",
 		clearUploads: "Clear uploads",
-		dropToUpload: "Drop to upload to {{dir}}",
+		dropToUpload: "Drop files and folders here",
+		readingDrop: "Reading files and folders…",
+		dropFailed:
+			"Couldn’t read all dropped files and folders. Nothing from this drop was uploaded.",
 		pull: "From URL",
 		pullTitle: "Download from a URL",
 		pullBody:
