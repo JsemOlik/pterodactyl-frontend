@@ -9,6 +9,7 @@ import {
 	Folder,
 	LoaderCircle,
 	RotateCw,
+	SkipForward,
 	X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -40,7 +41,7 @@ export function UploadPanel() {
 	const [open, setOpen] = useState(false);
 	const [dismiss, setDismiss] = useState<"closing" | "exiting" | null>(null);
 	const trigger = useRef<HTMLDivElement>(null);
-	const { sent, size, pending, done, failed } = totals(entries);
+	const { sent, size, pending, done, skipped, failed } = totals(entries);
 	const busy = pending > 0;
 	const exiting = dismiss === "exiting" && !busy;
 
@@ -120,8 +121,17 @@ export function UploadPanel() {
 							</>
 						) : (
 							<>
-								<Check className="text-success" />
-								{t("server.files.uploadCount", { done, count: entries.length })}
+								{skipped > 0 ? (
+									<SkipForward />
+								) : (
+									<Check className="text-success" />
+								)}
+								{skipped === entries.length
+									? t("server.files.skippedCount", { count: skipped })
+									: t("server.files.uploadCount", {
+											done,
+											count: entries.length,
+										})}
 							</>
 						)}
 					</PopoverTrigger>
@@ -192,7 +202,8 @@ function Summary({
 	onClear: () => void;
 }) {
 	const { t } = useTranslation();
-	const { sent, size, pending, done, failed, canceled } = totals(entries);
+	const { sent, size, pending, done, skipped, failed, canceled } =
+		totals(entries);
 	const busy = pending > 0;
 	const { seconds } = estimate(entries, speed);
 
@@ -222,6 +233,9 @@ function Summary({
 						{t("server.files.uploadFailed", { count: failed })}
 					</span>
 				) : null}
+				{skipped > 0 && (
+					<span>{t("server.files.skippedCount", { count: skipped })}</span>
+				)}
 				{canceled > 0 ? (
 					<span>{t("server.files.cancelCount", { count: canceled })}</span>
 				) : null}
@@ -294,6 +308,7 @@ function Destination({
 }
 
 const statusIcons = {
+	skipped: { icon: SkipForward, className: "text-fg-muted" },
 	queued: { icon: Clock, className: "text-fg-faint" },
 	sending: { icon: LoaderCircle, className: "animate-spin text-progress" },
 	done: { icon: CircleCheck, className: "text-success" },
@@ -302,6 +317,7 @@ const statusIcons = {
 } as const;
 
 const statusLabels = {
+	skipped: "server.files.skipped",
 	queued: "server.files.queued",
 	sending: "server.files.sending",
 	done: "server.files.complete",
@@ -322,7 +338,8 @@ function UploadRow({
 	const { icon: Icon, className } = statusIcons[item.status];
 	const sending = item.status === "sending";
 	const folder = "kind" in item.source;
-	const name = `${item.server.name} · ${item.dir === "/" ? "" : item.dir}/${item.source.name}`;
+	const filename = item.filename ?? item.source.name;
+	const name = `${item.server.name} · ${item.dir === "/" ? "" : item.dir}/${filename}`;
 
 	return (
 		<li className="grid grid-cols-[1rem_minmax(0,1fr)_1.75rem] items-center gap-x-2.5 px-3 py-1.5">
@@ -334,28 +351,30 @@ function UploadRow({
 							"truncate text-sm",
 							item.status === "canceled" && "text-fg-subtle line-through",
 						)}
-						title={item.source.name}
+						title={filename}
 					>
-						{item.source.name}
+						{filename}
 						<span className="sr-only">, {t(statusLabels[item.status])}</span>
 					</span>
 					<span className="shrink-0 text-xs text-fg-muted">
-						{folder
-							? t("server.files.location")
-							: sending
-								? item.sent >= item.source.size
-									? t("server.files.finishing")
-									: t("server.files.uploadBytes", {
-											sent: formatBytes(item.sent),
-											size: formatBytes(item.source.size),
-										})
-								: formatBytes(item.source.size)}
+						{item.status === "skipped"
+							? t("server.files.skipped")
+							: folder
+								? t("server.files.location")
+								: sending
+									? item.sent >= item.source.size
+										? t("server.files.finishing")
+										: t("server.files.uploadBytes", {
+												sent: formatBytes(item.sent),
+												size: formatBytes(item.source.size),
+											})
+									: formatBytes(item.source.size)}
 					</span>
 				</div>
 				{sending && !folder ? (
 					<Progress
 						value={percentOf(item.sent, item.source.size)}
-						aria-label={item.source.name}
+						aria-label={filename}
 						className="mt-1.5"
 					/>
 				) : null}

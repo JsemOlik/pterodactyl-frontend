@@ -8,9 +8,11 @@ import {
 	useSyncExternalStore,
 } from "react";
 import { listMyServerFilesQueryKey } from "#/api/generated/@tanstack/react-query.gen";
+import { DialogPresence } from "#/components/ui/dialog";
 import { toast } from "#/components/ui/toaster";
 import i18n from "#/i18n";
 import { UploadQueue } from "#/lib/uploads/queue";
+import { ConflictDialog } from "./conflict-dialog";
 
 const UploadsContext = createContext<UploadQueue | null>(null);
 
@@ -39,7 +41,7 @@ export function UploadsProvider({ children }: { children: ReactNode }) {
 	return (
 		<UploadsContext.Provider value={queue}>
 			{children}
-			<LeaveWarning />
+			<UploadPrompts />
 		</UploadsContext.Provider>
 	);
 }
@@ -57,9 +59,8 @@ export function useUploads() {
 	return useSyncExternalStore(queue.subscribe, queue.snapshot);
 }
 
-/** Asks before closing the tab while uploads are unfinished. */
-function LeaveWarning() {
-	const { entries } = useUploads();
+function UploadPrompts() {
+	const { entries, conflict } = useUploads();
 	const busy = entries.some(
 		(item) => item.status === "queued" || item.status === "sending",
 	);
@@ -72,5 +73,9 @@ function LeaveWarning() {
 		window.addEventListener("beforeunload", warn);
 		return () => window.removeEventListener("beforeunload", warn);
 	}, [busy]);
-	return null;
+	return (
+		<DialogPresence value={conflict}>
+			{(value) => <ConflictDialog key={value.item.id} conflict={value} />}
+		</DialogPresence>
+	);
 }

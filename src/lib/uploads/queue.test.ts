@@ -24,6 +24,7 @@ function setup() {
 		});
 	const queue = new UploadQueue({
 		refresh,
+		list: async () => [],
 		settled,
 		send,
 		now: () => Date.now(),
@@ -35,7 +36,7 @@ function setup() {
 
 const bytes = (size: number, name = String(size)) =>
 	new File([new Uint8Array(size)], name);
-const flush = () => Promise.resolve().then(() => Promise.resolve());
+const flush = () => vi.advanceTimersByTimeAsync(0);
 
 beforeEach(() => {
 	vi.useFakeTimers();
@@ -48,7 +49,9 @@ describe("UploadQueue", () => {
 	it("sends files one at a time, to their own server and folder", async () => {
 		const { queue, requests } = setup();
 		queue.add(paper, "/", [bytes(4, "world.zip")]);
+		await flush();
 		queue.add(proxy, "/plugins", [bytes(2, "world.zip")]);
+		await flush();
 		expect(requests).toHaveLength(1);
 		requests[0].resolve();
 		await flush();
@@ -66,6 +69,7 @@ describe("UploadQueue", () => {
 	it("publishes progress at most once a tick", async () => {
 		const { queue, requests, renders } = setup();
 		queue.add(paper, "/", [bytes(100)]);
+		await flush();
 		renders.mockClear();
 		for (let sent = 1; sent <= 50; sent++) requests[0].progress(sent);
 		expect(renders).not.toHaveBeenCalled();
@@ -83,7 +87,9 @@ describe("UploadQueue", () => {
 	it("reloads a server's files once, after its last upload", async () => {
 		const { queue, refresh, requests } = setup();
 		queue.add(paper, "/", [bytes(1, "a"), bytes(1, "b")]);
+		await flush();
 		queue.add(proxy, "/", [bytes(1, "c")]);
+		await flush();
 		requests[0].resolve();
 		await flush();
 		expect(refresh).not.toHaveBeenCalled();
@@ -98,6 +104,7 @@ describe("UploadQueue", () => {
 	it("reports how the batch went once everything has finished", async () => {
 		const { queue, settled, requests } = setup();
 		queue.add(paper, "/", [bytes(1, "a"), bytes(1, "b")]);
+		await flush();
 		requests[0].resolve();
 		await flush();
 		expect(settled).not.toHaveBeenCalled();
@@ -114,6 +121,7 @@ describe("UploadQueue", () => {
 			"/",
 			["a", "b", "c", "d"].map((name) => bytes(3, name)),
 		);
+		await flush();
 		queue.cancel(1);
 		expect(requests[0].signal.aborted).toBe(false);
 		queue.cancel(0);
@@ -137,6 +145,7 @@ describe("UploadQueue", () => {
 	it("retries only the failed file, from zero", async () => {
 		const { queue, requests } = setup();
 		queue.add(paper, "/", [bytes(3, "a"), bytes(0, "empty")]);
+		await flush();
 		requests[0].progress(2);
 		requests[0].reject(new Error("failure"));
 		await flush();
@@ -148,6 +157,7 @@ describe("UploadQueue", () => {
 		});
 		expect(queue.snapshot().entries[0].error).toBe("failure");
 		queue.retry(0);
+		await flush();
 		expect(requests[2].file.name).toBe("a");
 		expect(queue.snapshot().entries[0]).toMatchObject({ sent: 0 });
 		requests[2].resolve();
@@ -163,11 +173,13 @@ describe("UploadQueue", () => {
 	it("starts a new batch without the finished uploads, keeping failures", async () => {
 		const { queue, requests } = setup();
 		queue.add(paper, "/", [bytes(1, "a"), bytes(1, "b")]);
+		await flush();
 		requests[0].resolve();
 		await flush();
 		requests[1].reject(new Error("failure"));
 		await flush();
 		queue.add(paper, "/", [bytes(1, "c")]);
+		await flush();
 		expect(queue.snapshot().entries.map((item) => item.source.name)).toEqual([
 			"b",
 			"c",
@@ -181,6 +193,7 @@ describe("upload speed and time left", () => {
 	it("measures the whole batch, across files", async () => {
 		const { queue, requests } = setup();
 		queue.add(paper, "/", [bytes(20), bytes(30), bytes(100)]);
+		await flush();
 		const read = () => {
 			const { entries, speed } = queue.snapshot();
 			return { speed, ...estimate(entries, speed) };
@@ -206,6 +219,7 @@ describe("upload speed and time left", () => {
 	it("drops to zero when stalled", async () => {
 		const { queue, requests } = setup();
 		queue.add(paper, "/", [bytes(100)]);
+		await flush();
 		requests[0].progress(20);
 		vi.advanceTimersByTime(2000);
 		expect(queue.snapshot().speed).toBe(10);
