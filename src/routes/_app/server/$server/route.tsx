@@ -3,7 +3,7 @@ import {
 	Link,
 	Navigate,
 	Outlet,
-	useLocation,
+	useMatches,
 } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -33,8 +33,8 @@ export const Route = createFileRoute("/_app/server/$server")({
 function ServerLayout() {
 	const { t } = useTranslation();
 	const server = useMyServer();
-	const segment = useLocation({
-		select: (location) => location.pathname.split("/")[3],
+	const segment = useMatches({
+		select: (matches) => matches.at(-1)?.pathname.split("/")[3],
 	});
 	const tabs = availableTabs(server);
 	if (segment && !tabs.some((tab) => tab.id === segment)) {

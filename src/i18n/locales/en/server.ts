@@ -449,7 +449,9 @@ export const server = {
 		cancelUpload: "Cancel upload of {{name}}",
 		retryUpload: "Retry upload of {{name}}",
 		cancelAll: "Cancel all",
-		leaveUploads: "Leaving Files will cancel unfinished uploads. Leave anyway?",
+		signOutUploads:
+			"Signing out will cancel unfinished uploads. Sign out anyway?",
+		clearUploads: "Clear uploads",
 		dropToUpload: "Drop to upload to {{dir}}",
 		pull: "From URL",
 		pullTitle: "Download from a URL",

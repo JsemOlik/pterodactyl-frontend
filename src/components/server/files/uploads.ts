@@ -48,7 +48,10 @@ export async function uploadFile(
 	});
 }
 
+type Destination = { uuid: string; name: string; short_id: string };
+
 type Entry = {
+	server: Destination;
 	id: number;
 	dir: string;
 	file: File;
@@ -84,11 +87,10 @@ export class UploadQueue {
 	private nextId = 0;
 	private current?: { id: number; controller: AbortController };
 	private send: typeof uploadFile;
-	private server: string;
-	private refresh: () => void;
 
-	constructor(server: string, refresh: () => void, send = uploadFile) {
-		this.server = server;
+	private refresh: (server: string) => void;
+
+	constructor(refresh: (server: string) => void, send = uploadFile) {
 		this.refresh = refresh;
 		this.send = send;
 	}
@@ -105,7 +107,7 @@ export class UploadQueue {
 		for (const notify of this.listeners) notify();
 	}
 
-	add(dir: string, files: File[]) {
+	add({ uuid, name, short_id }: Destination, dir: string, files: File[]) {
 		const previous = this.entries.some(
 			(item) =>
 				item.status === "failed" ||
@@ -118,6 +120,7 @@ export class UploadQueue {
 			...previous,
 			...files.map((file) => ({
 				id: this.nextId++,
+				server: { uuid, name, short_id },
 				dir,
 				file,
 				sent: 0,
@@ -170,7 +173,7 @@ export class UploadQueue {
 		update({ status: "sending" });
 		try {
 			await this.send(
-				this.server,
+				item.server.uuid,
 				item.dir,
 				item.file,
 				controller.signal,
@@ -185,7 +188,7 @@ export class UploadQueue {
 		} finally {
 			this.current = undefined;
 			void this.run();
-			if (!this.current) this.refresh();
+			this.refresh(item.server.uuid);
 		}
 	}
 }
