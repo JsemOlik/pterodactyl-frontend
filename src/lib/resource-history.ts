@@ -1,0 +1,64 @@
+import type { StatsHistory, StatsPoint } from "#/api/generated/types.gen";
+import type { GraphPoint } from "#/components/server/graph";
+
+export type StatsRange = "hour" | "day" | "week" | "month";
+
+const time = { hour: "2-digit", minute: "2-digit" } as const;
+const day = { month: "short", day: "numeric" } as const;
+
+/** Graph points placed by when they were recorded, with a gap wherever the server was offline. */
+export function historyPoints(
+	history: StatsHistory,
+	range: StatsRange,
+	picks: ((point: StatsPoint) => number)[],
+	locale?: string,
+): GraphPoint[] {
+	const from = Date.parse(history.from);
+	const span = Date.parse(history.to) - from;
+	const format = new Intl.DateTimeFormat(
+		locale,
+		range === "hour" ? time : { ...day, ...time },
+	);
+	let previous: number | undefined;
+
+	return history.points.map((point) => {
+		const at = Date.parse(point.at);
+		const gap =
+			previous !== undefined && at - previous > history.step * 1000 * 1.5;
+		previous = at;
+		return {
+			// The first step can start a little before the range does.
+			x: Math.min(100, Math.max(0, ((at - from) / span) * 100)),
+			values: picks.map((pick) => pick(point)),
+			gap,
+			label: format.format(at),
+		};
+	});
+}
+
+/** The start, middle and end of the range, for below a graph. */
+export function timeLabels(
+	history: Pick<StatsHistory, "from" | "to">,
+	range: StatsRange,
+	locale?: string,
+): string[] {
+	const from = Date.parse(history.from);
+	const to = Date.parse(history.to);
+	const format = new Intl.DateTimeFormat(
+		locale,
+		range === "hour"
+			? time
+			: range === "day"
+				? { weekday: "short", ...time }
+				: day,
+	);
+	return [from, (from + to) / 2, to].map((at) => format.format(at));
+}
+
+export function average(
+	points: StatsPoint[],
+	pick: (point: StatsPoint) => number,
+): number {
+	if (points.length === 0) return 0;
+	return points.reduce((sum, point) => sum + pick(point), 0) / points.length;
+}

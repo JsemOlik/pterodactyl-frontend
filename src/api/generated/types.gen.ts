@@ -1828,6 +1828,52 @@ export type StartupVariable = {
     server_value: string;
 };
 
+export type StatsHistory = {
+    from: string;
+    points: Array<StatsPoint>;
+    /**
+     * How many seconds each point covers.
+     */
+    step: number;
+    to: string;
+};
+
+/**
+ * What the server used over one step of time. Steps it was offline for are left out.
+ */
+export type StatsPoint = {
+    /**
+     * The start of the step.
+     */
+    at: string;
+    /**
+     * Average percent of one thread, so 200 is two full threads.
+     */
+    cpu: number;
+    cpu_peak: number;
+    /**
+     * Bytes on disk.
+     */
+    disk: number;
+    /**
+     * Average bytes.
+     */
+    memory: number;
+    memory_peak: number;
+    /**
+     * The most players online. Empty for games that don't report them.
+     */
+    players?: number | null;
+    /**
+     * Average bytes per second received.
+     */
+    rx: number;
+    /**
+     * Average bytes per second sent.
+     */
+    tx: number;
+};
+
 export type StoreAllocations = {
     /**
      * An IP address, or a CIDR block of at most /25 (IPv4) or /120 (IPv6).
@@ -6212,6 +6258,33 @@ export type UpdateMyServerVariableResponses = {
 };
 
 export type UpdateMyServerVariableResponse = UpdateMyServerVariableResponses[keyof UpdateMyServerVariableResponses];
+
+export type GetMyServerStatsData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: {
+        /**
+         * How far back to look.
+         */
+        range?: 'hour' | 'day' | 'week' | 'month';
+    };
+    url: '/api/v1/servers/{server}/stats';
+};
+
+export type GetMyServerStatsErrors = {
+    404: unknown;
+};
+
+export type GetMyServerStatsResponses = {
+    200: StatsHistory;
+};
+
+export type GetMyServerStatsResponse = GetMyServerStatsResponses[keyof GetMyServerStatsResponses];
 
 export type ListMySubusersData = {
     body?: never;
