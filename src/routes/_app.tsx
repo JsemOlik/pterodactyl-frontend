@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { fetchAccount } from "#/api/session";
+import { TWO_FACTOR_SETUP_PATH } from "#/api/client";
+import { fetchAccount, mustSetUpTwoFactor } from "#/api/session";
 import { AppSidebar, MobileNav } from "#/components/shell/app-sidebar";
 import { CommandPalette } from "#/components/shell/command-palette";
 import { ShellProvider } from "#/components/shell/shell-state";
@@ -11,6 +12,12 @@ export const Route = createFileRoute("/_app")({
 		const account = await fetchAccount(context.queryClient);
 		if (!account) {
 			throw redirect({ to: "/login", search: { redirect: location.href } });
+		}
+		if (
+			mustSetUpTwoFactor(account) &&
+			!/^\/account(\/|$)/.test(location.pathname)
+		) {
+			throw redirect({ to: TWO_FACTOR_SETUP_PATH });
 		}
 		return { account };
 	},
