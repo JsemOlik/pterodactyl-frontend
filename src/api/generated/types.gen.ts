@@ -51,6 +51,111 @@ export type ActivityResource = {
 };
 
 /**
+ * A plugin or mod.
+ */
+export type Addon = {
+    author?: string | null;
+    downloads: number;
+    icon_url?: string | null;
+    /**
+     * Whether the panel can install it. Paid ones, and ones hosted elsewhere, can only be opened.
+     */
+    installable: boolean;
+    name: string;
+    /**
+     * Its page on the provider's site.
+     */
+    page_url: string;
+    project_id: string;
+    provider: AddonProvider;
+    summary: string;
+    updated_at?: string | null;
+};
+
+export type AddonChannel = 'release' | 'beta' | 'alpha';
+
+/**
+ * Another project a version needs to run.
+ */
+export type AddonDependency = {
+    name: string;
+    /**
+     * Empty when it isn't on the same site.
+     */
+    project_id?: string | null;
+};
+
+/**
+ * What the server runs, as far as its files say, and what can be picked instead.
+ */
+export type AddonEnvironment = {
+    /**
+     * Whether an administrator has added the API key CurseForge needs.
+     */
+    curseforge_enabled: boolean;
+    game_version?: string | null;
+    /**
+     * Minecraft's releases, newest first.
+     */
+    game_versions: Array<string>;
+    loader?: AddonLoader | null;
+    loaders: Array<LoaderOption>;
+};
+
+export type AddonFile = {
+    name: string;
+    size?: number | null;
+    url: string;
+};
+
+/**
+ * The server's folder the files go in.
+ */
+export type AddonFolder = 'plugins' | 'mods';
+
+/**
+ * What a server runs plugins or mods with.
+ */
+export type AddonLoader = 'paper' | 'purpur' | 'folia' | 'spigot' | 'velocity' | 'waterfall' | 'bungeecord' | 'fabric' | 'quilt' | 'forge' | 'neoforge';
+
+export type AddonPage = {
+    data: Array<Addon>;
+    /**
+     * Whether there's another page after this one.
+     */
+    has_more: boolean;
+    page: number;
+};
+
+/**
+ * A site that publishes plugins or mods.
+ */
+export type AddonProvider = 'modrinth' | 'curseforge' | 'hangar' | 'spigot';
+
+export type AddonSource = {
+    icon_url?: string | null;
+    name: string;
+    page_url: string;
+    project_id: string;
+    provider: AddonProvider;
+    version_id: string;
+    version_name: string;
+};
+
+export type AddonVersion = {
+    channel: AddonChannel;
+    /**
+     * The projects it can't run without.
+     */
+    dependencies: Array<AddonDependency>;
+    file?: AddonFile | null;
+    game_versions: Array<string>;
+    id: string;
+    name: string;
+    published_at?: string | null;
+};
+
+/**
  * What a role may do in each admin area. Roles, application keys and admin access itself stay with root admins.
  */
 export type AdminPermissions = {
@@ -155,7 +260,7 @@ export type BrandingResource = {
     logo_url?: string | null;
 };
 
-export type Capability = 'console' | 'files' | 'sftp' | 'players' | 'startup' | 'databases' | 'users' | 'backups' | 'schedules' | 'network' | 'activity' | 'settings' | 'connection_info';
+export type Capability = 'console' | 'files' | 'sftp' | 'players' | 'startup' | 'databases' | 'users' | 'backups' | 'schedules' | 'network' | 'activity' | 'settings' | 'connection_info' | 'addons';
 
 export type Catalog = {
     data: Array<CatalogEgg>;
@@ -638,6 +743,36 @@ export type ImportCatalogEgg = {
     catalog_id: string;
 };
 
+export type InstallAddon = {
+    game_version?: string | null;
+    loader: AddonLoader;
+    project_id: string;
+    provider: AddonProvider;
+    /**
+     * One of the project's versions. The newest release when left out.
+     */
+    version_id?: string | null;
+};
+
+/**
+ * A jar in the server's plugins or mods folder.
+ */
+export type InstalledAddon = {
+    file: string;
+    /**
+     * In bytes.
+     */
+    size?: number | null;
+    source?: AddonSource | null;
+};
+
+export type IntegrationsResource = {
+    /**
+     * Whether a CurseForge API key is saved. The key itself is never returned.
+     */
+    has_curseforge_key: boolean;
+};
+
 export type KeyOwner = {
     id: number;
     username: string;
@@ -663,6 +798,19 @@ export type Limits = {
      */
     swap: number;
     threads?: string | null;
+};
+
+export type LoaderOption = {
+    folder: AddonFolder;
+    id: AddonLoader;
+    /**
+     * Proxies take every game version, so there's none to pick.
+     */
+    is_proxy: boolean;
+    /**
+     * The sites with something for it.
+     */
+    providers: Array<AddonProvider>;
 };
 
 export type LocationResource = {
@@ -1748,6 +1896,7 @@ export type ServerVariableResource = {
 export type SettingsResource = {
     branding: BrandingResource;
     general: GeneralResource;
+    integrations: IntegrationsResource;
     mail: MailResource;
     security: SecurityResource;
 };
@@ -2209,6 +2358,13 @@ export type UpdateImage = {
      * One of the egg's images.
      */
     docker_image: string;
+};
+
+export type UpdateIntegrations = {
+    /**
+     * From <https://console.curseforge.com>. Empty or `null` removes the saved one.
+     */
+    curseforge_key?: string | null;
 };
 
 export type UpdateLocation = {
@@ -4228,6 +4384,30 @@ export type UpdateGeneralSettingsResponses = {
 
 export type UpdateGeneralSettingsResponse = UpdateGeneralSettingsResponses[keyof UpdateGeneralSettingsResponses];
 
+export type UpdateIntegrationSettingsData = {
+    body: UpdateIntegrations;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/settings/integrations';
+};
+
+export type UpdateIntegrationSettingsErrors = {
+    /**
+     * CurseForge refused the key
+     */
+    422: unknown;
+    /**
+     * CurseForge couldn't be reached to check it
+     */
+    502: unknown;
+};
+
+export type UpdateIntegrationSettingsResponses = {
+    200: SettingsResource;
+};
+
+export type UpdateIntegrationSettingsResponse = UpdateIntegrationSettingsResponses[keyof UpdateIntegrationSettingsResponses];
+
 export type DeleteLogoData = {
     body?: never;
     path?: never;
@@ -4803,6 +4983,226 @@ export type ListMyServerActivityResponses = {
 };
 
 export type ListMyServerActivityResponse = ListMyServerActivityResponses[keyof ListMyServerActivityResponses];
+
+export type SearchMyServerAddonsData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query: {
+        /**
+         * A site that publishes plugins or mods.
+         */
+        provider: 'modrinth' | 'curseforge' | 'hangar' | 'spigot';
+        /**
+         * What a server runs plugins or mods with.
+         */
+        loader: 'paper' | 'purpur' | 'folia' | 'spigot' | 'velocity' | 'waterfall' | 'bungeecord' | 'fabric' | 'quilt' | 'forge' | 'neoforge';
+        /**
+         * Only ones for this version. Ignored for proxies
+         */
+        game_version?: string;
+        query?: string;
+        /**
+         * 20 to a page
+         */
+        page?: number;
+    };
+    url: '/api/v1/servers/{server}/addons';
+};
+
+export type SearchMyServerAddonsErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The server can't be used, or CurseForge has no API key
+     */
+    409: unknown;
+    422: unknown;
+    /**
+     * The site couldn't be reached
+     */
+    502: unknown;
+};
+
+export type SearchMyServerAddonsResponses = {
+    200: AddonPage;
+};
+
+export type SearchMyServerAddonsResponse = SearchMyServerAddonsResponses[keyof SearchMyServerAddonsResponses];
+
+export type InstallMyServerAddonData = {
+    body: InstallAddon;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/addons';
+};
+
+export type InstallMyServerAddonErrors = {
+    403: unknown;
+    /**
+     * There's no such project or version for this server
+     */
+    404: unknown;
+    /**
+     * The file can't be downloaded by the panel, or the server can't be used
+     */
+    409: unknown;
+    422: unknown;
+    429: unknown;
+    /**
+     * The site or Wings couldn't be reached, or the download failed
+     */
+    502: unknown;
+};
+
+export type InstallMyServerAddonResponses = {
+    201: InstalledAddon;
+};
+
+export type InstallMyServerAddonResponse = InstallMyServerAddonResponses[keyof InstallMyServerAddonResponses];
+
+export type GetMyServerAddonEnvironmentData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/addons/environment';
+};
+
+export type GetMyServerAddonEnvironmentErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type GetMyServerAddonEnvironmentResponses = {
+    200: AddonEnvironment;
+};
+
+export type GetMyServerAddonEnvironmentResponse = GetMyServerAddonEnvironmentResponses[keyof GetMyServerAddonEnvironmentResponses];
+
+export type ListMyServerInstalledAddonsData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query: {
+        /**
+         * The server's folder the files go in.
+         */
+        folder: 'plugins' | 'mods';
+    };
+    url: '/api/v1/servers/{server}/addons/installed';
+};
+
+export type ListMyServerInstalledAddonsErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type ListMyServerInstalledAddonsResponses = {
+    200: Array<InstalledAddon>;
+};
+
+export type ListMyServerInstalledAddonsResponse = ListMyServerInstalledAddonsResponses[keyof ListMyServerInstalledAddonsResponses];
+
+export type RemoveMyServerAddonData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * The server's folder the files go in.
+         */
+        folder: 'plugins' | 'mods';
+        /**
+         * The jar's name
+         */
+        file: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/addons/installed/{folder}/{file}';
+};
+
+export type RemoveMyServerAddonErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type RemoveMyServerAddonResponses = {
+    204: void;
+};
+
+export type RemoveMyServerAddonResponse = RemoveMyServerAddonResponses[keyof RemoveMyServerAddonResponses];
+
+export type ListMyServerAddonVersionsData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * A site that publishes plugins or mods.
+         */
+        provider: 'modrinth' | 'curseforge' | 'hangar' | 'spigot';
+        /**
+         * The project's id on the site
+         */
+        project: string;
+    };
+    query: {
+        /**
+         * What a server runs plugins or mods with.
+         */
+        loader: 'paper' | 'purpur' | 'folia' | 'spigot' | 'velocity' | 'waterfall' | 'bungeecord' | 'fabric' | 'quilt' | 'forge' | 'neoforge';
+        /**
+         * Only versions for this one. Ignored for proxies
+         */
+        game_version?: string;
+    };
+    url: '/api/v1/servers/{server}/addons/{provider}/{project}/versions';
+};
+
+export type ListMyServerAddonVersionsErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+    /**
+     * The site couldn't be reached
+     */
+    502: unknown;
+};
+
+export type ListMyServerAddonVersionsResponses = {
+    200: Array<AddonVersion>;
+};
+
+export type ListMyServerAddonVersionsResponse = ListMyServerAddonVersionsResponses[keyof ListMyServerAddonVersionsResponses];
 
 export type ListMyServerAllocationsData = {
     body?: never;
