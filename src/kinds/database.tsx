@@ -1,13 +1,14 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Database, Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { getMyServerConnectionOptions } from "#/api/generated/@tanstack/react-query.gen";
 import {
-	revealMyServerPassword,
-	rotateMyServerPassword,
-} from "#/api/generated/sdk.gen";
+	getMyServerConnectionOptions,
+	revealMyServerPasswordMutation,
+	rotateMyServerPasswordMutation,
+} from "#/api/generated/@tanstack/react-query.gen";
 import type { MyServer } from "#/api/generated/types.gen";
+import { ConfirmDialog } from "#/components/confirm-dialog";
 import { ConnectionStatus } from "#/components/server/connection-status";
 import { Detail } from "#/components/server/databases/details-dialog";
 import { ResourceGraphs } from "#/components/server/resource-graphs";
@@ -53,36 +54,39 @@ function Credentials({
 	const { t } = useTranslation();
 	const { state, status } = useServerSocket();
 	const path = { server: server.uuid };
-	const { data, isError } = useQuery({
+	const { data, isError, isFetching, refetch } = useQuery({
 		...getMyServerConnectionOptions({ path }),
 		retry: false,
 	});
 	const [password, setPassword] = useState("");
-	const [pending, setPending] = useState(false);
-	const [failed, setFailed] = useState(false);
+	const [confirming, setConfirming] = useState(false);
 	const [changed, setChanged] = useState(false);
+	// gcTime 0: a password shouldn't outlive this page in the mutation cache.
+	const reveal = useMutation({
+		...revealMyServerPasswordMutation(),
+		gcTime: 0,
+		onSuccess: (result) => setPassword(result.password),
+	});
+	const rotate = useMutation({
+		...rotateMyServerPasswordMutation(),
+		gcTime: 0,
+		onSuccess: (result) => {
+			setPassword(result.password);
+			setChanged(true);
+		},
+	});
+	const pending = reveal.isPending || rotate.isPending;
 	const offline = status === "connected" && state === "offline";
-	async function requestPassword(rotate: boolean) {
-		if (rotate && !window.confirm(t("server.connection.confirm"))) return;
-		setPending(true);
-		setFailed(false);
-		setPassword("");
-		try {
-			const request = rotate ? rotateMyServerPassword : revealMyServerPassword;
-			const response = await request({ path, throwOnError: true });
-			setPassword(response.data.password);
-			setChanged(rotate);
-		} catch {
-			setFailed(true);
-		} finally {
-			setPending(false);
-		}
-	}
 	if (!data)
-		return (
-			<p>
-				{t(isError ? "server.connection.error" : "server.connection.loading")}
-			</p>
+		return isError ? (
+			<div role="alert" className="flex flex-col items-start gap-3">
+				<p>{t("server.connection.error")}</p>
+				<Button disabled={isFetching} onClick={() => refetch()}>
+					{t("errors.retry")}
+				</Button>
+			</div>
+		) : (
+			<p>{t("server.connection.loading")}</p>
 		);
 	return (
 		<>
@@ -111,8 +115,9 @@ function Credentials({
 									? "server.databases.hidePassword"
 									: "server.databases.showPassword",
 							)}
+							aria-pressed={!!password}
 							onClick={() =>
-								password ? setPassword("") : requestPassword(false)
+								password ? setPassword("") : reveal.mutate({ path })
 							}
 						>
 							{password ? <EyeOff /> : <Eye />}
@@ -126,15 +131,10 @@ function Credentials({
 					display={engine.uri(data, password || "********")}
 				/>
 			</dl>
-			{failed && (
-				<p role="alert" className="text-danger">
-					{t("server.connection.error")}
-				</p>
-			)}
 			<div className="mt-auto flex flex-wrap items-center gap-3 border-t border-border pt-4">
 				<Button
 					disabled={!offline || pending}
-					onClick={() => requestPassword(true)}
+					onClick={() => setConfirming(true)}
 				>
 					{t("server.databases.rotate")}
 				</Button>
@@ -146,6 +146,15 @@ function Credentials({
 							: null}
 				</output>
 			</div>
+			<ConfirmDialog
+				open={confirming}
+				onOpenChange={setConfirming}
+				title={t("server.connection.rotateTitle")}
+				description={t("server.connection.rotateBody")}
+				confirmLabel={t("server.databases.rotate")}
+				pending={rotate.isPending}
+				onConfirm={() => rotate.mutateAsync({ path })}
+			/>
 		</>
 	);
 }
