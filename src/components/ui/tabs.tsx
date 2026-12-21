@@ -25,7 +25,7 @@ export function TabsList({
 		<BaseTabs.List
 			data-slot="tabs-list"
 			className={cn(
-				"relative z-0 flex items-center gap-1 overflow-x-auto border-b border-border",
+				"relative z-0 flex items-center gap-1 overflow-x-auto overflow-y-hidden border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
 				className,
 			)}
 			{...props}
