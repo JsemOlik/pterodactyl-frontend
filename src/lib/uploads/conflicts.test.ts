@@ -142,6 +142,55 @@ describe("upload conflicts", () => {
 		queue.cancel();
 		await flush();
 	});
+	it("lists a folder once for files sent in quick succession", async () => {
+		const { queue, list, send } = setup(["taken"]);
+		queue.add(server, "/", files("a", "b", "c", "taken"));
+		await flush();
+		expect(send).toHaveBeenCalledTimes(3);
+		// Once for the folder, and again before asking about the name in use.
+		expect(list).toHaveBeenCalledTimes(2);
+		expect(queue.snapshot().conflict?.existing.name).toBe("taken");
+		queue.cancel();
+		await flush();
+	});
+	it("lists each folder, and lists again once the listing is old", async () => {
+		const { queue, list } = setup([]);
+		queue.add(server, "/", files("a"));
+		await flush();
+		queue.add(server, "/plugins", files("b"));
+		await flush();
+		expect(list).toHaveBeenCalledTimes(2);
+		await vi.advanceTimersByTimeAsync(5000);
+		queue.add(server, "/plugins", files("c"));
+		await flush();
+		expect(list).toHaveBeenCalledTimes(3);
+	});
+	it("leaves the time spent deciding out of the speed", async () => {
+		const { queue, send } = setup(["b"]);
+		let finish = () => {};
+		send.mockImplementation(
+			(_server, _dir, _file, _signal, progress) =>
+				new Promise<void>((resolve) => {
+					progress(2);
+					finish = resolve;
+				}),
+		);
+		queue.add(server, "/", files("a", "b"));
+		await flush();
+		await vi.advanceTimersByTimeAsync(1000);
+		expect(queue.snapshot().speed).toBe(2);
+		finish();
+		await flush();
+		await vi.advanceTimersByTimeAsync(60_000);
+		expect(queue.snapshot().conflict).toBeDefined();
+		expect(queue.snapshot().speed).toBeUndefined();
+		queue.snapshot().conflict?.choose("overwrite", false);
+		await flush();
+		await vi.advanceTimersByTimeAsync(1000);
+		expect(queue.snapshot().speed).toBe(2);
+		finish();
+		await flush();
+	});
 	it("preserves compound extensions and dotfiles", () => {
 		expect(copyName("map.tar.gz", new Set(["map (1).tar.gz"]))).toBe(
 			"map (2).tar.gz",

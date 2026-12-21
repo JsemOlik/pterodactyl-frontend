@@ -38,6 +38,8 @@ describe("serverEventKey", () => {
 			"allocation.delete",
 			"allocation.notes",
 			"allocation.primary",
+			"connection.reveal-password",
+			"connection.rotate-password",
 			"console.command",
 			"database.create",
 			"database.delete",

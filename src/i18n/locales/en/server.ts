@@ -8,10 +8,11 @@ export const server = {
 		database: "Database",
 		uri: "Connection URI",
 		loading: "Loading connection details…",
-		error: "Couldn’t load the connection details. Try again.",
+		error: "Couldn’t load the connection details.",
 		offline: "Stop the server to change the password.",
-		confirm:
-			"Generate a new password? Update your clients before starting the server again.",
+		rotateTitle: "Change the database password?",
+		rotateBody:
+			"It gets a new random password. Give it to anything that connects before you start the server again.",
 		changed: "Password changed. It takes effect on the next start.",
 		unavailable: "This egg does not provide managed connection details.",
 		restricted:
@@ -164,6 +165,8 @@ export const server = {
 			databaseCreate: "created the database {{name}}",
 			databaseRotatePassword: "gave the database {{name}} a new password",
 			databaseDelete: "deleted the database {{name}}",
+			connectionRevealPassword: "viewed the database password",
+			connectionRotatePassword: "changed the database password",
 			scheduleCreate: "created the schedule {{name}}",
 			scheduleUpdate: "changed the schedule {{name}}",
 			scheduleDelete: "deleted the schedule {{name}}",
