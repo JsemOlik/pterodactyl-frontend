@@ -210,9 +210,15 @@ export function Graph({
 			</div>
 
 			{timeAxis ? (
-				<div className="-mt-1.5 flex justify-between pl-[4.5rem] text-[11px] text-fg-subtle tabular-nums">
+				<div className="@container -mt-1.5 flex justify-between gap-2 pl-[4.5rem] text-[11px] text-fg-subtle tabular-nums">
 					{timeAxis.map((label) => (
-						<span key={label}>{label}</span>
+						// Only the first and last fit in a narrow graph.
+						<span
+							key={label}
+							className="whitespace-nowrap not-first:not-last:@max-[12rem]:hidden"
+						>
+							{label}
+						</span>
 					))}
 				</div>
 			) : null}
