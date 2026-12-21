@@ -6,6 +6,7 @@ import {
 	History,
 	type LucideIcon,
 	Network,
+	Puzzle,
 	Settings,
 	SlidersHorizontal,
 	Users,
@@ -20,6 +21,7 @@ import { can } from "#/components/server/status";
 /** Each route segment is also a capability in the server response. */
 export const tabs = [
 	{ id: "files", icon: FolderOpen, permissions: ["file.read"] },
+	{ id: "addons", icon: Puzzle, permissions: ["file.read"] },
 	{ id: "users", icon: Users, permissions: ["user.read"] },
 	{ id: "backups", icon: Archive, permissions: ["backup.read"] },
 	{ id: "databases", icon: Database, permissions: ["database.read"] },

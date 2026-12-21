@@ -13,6 +13,7 @@ import {
 	getSettingsQueryKey,
 	sendTestEmailMutation,
 	updateGeneralSettingsMutation,
+	updateIntegrationSettingsMutation,
 	updateMailSettingsMutation,
 	updateSecuritySettingsMutation,
 	uploadLogoMutation,
@@ -64,6 +65,7 @@ function SettingsPage() {
 				<GeneralForm settings={settings} />
 				<BrandingForm settings={settings} />
 				<SecurityForm settings={settings} />
+				<IntegrationsForm settings={settings} />
 				<MailForm settings={settings} />
 			</div>
 		</Page>
@@ -346,6 +348,100 @@ function SecurityForm({ settings }: { settings: SettingsResource }) {
 						type="submit"
 						variant="primary"
 						disabled={update.isPending || locked || policy === current}
+					>
+						{t("admin.settings.save")}
+					</Button>
+				</div>
+			</form>
+		</SettingsSection>
+	);
+}
+
+function IntegrationsForm({ settings }: { settings: SettingsResource }) {
+	const { t } = useTranslation();
+	const [key, setKey] = useState("");
+	const errors = useServerErrors();
+	const update = useMutation(updateIntegrationSettingsMutation());
+	const saved = useSaved();
+	const hasKey = settings.integrations.has_curseforge_key;
+	const save = async (curseforge_key: string | null) => {
+		errors.clear();
+		try {
+			await saved(await update.mutateAsync({ body: { curseforge_key } }));
+			setKey("");
+			toast.success(t("admin.settings.saved"));
+		} catch (error) {
+			if (!errors.capture(error)) throw error;
+		}
+	};
+
+	return (
+		<SettingsSection
+			title={t("admin.settings.integrations.title")}
+			description={t("admin.settings.integrations.description")}
+		>
+			<form
+				noValidate
+				className="flex flex-col gap-4"
+				onSubmit={(event) => {
+					event.preventDefault();
+					return save(key.trim());
+				}}
+			>
+				<FormField
+					label={t("admin.settings.integrations.curseforge")}
+					htmlFor="curseforge_key"
+					error={errors.message("curseforge_key")}
+					hint={
+						hasKey ? (
+							t("admin.settings.integrations.curseforgeSaved")
+						) : (
+							<Trans
+								i18nKey="admin.settings.integrations.curseforgeHint"
+								components={{
+									console: (
+										// biome-ignore lint/a11y/useAnchorContent: the translation has the text.
+										<a
+											href="https://console.curseforge.com"
+											target="_blank"
+											rel="noreferrer"
+											className="text-link hover:underline"
+										/>
+									),
+								}}
+							/>
+						)
+					}
+				>
+					<Input
+						{...describedBy(
+							"curseforge_key",
+							errors.message("curseforge_key"),
+							true,
+						)}
+						type="password"
+						autoComplete="off"
+						placeholder={hasKey ? "••••••••" : undefined}
+						value={key}
+						onChange={(e) => setKey(e.target.value)}
+					/>
+				</FormField>
+				<div className="flex justify-end gap-2">
+					{hasKey ? (
+						<Button
+							type="button"
+							variant="ghost"
+							disabled={update.isPending}
+							onClick={() => save(null)}
+						>
+							<Trash2 />
+							{t("admin.settings.integrations.remove")}
+						</Button>
+					) : null}
+					<Button
+						type="submit"
+						variant="primary"
+						disabled={update.isPending || key.trim() === ""}
 					>
 						{t("admin.settings.save")}
 					</Button>

@@ -440,6 +440,15 @@ export const admin = {
 				everyone: "Everyone",
 			},
 		},
+		integrations: {
+			title: "Integrations",
+			description: "Keys for the other services the panel uses.",
+			curseforge: "CurseForge API key",
+			curseforgeHint:
+				"Lets people install from CurseForge under Plugins & mods. Get a key at <console>console.curseforge.com</console>.",
+			curseforgeSaved: "A key is saved. Enter another to replace it.",
+			remove: "Remove key",
+		},
 		mail: {
 			title: "Mail",
 			description:
