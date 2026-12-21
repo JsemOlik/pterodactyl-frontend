@@ -12,7 +12,7 @@ import {
 	SkipForward,
 	X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "#/components/ui/button";
 import {
@@ -23,7 +23,12 @@ import {
 } from "#/components/ui/popover";
 import { Progress } from "#/components/ui/progress";
 import { formatBytes, formatUptime } from "#/lib/units";
-import { estimate, totals, type Upload } from "#/lib/uploads/queue";
+import {
+	estimate,
+	totals,
+	type Upload,
+	type UploadQueue,
+} from "#/lib/uploads/queue";
 import { cn } from "#/lib/utils";
 import { useUploadQueue, useUploads } from "./uploads-provider";
 
@@ -162,12 +167,7 @@ export function UploadPanel() {
 							/>
 							<ul>
 								{group.entries.map((item) => (
-									<UploadRow
-										key={item.id}
-										item={item}
-										onCancel={() => queue.cancel(item.id)}
-										onRetry={() => queue.retry(item.id)}
-									/>
+									<UploadRow key={item.id} item={item} queue={queue} />
 								))}
 							</ul>
 						</li>
@@ -325,14 +325,13 @@ const statusLabels = {
 	canceled: "server.files.canceled",
 } as const;
 
-function UploadRow({
+/** Memoized: a folder can hold thousands of files, and only the one being sent changes. */
+const UploadRow = memo(function UploadRow({
 	item,
-	onCancel,
-	onRetry,
+	queue,
 }: {
 	item: Upload;
-	onCancel: () => void;
-	onRetry: () => void;
+	queue: UploadQueue;
 }) {
 	const { t } = useTranslation();
 	const { icon: Icon, className } = statusIcons[item.status];
@@ -389,7 +388,7 @@ function UploadRow({
 					variant="ghost"
 					size="icon-sm"
 					aria-label={t("server.files.cancelUpload", { name })}
-					onClick={onCancel}
+					onClick={() => queue.cancel(item.id)}
 				>
 					<X />
 				</Button>
@@ -399,7 +398,7 @@ function UploadRow({
 					size="icon-sm"
 					aria-label={t("server.files.retryUpload", { name })}
 					title={t("errors.retry")}
-					onClick={onRetry}
+					onClick={() => queue.retry(item.id)}
 				>
 					<RotateCw />
 				</Button>
@@ -408,4 +407,4 @@ function UploadRow({
 			)}
 		</li>
 	);
-}
+});

@@ -40,6 +40,8 @@ export type Settled = { done: number; failed: number };
 /** How often progress and speed reach the screen, at most. */
 export const TICK_MS = 250;
 const SPEED_WINDOW_MS = 5000;
+/** How long a folder's listing may vouch that a name is free. */
+const LISTING_MS = 5000;
 
 export function totals(entries: readonly Upload[]) {
 	let sent = 0;
@@ -129,6 +131,8 @@ export class UploadQueue {
 	private rate?: TransferRate;
 	private lastSample = 0;
 	private timer?: ReturnType<typeof setInterval>;
+	/** The names in the folder last uploaded to, so its files don't each need a listing. */
+	private known?: { folder: string; names: Set<string>; time: number };
 
 	constructor(
 		private readonly options: {
@@ -267,7 +271,8 @@ export class UploadQueue {
 		const current = this.current;
 		const now = this.now();
 		let speed = this.state.speed;
-		if (this.rate && now - this.lastSample >= 1000) {
+		// Time spent waiting for an answer isn't upload time.
+		if (!this.state.conflict && this.rate && now - this.lastSample >= 1000) {
 			this.lastSample = now;
 			speed = this.rate.sample(now) ?? speed;
 		}
@@ -287,11 +292,15 @@ export class UploadQueue {
 		});
 	}
 
-	private start() {
-		if (this.timer) return;
+	private measure() {
 		const now = this.now();
 		this.rate = new TransferRate(now);
 		this.lastSample = now;
+	}
+
+	private start() {
+		if (this.timer) return;
+		this.measure();
 		this.timer = setInterval(() => this.tick(), TICK_MS);
 	}
 
@@ -315,6 +324,7 @@ export class UploadQueue {
 			!("kind" in other.source);
 		return new Promise<ConflictChoice>((resolve, reject) => {
 			const abort = () => {
+				this.measure();
 				this.publish({ conflict: undefined });
 				reject(signal.reason);
 			};
@@ -326,6 +336,7 @@ export class UploadQueue {
 				)
 					return;
 				signal.removeEventListener("abort", abort);
+				this.measure();
 				this.publish({
 					conflict: undefined,
 					entries: applyAll
@@ -337,6 +348,7 @@ export class UploadQueue {
 				resolve(choice);
 			};
 			this.publish({
+				speed: undefined,
 				conflict: {
 					item,
 					existing,
@@ -351,7 +363,27 @@ export class UploadQueue {
 
 	private async destination(item: Upload, signal: AbortSignal) {
 		const name = item.filename ?? item.source.name;
-		const list = this.options.list ?? listDestination;
+		const folder = `${item.server.uuid}:${item.dir}`;
+		const known = this.known;
+		// Only a free name is taken from memory; a possible conflict is always looked up again.
+		if (
+			known?.folder === folder &&
+			this.now() - known.time < LISTING_MS &&
+			!known.names.has(name)
+		) {
+			known.names.add(name);
+			return name;
+		}
+		const list = async (...args: Parameters<typeof listDestination>) => {
+			const time = this.now();
+			const entries = await (this.options.list ?? listDestination)(...args);
+			this.known = {
+				folder,
+				names: new Set([...entries.map((entry) => entry.name), name]),
+				time,
+			};
+			return entries;
+		};
 		const suggest = (listing: Existing[]) => {
 			const taken = new Set(listing.map((e) => e.name));
 			for (const other of this.state.entries) {
@@ -364,6 +396,10 @@ export class UploadQueue {
 			}
 			return copyName(name, taken);
 		};
+		const reserve = (copy: string) => {
+			this.known?.names.add(copy);
+			return copy;
+		};
 		let entries = await list(item.server.uuid, item.dir, signal);
 		let choice = item.policy;
 		while (true) {
@@ -373,7 +409,7 @@ export class UploadQueue {
 			const canOverwrite =
 				existing.file && !existing.directory && !existing.symlink;
 			if (choice === "skip") return null;
-			if (choice === "keep") return suggest(entries);
+			if (choice === "keep") return reserve(suggest(entries));
 			if (choice === "overwrite" && canOverwrite) return name;
 			const selected = await this.ask(
 				item,
@@ -387,7 +423,7 @@ export class UploadQueue {
 			// Refresh after the prompt. Never replace a different version on
 			// the strength of the size and timestamp shown for the old one.
 			entries = await list(item.server.uuid, item.dir, signal);
-			if (selected === "keep") return suggest(entries);
+			if (selected === "keep") return reserve(suggest(entries));
 			const latest = entries.find((e) => e.name === name);
 			choice =
 				latest?.modified === existing.modified && latest.size === existing.size
