@@ -22,7 +22,14 @@ import { reportsPlayers } from "./players";
 import { useServerSocket } from "./socket";
 
 const MIB = 1024 * 1024;
-const RANGES = ["live", "hour", "day", "week", "month"] as const;
+const RANGES = [
+	"live",
+	"quarter_hour",
+	"hour",
+	"day",
+	"week",
+	"month",
+] as const;
 
 const percent = (value: number) =>
 	`${Number.isInteger(value) ? value : value.toFixed(1)}%`;
@@ -38,7 +45,7 @@ const memoryCeiling = (server: MyServer, peak: number) =>
 		? server.limits.memory * MIB
 		: niceByteCeiling(Math.max(256 * MIB, peak));
 
-/** CPU, memory and network below the console: live, or over the last hour to 30 days. */
+/** CPU, memory and network below the console: live, or over the last 15 minutes to 30 days. */
 export function ResourceGraphs({ server }: { server: MyServer }) {
 	const { t } = useTranslation();
 	const [range, setRange] = useState<(typeof RANGES)[number]>("live");
@@ -194,7 +201,8 @@ function HistoryGraphs({
 			: data
 				? t("server.graphs.nothing")
 				: t("server.graphs.loading"),
-		reach: 3,
+		// The quarter hour has only 15 points, so they are further apart.
+		reach: range === "quarter_hour" ? 4 : 3,
 		timeAxis: data ? timeLabels(data, range) : ["\u00a0"],
 	};
 	const peakLine = {
@@ -272,7 +280,11 @@ function HistoryGraphs({
 							: undefined
 					}
 					points={points((p) => p.players ?? 0)}
-					max={Math.max(4, niceCeiling(peak((p) => p.players ?? 0)))}
+					// Even, since the middle of the axis can't be half a player.
+					max={Math.max(
+						4,
+						2 * Math.ceil(niceCeiling(peak((p) => p.players ?? 0)) / 2),
+					)}
 					format={(value) => String(value)}
 					series={[
 						{ name: t("server.graphs.players"), color: "var(--series-1)" },

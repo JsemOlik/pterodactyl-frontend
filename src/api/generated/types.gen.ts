@@ -6671,7 +6671,7 @@ export type GetMyServerStatsData = {
         /**
          * How far back to look.
          */
-        range?: 'hour' | 'day' | 'week' | 'month';
+        range?: 'quarter_hour' | 'hour' | 'day' | 'week' | 'month';
     };
     url: '/api/v1/servers/{server}/stats';
 };

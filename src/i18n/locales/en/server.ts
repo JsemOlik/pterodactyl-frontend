@@ -621,6 +621,7 @@ export const server = {
 		range: "Time range",
 		ranges: {
 			live: "Live",
+			quarter_hour: "15m",
 			hour: "1h",
 			day: "24h",
 			week: "7d",
