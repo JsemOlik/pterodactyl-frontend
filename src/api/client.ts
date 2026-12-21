@@ -5,11 +5,15 @@
  * session cookie. Every request carries the cookie (`credentials: "include"`)
  * and echoes the `XSRF-TOKEN` cookie back in the `X-XSRF-TOKEN` header.
  * A 401 means the session is gone, so we send the user to `/login`.
+ * A 403 marked `X-Two-Factor-Required` means the panel wants two-factor
+ * authentication first, so we send them to set it up.
  */
 
 export const XSRF_COOKIE = "XSRF-TOKEN";
 export const XSRF_HEADER = "X-XSRF-TOKEN";
 export const LOGIN_PATH = "/login";
+export const TWO_FACTOR_HEADER = "X-Two-Factor-Required";
+export const TWO_FACTOR_SETUP_PATH = "/account/security";
 
 /** Field-keyed validation messages, as returned with a 422. */
 export type ValidationErrors = Record<string, string[]>;
@@ -80,6 +84,17 @@ export function setUnauthenticatedHandler(handler: () => void): void {
 	onUnauthenticated = handler;
 }
 
+/** Called when an admin starts requiring two-factor while someone is using the panel. A full load picks the rule up. */
+let onTwoFactorRequired = (): void => {
+	if (typeof window === "undefined") return;
+	if (window.location.pathname === TWO_FACTOR_SETUP_PATH) return;
+	window.location.assign(TWO_FACTOR_SETUP_PATH);
+};
+
+export function setTwoFactorRequiredHandler(handler: () => void): void {
+	onTwoFactorRequired = handler;
+}
+
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 /**
@@ -109,6 +124,8 @@ export async function sessionFetch(
 	});
 
 	if (response.status === 401 && redirectOnUnauthenticated) onUnauthenticated();
+	if (response.status === 403 && response.headers.has(TWO_FACTOR_HEADER))
+		onTwoFactorRequired();
 	return response;
 }
 

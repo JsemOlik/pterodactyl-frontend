@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Download, ShieldCheck, ShieldOff } from "lucide-react";
+import { Download, ShieldAlert, ShieldCheck, ShieldOff } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -10,7 +10,7 @@ import {
 	setupTwoFactorMutation,
 } from "#/api/generated/@tanstack/react-query.gen";
 import type { TwoFactorSetup } from "#/api/generated/types.gen";
-import { accountQueryKey } from "#/api/session";
+import { accountQueryKey, mustSetUpTwoFactor } from "#/api/session";
 import { useAccount } from "#/api/use-account";
 import { PasskeysSection } from "#/components/account/passkeys";
 import { SettingsSection } from "#/components/account/section";
@@ -54,6 +54,20 @@ function SecurityPage() {
 				title={t("account.security.nav")}
 				description={t("account.description")}
 			/>
+			{mustSetUpTwoFactor(account) ? (
+				<div
+					role="alert"
+					className="flex gap-3 rounded-lg border border-warning/30 bg-warning-soft px-4 py-3 text-sm text-warning-soft-fg"
+				>
+					<ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+					<div>
+						<p className="font-medium">{t("account.security.requiredTitle")}</p>
+						<p className="mt-0.5 opacity-90">
+							{t("account.security.requiredBody")}
+						</p>
+					</div>
+				</div>
+			) : null}
 			<SettingsSection
 				title={t("account.security.title")}
 				description={t("account.security.description")}
@@ -76,7 +90,11 @@ function SecurityPage() {
 							? t("account.security.enabled")
 							: t("account.security.disabled")}
 					</div>
-					{account.two_factor_enabled ? (
+					{account.two_factor_enabled && account.two_factor_required ? (
+						<span className="text-sm text-fg-subtle">
+							{t("account.security.requiredByPanel")}
+						</span>
+					) : account.two_factor_enabled ? (
 						<Button variant="secondary" onClick={() => setDisabling(true)}>
 							{t("account.security.disable")}
 						</Button>

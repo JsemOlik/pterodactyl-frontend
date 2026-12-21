@@ -60,6 +60,10 @@ export const account = {
 			"Your account will be protected by your password alone, and your recovery codes will stop working.",
 		enabledToast: "Two-factor authentication is on.",
 		disabledToast: "Two-factor authentication is off.",
+		requiredTitle: "Set up two-factor authentication to continue",
+		requiredBody:
+			"This panel requires it. Once it's on, you can use the rest of the panel again. A passkey on its own isn't enough.",
+		requiredByPanel: "Required by this panel",
 	},
 	passkeys: {
 		title: "Passkeys",

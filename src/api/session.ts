@@ -55,6 +55,13 @@ export function setAccount(
 	queryClient.setQueryData(accountQueryKey(), account);
 }
 
+/** Whether the panel wants two-factor set up first. Until then, only the account pages work. */
+export function mustSetUpTwoFactor(
+	account: Pick<AccountResource, "two_factor_required" | "two_factor_enabled">,
+): boolean {
+	return account.two_factor_required && !account.two_factor_enabled;
+}
+
 /** Forget everything cached for the previous user. */
 export function clearSession(queryClient: QueryClient): void {
 	queryClient.clear();

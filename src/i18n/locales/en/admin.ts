@@ -401,7 +401,7 @@ export const admin = {
 	},
 	settings: {
 		title: "Settings",
-		description: "The panel's name, logo and how it sends email.",
+		description: "The panel's name, logo, security and how it sends email.",
 		save: "Save",
 		saved: "Settings saved.",
 		general: {
@@ -425,6 +425,20 @@ export const admin = {
 			uploaded: "Logo updated.",
 			removed: "Logo removed.",
 			hint: "SVG, PNG, JPEG, WebP, AVIF, GIF or ICO, up to 2 MB. Square images look best. Emails show PNG, JPEG and GIF logos.",
+		},
+		security: {
+			title: "Security",
+			description: "What people need before they can use the panel.",
+			twoFactor: "Require two-factor authentication",
+			twoFactorHint:
+				"Anyone without it can only open their account pages until they set it up. Their API keys stop working until then too.",
+			ownFirst:
+				"<setup>Set it up on your own account</setup> before you require it of others.",
+			policies: {
+				optional: "Nobody",
+				admins: "Administrators",
+				everyone: "Everyone",
+			},
 		},
 		mail: {
 			title: "Mail",

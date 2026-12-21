@@ -3,7 +3,7 @@ import {
 	useQueryClient,
 	useSuspenseQuery,
 } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Info, Send, Trash2, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -14,9 +14,15 @@ import {
 	sendTestEmailMutation,
 	updateGeneralSettingsMutation,
 	updateMailSettingsMutation,
+	updateSecuritySettingsMutation,
 	uploadLogoMutation,
 } from "#/api/generated/@tanstack/react-query.gen";
-import type { SettingsResource, Theme } from "#/api/generated/types.gen";
+import type {
+	SettingsResource,
+	Theme,
+	TwoFactorPolicy,
+} from "#/api/generated/types.gen";
+import { accountQueryKey } from "#/api/session";
 import { useAccount } from "#/api/use-account";
 import { panelMetaQueryKey } from "#/api/use-panel-name";
 import { SettingsSection } from "#/components/account/section";
@@ -57,6 +63,7 @@ function SettingsPage() {
 			<div className="flex flex-col gap-6">
 				<GeneralForm settings={settings} />
 				<BrandingForm settings={settings} />
+				<SecurityForm settings={settings} />
 				<MailForm settings={settings} />
 			</div>
 		</Page>
@@ -247,6 +254,103 @@ function BrandingForm({ settings }: { settings: SettingsResource }) {
 					{t("admin.settings.branding.hint")}
 				</p>
 			</div>
+		</SettingsSection>
+	);
+}
+
+const policies = [
+	"optional",
+	"admins",
+	"everyone",
+] as const satisfies readonly TwoFactorPolicy[];
+
+function SecurityForm({ settings }: { settings: SettingsResource }) {
+	const { t } = useTranslation();
+	const queryClient = useQueryClient();
+	const account = useAccount();
+	const current = settings.security.two_factor;
+	const [policy, setPolicy] = useState<TwoFactorPolicy>(current);
+	const errors = useServerErrors();
+	const update = useMutation(updateSecuritySettingsMutation());
+	const saved = useSaved();
+	const items = policies.map((value) => ({
+		value,
+		label: t(`admin.settings.security.policies.${value}`),
+	}));
+	// The panel refuses this too: requiring it would shut the admin out of this page.
+	const locked = !account.two_factor_enabled && current === "optional";
+
+	return (
+		<SettingsSection
+			title={t("admin.settings.security.title")}
+			description={t("admin.settings.security.description")}
+		>
+			<form
+				noValidate
+				className="flex flex-col gap-4"
+				onSubmit={async (event) => {
+					event.preventDefault();
+					errors.clear();
+					try {
+						await saved(
+							await update.mutateAsync({ body: { two_factor: policy } }),
+						);
+						await queryClient.invalidateQueries({
+							queryKey: accountQueryKey(),
+						});
+						toast.success(t("admin.settings.saved"));
+					} catch (error) {
+						if (!errors.capture(error)) throw error;
+					}
+				}}
+			>
+				<FormField
+					label={t("admin.settings.security.twoFactor")}
+					htmlFor="two_factor_policy"
+					error={errors.message("two_factor")}
+					hint={t("admin.settings.security.twoFactorHint")}
+				>
+					<Select
+						items={items}
+						value={policy}
+						disabled={locked}
+						onValueChange={(value) => setPolicy(value as TwoFactorPolicy)}
+					>
+						<SelectTrigger id="two_factor_policy" className="h-8" />
+						<SelectContent>
+							{items.map((item) => (
+								<SelectItem key={item.value} value={item.value}>
+									{item.label}
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
+				</FormField>
+				<div className="flex flex-wrap items-center justify-end gap-3">
+					{locked ? (
+						<p className="mr-auto text-sm text-fg-muted">
+							<Trans
+								i18nKey="admin.settings.security.ownFirst"
+								components={{
+									setup: (
+										<Link
+											to="/account/security"
+											className="font-medium text-link hover:underline"
+										/>
+									),
+								}}
+							/>
+						</p>
+					) : null}
+					<Button
+						type="submit"
+						variant="primary"
+						disabled={update.isPending || locked || policy === current}
+					>
+						{t("admin.settings.save")}
+					</Button>
+				</div>
+			</form>
 		</SettingsSection>
 	);
 }

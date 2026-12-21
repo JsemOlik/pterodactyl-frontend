@@ -3,7 +3,9 @@ import {
 	ApiError,
 	api,
 	sessionFetch,
+	setTwoFactorRequiredHandler,
 	setUnauthenticatedHandler,
+	TWO_FACTOR_HEADER,
 	XSRF_HEADER,
 } from "./client";
 
@@ -98,6 +100,22 @@ describe("api client", () => {
 			"status",
 			403,
 		);
+		expect(unauthenticated).not.toHaveBeenCalled();
+	});
+
+	it("asks for two-factor setup only on a 403 marked for it", async () => {
+		const required = vi.fn();
+		setTwoFactorRequiredHandler(required);
+		fetchMock.mockResolvedValueOnce(
+			jsonResponse(403, { message: "Forbidden" }),
+		);
+		await sessionFetch("/api/v1/servers");
+		expect(required).not.toHaveBeenCalled();
+		const marked = jsonResponse(403, { message: "Required" });
+		marked.headers.set(TWO_FACTOR_HEADER, "1");
+		fetchMock.mockResolvedValueOnce(marked);
+		await sessionFetch("/api/v1/servers");
+		expect(required).toHaveBeenCalledOnce();
 		expect(unauthenticated).not.toHaveBeenCalled();
 	});
 
