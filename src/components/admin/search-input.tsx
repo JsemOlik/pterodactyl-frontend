@@ -7,9 +7,12 @@ import { Input } from "#/components/ui/input";
 export function SearchInput({
 	value,
 	onSearch,
+	label,
 }: {
 	value: string | undefined;
 	onSearch: (value: string | undefined) => void;
+	/** What it searches, when "Search…" isn't enough. */
+	label?: string;
 }) {
 	const { t } = useTranslation();
 	const [text, setText] = useState(value ?? "");
@@ -28,8 +31,8 @@ export function SearchInput({
 			<Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-fg-subtle" />
 			<Input
 				type="search"
-				aria-label={t("admin.search")}
-				placeholder={t("admin.search")}
+				aria-label={label ?? t("admin.search")}
+				placeholder={label ?? t("admin.search")}
 				className="pl-8"
 				value={text}
 				onChange={(event) => setText(event.target.value)}

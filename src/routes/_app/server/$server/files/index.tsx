@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
 	Archive,
 	ArchiveRestore,
@@ -19,7 +19,7 @@ import {
 	Trash2,
 	Upload,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { isApiError } from "#/api/client";
 import {
@@ -34,6 +34,7 @@ import {
 	renameMyServerFilesMutation,
 } from "#/api/generated/@tanstack/react-query.gen";
 import type { FileObject, MyServer } from "#/api/generated/types.gen";
+import { SearchInput } from "#/components/admin/search-input";
 import { ConfirmDialog } from "#/components/confirm-dialog";
 import { NameDialog } from "#/components/server/files/name-dialog";
 import {
@@ -44,6 +45,7 @@ import {
 	join,
 	normalizeDir,
 } from "#/components/server/files/paths";
+import { SearchResults } from "#/components/server/files/search-results";
 import {
 	downloadFile,
 	toastFileError,
@@ -64,6 +66,12 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "#/components/ui/dropdown-menu";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+} from "#/components/ui/select";
 import { Skeleton } from "#/components/ui/skeleton";
 import {
 	Table,
@@ -81,8 +89,15 @@ import type { UploadSelection } from "#/lib/uploads/selection";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/_app/server/$server/files/")({
-	validateSearch: (search: Record<string, unknown>): { dir?: string } => ({
+	validateSearch: (
+		search: Record<string, unknown>,
+	): { dir?: string; search?: string; inside?: boolean } => ({
 		dir: textParam(search.dir),
+		// The router reads a search for 25565 in a typed address as a number.
+		search: textParam(
+			typeof search.search === "number" ? String(search.search) : search.search,
+		),
+		inside: search.inside === true ? true : undefined,
 	}),
 	component: FilesPage,
 });
@@ -106,7 +121,19 @@ function sortFiles(files: FileObject[]): FileObject[] {
 function FilesPage() {
 	const { t } = useTranslation();
 	const server = useMyServer();
-	const dir = normalizeDir(Route.useSearch().dir);
+	const search = Route.useSearch();
+	const dir = normalizeDir(search.dir);
+	const navigate = useNavigate({ from: Route.fullPath });
+	const onSearch = useCallback(
+		(query: string | undefined) =>
+			navigate({
+				search: (prev) => ({ ...prev, search: query }),
+				replace: true,
+			}),
+		[navigate],
+	);
+	const canLookInside = can(server, "file.read-content");
+	const inside = canLookInside && search.inside === true;
 	const path = { server: server.uuid };
 	const list = useQuery(
 		listMyServerFilesOptions({ path, query: { directory: dir } }),
@@ -162,6 +189,10 @@ function FilesPage() {
 		});
 	const allSelected = files.length > 0 && selected.size === files.length;
 
+	const modes = [
+		{ value: "names", label: t("server.files.search.names") },
+		{ value: "inside", label: t("server.files.search.inside") },
+	];
 	const missing = isApiError(list.error) && list.error.status === 404;
 
 	return (
@@ -176,7 +207,46 @@ function FilesPage() {
 				/>
 			</div>
 
-			{selected.size > 0 ? (
+			<div className="flex flex-wrap items-center gap-2">
+				<SearchInput
+					value={search.search}
+					onSearch={onSearch}
+					label={
+						dir === "/"
+							? t("server.files.search.label")
+							: t("server.files.search.labelIn", { dir })
+					}
+				/>
+				{canLookInside ? (
+					<Select
+						items={modes}
+						value={inside ? "inside" : "names"}
+						onValueChange={(value) =>
+							navigate({
+								search: (prev) => ({
+									...prev,
+									inside: value === "inside" ? true : undefined,
+								}),
+								replace: true,
+							})
+						}
+					>
+						<SelectTrigger
+							className="w-36"
+							aria-label={t("server.files.search.mode")}
+						/>
+						<SelectContent>
+							{modes.map((mode) => (
+								<SelectItem key={mode.value} value={mode.value}>
+									{mode.label}
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
+				) : null}
+			</div>
+
+			{selected.size > 0 && !search.search ? (
 				<div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface-raised px-3 py-2 text-sm">
 					<span className="mr-auto font-medium">
 						{t("server.files.selected", { count: selected.size })}
@@ -219,7 +289,14 @@ function FilesPage() {
 			) : null}
 
 			<UploadDropZone server={server} dir={dir}>
-				{list.isPending ? (
+				{search.search ? (
+					<SearchResults
+						server={server}
+						dir={dir}
+						query={search.search}
+						contents={inside}
+					/>
+				) : list.isPending ? (
 					<div className="flex flex-col gap-2 p-3">
 						<Skeleton className="h-8" />
 						<Skeleton className="h-8" />

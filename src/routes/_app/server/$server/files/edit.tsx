@@ -26,15 +26,16 @@ import { Input } from "#/components/ui/input";
 import { Kbd } from "#/components/ui/kbd";
 import { Skeleton } from "#/components/ui/skeleton";
 import { toast } from "#/components/ui/toaster";
-import { textParam } from "#/lib/search";
+import { idParam, textParam } from "#/lib/search";
 
 export const Route = createFileRoute("/_app/server/$server/files/edit")({
 	validateSearch: (
 		search: Record<string, unknown>,
-	): { file?: string; dir?: string; new?: boolean } => ({
+	): { file?: string; dir?: string; new?: boolean; line?: number } => ({
 		file: textParam(search.file),
 		dir: textParam(search.dir),
 		new: search.new === true || search.new === "true" ? true : undefined,
+		line: idParam(search.line),
 	}),
 	component: EditPage,
 });
@@ -46,10 +47,21 @@ function EditPage() {
 	if (search.new || !search.file) {
 		return <Editor server={server} dir={normalizeDir(search.dir)} initial="" />;
 	}
-	return <ExistingFile server={server} file={normalizeDir(search.file)} />;
+	const file = normalizeDir(search.file);
+	return (
+		<ExistingFile key={file} server={server} file={file} line={search.line} />
+	);
 }
 
-function ExistingFile({ server, file }: { server: MyServer; file: string }) {
+function ExistingFile({
+	server,
+	file,
+	line,
+}: {
+	server: MyServer;
+	file: string;
+	line?: number;
+}) {
 	const { t } = useTranslation();
 	const contents = useQuery({
 		...getMyServerFileContentsOptions({
@@ -105,6 +117,7 @@ function ExistingFile({ server, file }: { server: MyServer; file: string }) {
 			server={server}
 			dir={dir}
 			file={file}
+			line={line}
 			initial={typeof contents.data === "string" ? contents.data : ""}
 		/>
 	);
@@ -115,11 +128,13 @@ function Editor({
 	server,
 	dir,
 	file,
+	line,
 	initial,
 }: {
 	server: MyServer;
 	dir: string;
 	file?: string;
+	line?: number;
 	initial: string;
 }) {
 	const { t } = useTranslation();
@@ -249,6 +264,7 @@ function Editor({
 				onSave={save}
 				fileName={split(file ?? name).name}
 				readOnly={!writable}
+				line={line}
 				label={t("server.files.contents")}
 				className="h-[65vh] min-h-64"
 			/>

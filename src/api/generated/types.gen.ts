@@ -253,6 +253,20 @@ export type BackupDisk = 'wings' | 's3';
 
 export type BackupState = 'pending' | 'complete' | 'failed';
 
+export type BannedPlayer = {
+    /**
+     * When it ends, as the game writes it, or `forever`.
+     */
+    expires?: string | null;
+    name: string;
+    reason?: string | null;
+    /**
+     * Who banned them, like `Server` or a player's name.
+     */
+    source?: string | null;
+    uuid?: string | null;
+};
+
 export type BrandingResource = {
     /**
      * The uploaded logo, or none for the default mark.
@@ -649,6 +663,18 @@ export type FeatureLimits = {
     databases: number;
 };
 
+export type FileMatch = {
+    /**
+     * The folder it's in, from the server's root.
+     */
+    directory: string;
+    file: FileObject;
+    /**
+     * The first few lines with the text, when looking inside files.
+     */
+    lines: Array<LineMatch>;
+};
+
 export type FileMode = {
     file: string;
     /**
@@ -686,6 +712,14 @@ export type FileObject = {
      */
     size: number;
     symlink: boolean;
+};
+
+export type FileSearch = {
+    /**
+     * Whether it stopped before looking everywhere, because it found or read too much, or took too long.
+     */
+    incomplete: boolean;
+    matches: Array<FileMatch>;
 };
 
 /**
@@ -798,6 +832,25 @@ export type Limits = {
      */
     swap: number;
     threads?: string | null;
+};
+
+/**
+ * A line with the text in it.
+ */
+export type LineMatch = {
+    /**
+     * Counted from 1.
+     */
+    number: number;
+    /**
+     * The line, or the part of a long one around the text.
+     */
+    text: string;
+};
+
+export type ListedPlayer = {
+    name: string;
+    uuid?: string | null;
 };
 
 export type LoaderOption = {
@@ -1126,6 +1179,28 @@ export type NodeResource = {
      */
     upload_size: number;
     uuid: string;
+};
+
+/**
+ * Who's playing right now.
+ */
+export type OnlinePlayers = {
+    max: number;
+    /**
+     * Names the server gives out. It gives at most 12, and none when it hides its players, so there can be fewer than
+     * `online`.
+     */
+    names: Array<string>;
+    online: number;
+};
+
+export type Operator = {
+    /**
+     * 1 to 4, where 4 may do everything.
+     */
+    level?: number;
+    name: string;
+    uuid?: string | null;
 };
 
 /**
@@ -1509,9 +1584,38 @@ export type PermissionsInput = {
     users?: Access;
 };
 
+export type PlayerAction = 'kick' | 'ban' | 'unban' | 'op' | 'deop' | 'whitelist_add' | 'whitelist_remove' | 'whitelist_on' | 'whitelist_off';
+
+export type PlayerActionInput = {
+    action: PlayerAction;
+    /**
+     * The player's name. Everything but turning the whitelist on or off needs one.
+     */
+    player?: string | null;
+    /**
+     * Shown to the player when they're kicked or banned.
+     */
+    reason?: string | null;
+};
+
 export type PlayerCount = {
     max: number;
     online: number;
+};
+
+export type PlayerLists = {
+    banned: Array<BannedPlayer>;
+    /**
+     * Names of players who joined before, latest first.
+     */
+    known: Array<string>;
+    online?: OnlinePlayers | null;
+    operators: Array<Operator>;
+    whitelist: Array<ListedPlayer>;
+    /**
+     * Whether only players on the whitelist may join.
+     */
+    whitelist_enabled: boolean;
 };
 
 export type PowerInput = {
@@ -6082,6 +6186,51 @@ export type RenameMyServerFilesResponses = {
 
 export type RenameMyServerFilesResponse = RenameMyServerFilesResponses[keyof RenameMyServerFilesResponses];
 
+export type SearchMyServerFilesData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query: {
+        /**
+         * What to look for, ignoring case
+         */
+        query: string;
+        /**
+         * Where to start (default `/`)
+         */
+        directory?: string;
+        /**
+         * Look inside text files instead of at names
+         */
+        contents?: boolean;
+    };
+    url: '/api/v1/servers/{server}/files/search';
+};
+
+export type SearchMyServerFilesErrors = {
+    /**
+     * There's nothing to look for
+     */
+    400: unknown;
+    403: unknown;
+    /**
+     * No such server, or no such directory
+     */
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type SearchMyServerFilesResponses = {
+    200: FileSearch;
+};
+
+export type SearchMyServerFilesResponse = SearchMyServerFilesResponses[keyof SearchMyServerFilesResponses];
+
 export type GetMyServerFileUploadData = {
     body?: never;
     path: {
@@ -6267,6 +6416,66 @@ export type GetMyServerPlayersResponses = {
 };
 
 export type GetMyServerPlayersResponse = GetMyServerPlayersResponses[keyof GetMyServerPlayersResponses];
+
+export type ManagePlayerOnMyServerData = {
+    body: PlayerActionInput;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/players/actions';
+};
+
+export type ManagePlayerOnMyServerErrors = {
+    403: unknown;
+    /**
+     * No such server, or it doesn't run Minecraft: Java Edition
+     */
+    404: unknown;
+    409: unknown;
+    422: unknown;
+    /**
+     * The server isn't running, or Wings couldn't be reached
+     */
+    502: unknown;
+};
+
+export type ManagePlayerOnMyServerResponses = {
+    204: void;
+};
+
+export type ManagePlayerOnMyServerResponse = ManagePlayerOnMyServerResponses[keyof ManagePlayerOnMyServerResponses];
+
+export type GetMyServerPlayerListsData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/players/lists';
+};
+
+export type GetMyServerPlayerListsErrors = {
+    403: unknown;
+    /**
+     * No such server, or it doesn't run Minecraft: Java Edition
+     */
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type GetMyServerPlayerListsResponses = {
+    200: PlayerLists;
+};
+
+export type GetMyServerPlayerListsResponse = GetMyServerPlayerListsResponses[keyof GetMyServerPlayerListsResponses];
 
 export type SendMyServerPowerData = {
     body: PowerInput;

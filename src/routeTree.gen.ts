@@ -52,6 +52,7 @@ import { Route as AppServerServerAddonsRouteImport } from './routes/_app/server/
 import { Route as AppServerServerBackupsRouteImport } from './routes/_app/server/$server/backups'
 import { Route as AppServerServerDatabasesRouteImport } from './routes/_app/server/$server/databases'
 import { Route as AppServerServerNetworkRouteImport } from './routes/_app/server/$server/network'
+import { Route as AppServerServerPlayersRouteImport } from './routes/_app/server/$server/players'
 import { Route as AppServerServerSettingsRouteImport } from './routes/_app/server/$server/settings'
 import { Route as AppServerServerStartupRouteImport } from './routes/_app/server/$server/startup'
 import { Route as GuestPasswordResetTokenRouteImport } from './routes/_guest/password/reset.$token'
@@ -293,6 +294,11 @@ const AppServerServerNetworkRoute = AppServerServerNetworkRouteImport.update({
   path: '/network',
   getParentRoute: () => AppServerServerRouteRoute,
 } as any)
+const AppServerServerPlayersRoute = AppServerServerPlayersRouteImport.update({
+  id: '/players',
+  path: '/players',
+  getParentRoute: () => AppServerServerRouteRoute,
+} as any)
 const AppServerServerSettingsRoute = AppServerServerSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -449,6 +455,7 @@ export interface FileRoutesByFullPath {
   '/server/$server/backups': typeof AppServerServerBackupsRoute
   '/server/$server/databases': typeof AppServerServerDatabasesRoute
   '/server/$server/network': typeof AppServerServerNetworkRoute
+  '/server/$server/players': typeof AppServerServerPlayersRoute
   '/server/$server/settings': typeof AppServerServerSettingsRoute
   '/server/$server/startup': typeof AppServerServerStartupRoute
   '/password/reset/$token': typeof GuestPasswordResetTokenRoute
@@ -508,6 +515,7 @@ export interface FileRoutesByTo {
   '/server/$server/backups': typeof AppServerServerBackupsRoute
   '/server/$server/databases': typeof AppServerServerDatabasesRoute
   '/server/$server/network': typeof AppServerServerNetworkRoute
+  '/server/$server/players': typeof AppServerServerPlayersRoute
   '/server/$server/settings': typeof AppServerServerSettingsRoute
   '/server/$server/startup': typeof AppServerServerStartupRoute
   '/password/reset/$token': typeof GuestPasswordResetTokenRoute
@@ -575,6 +583,7 @@ export interface FileRoutesById {
   '/_app/server/$server/backups': typeof AppServerServerBackupsRoute
   '/_app/server/$server/databases': typeof AppServerServerDatabasesRoute
   '/_app/server/$server/network': typeof AppServerServerNetworkRoute
+  '/_app/server/$server/players': typeof AppServerServerPlayersRoute
   '/_app/server/$server/settings': typeof AppServerServerSettingsRoute
   '/_app/server/$server/startup': typeof AppServerServerStartupRoute
   '/_guest/password/reset/$token': typeof GuestPasswordResetTokenRoute
@@ -641,6 +650,7 @@ export interface FileRouteTypes {
     | '/server/$server/backups'
     | '/server/$server/databases'
     | '/server/$server/network'
+    | '/server/$server/players'
     | '/server/$server/settings'
     | '/server/$server/startup'
     | '/password/reset/$token'
@@ -700,6 +710,7 @@ export interface FileRouteTypes {
     | '/server/$server/backups'
     | '/server/$server/databases'
     | '/server/$server/network'
+    | '/server/$server/players'
     | '/server/$server/settings'
     | '/server/$server/startup'
     | '/password/reset/$token'
@@ -766,6 +777,7 @@ export interface FileRouteTypes {
     | '/_app/server/$server/backups'
     | '/_app/server/$server/databases'
     | '/_app/server/$server/network'
+    | '/_app/server/$server/players'
     | '/_app/server/$server/settings'
     | '/_app/server/$server/startup'
     | '/_guest/password/reset/$token'
@@ -1104,6 +1116,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppServerServerNetworkRouteImport
       parentRoute: typeof AppServerServerRouteRoute
     }
+    '/_app/server/$server/players': {
+      id: '/_app/server/$server/players'
+      path: '/players'
+      fullPath: '/server/$server/players'
+      preLoaderRoute: typeof AppServerServerPlayersRouteImport
+      parentRoute: typeof AppServerServerRouteRoute
+    }
     '/_app/server/$server/settings': {
       id: '/_app/server/$server/settings'
       path: '/settings'
@@ -1380,6 +1399,7 @@ interface AppServerServerRouteRouteChildren {
   AppServerServerBackupsRoute: typeof AppServerServerBackupsRoute
   AppServerServerDatabasesRoute: typeof AppServerServerDatabasesRoute
   AppServerServerNetworkRoute: typeof AppServerServerNetworkRoute
+  AppServerServerPlayersRoute: typeof AppServerServerPlayersRoute
   AppServerServerSettingsRoute: typeof AppServerServerSettingsRoute
   AppServerServerStartupRoute: typeof AppServerServerStartupRoute
   AppServerServerIndexRoute: typeof AppServerServerIndexRoute
@@ -1398,6 +1418,7 @@ const AppServerServerRouteRouteChildren: AppServerServerRouteRouteChildren = {
   AppServerServerBackupsRoute: AppServerServerBackupsRoute,
   AppServerServerDatabasesRoute: AppServerServerDatabasesRoute,
   AppServerServerNetworkRoute: AppServerServerNetworkRoute,
+  AppServerServerPlayersRoute: AppServerServerPlayersRoute,
   AppServerServerSettingsRoute: AppServerServerSettingsRoute,
   AppServerServerStartupRoute: AppServerServerStartupRoute,
   AppServerServerIndexRoute: AppServerServerIndexRoute,

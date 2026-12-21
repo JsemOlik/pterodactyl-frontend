@@ -10,6 +10,8 @@ export interface CodeEditorProps {
 	/** Picks the syntax highlighting; may be empty while a new file has no name yet. */
 	fileName: string;
 	readOnly?: boolean;
+	/** The line to start at, counted from 1. */
+	line?: number;
 	/** The accessible name of the text area. */
 	label: string;
 }
