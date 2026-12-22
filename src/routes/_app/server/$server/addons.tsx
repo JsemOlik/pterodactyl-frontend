@@ -10,6 +10,7 @@ import type {
 	AddonEnvironment,
 	AddonLoader,
 	AddonProvider,
+	ModpackProvider,
 	MyServer,
 } from "#/api/generated/types.gen";
 import { useAccount } from "#/api/use-account";
@@ -20,6 +21,7 @@ import {
 	InstallDialog,
 } from "#/components/server/addons/install-dialog";
 import { InstalledAddons } from "#/components/server/addons/installed";
+import { Modpacks } from "#/components/server/modpacks";
 import { can } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
 import { DialogPresence } from "#/components/ui/dialog";
@@ -38,16 +40,25 @@ import {
 	providerNames,
 	resolveTarget,
 } from "#/lib/addons";
+import { modpackSites } from "#/lib/modpacks";
 import { textParam } from "#/lib/search";
 
+type View = "installed" | "modpacks";
+
 interface Search extends AddonFilters {
-	view?: "installed";
+	view?: View;
 	search?: string;
+	/** Where to look for modpacks. */
+	site?: ModpackProvider;
 }
 
 export const Route = createFileRoute("/_app/server/$server/addons")({
 	validateSearch: (search: Record<string, unknown>): Search => ({
-		view: search.view === "installed" ? "installed" : undefined,
+		view:
+			search.view === "installed" || search.view === "modpacks"
+				? search.view
+				: undefined,
+		site: oneOf(modpackSites, search.site),
 		search: textParam(search.search),
 		loader: oneOf(loaderNames, search.loader),
 		provider: oneOf(providerNames, search.provider),
@@ -114,7 +125,12 @@ function Addons({
 		[set],
 	);
 	const canInstall = can(server, "file.create") && can(server, "file.update");
-	const view = filters.view ?? "browse";
+	// A proxy takes plugins, but has no game of its own to play a pack in.
+	const takesModpacks = server.capabilities.includes("players");
+	const view =
+		filters.view === "modpacks" && !takesModpacks
+			? "browse"
+			: (filters.view ?? "browse");
 	const loaders = environment.loaders.map(({ id }) => ({
 		value: id,
 		label: loaderNames[id],
@@ -130,6 +146,22 @@ function Addons({
 		...[...known].map((version) => ({ value: version, label: version })),
 	];
 
+	const curseforgeHint = account.root_admin ? (
+		<p className="text-xs text-fg-subtle">
+			<Trans
+				i18nKey="server.addons.addCurseforge"
+				components={{
+					settings: (
+						<Link
+							to="/admin/settings"
+							className="font-medium text-link hover:underline"
+						/>
+					),
+				}}
+			/>
+		</p>
+	) : null;
+
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="flex flex-wrap items-end justify-between gap-3">
@@ -138,19 +170,21 @@ function Addons({
 						{t("server.addons.title")}
 					</h2>
 					<p className="text-sm text-fg-muted">
-						{environment.loader
-							? t("server.addons.body", {
-									software: [
-										loaderNames[environment.loader],
-										environment.game_version,
-									]
-										.filter(Boolean)
-										.join(" "),
-								})
-							: t("server.addons.bodyUnknown")}
+						{view === "modpacks"
+							? t("server.modpacks.body")
+							: environment.loader
+								? t("server.addons.body", {
+										software: [
+											loaderNames[environment.loader],
+											environment.game_version,
+										]
+											.filter(Boolean)
+											.join(" "),
+									})
+								: t("server.addons.bodyUnknown")}
 					</p>
 				</div>
-				<div className="flex gap-2">
+				<div className={view === "modpacks" ? "hidden" : "flex gap-2"}>
 					<Select
 						items={loaders}
 						value={target.loader}
@@ -195,7 +229,11 @@ function Addons({
 			<Tabs
 				value={view}
 				onValueChange={(value) =>
-					set({ view: value === "installed" ? "installed" : undefined })
+					set({
+						view: value === "browse" ? undefined : (value as View),
+						// What was looked for in one list means nothing in the other.
+						search: undefined,
+					})
 				}
 			>
 				<TabsList>
@@ -208,10 +246,25 @@ function Addons({
 							</span>
 						) : null}
 					</TabsTrigger>
+					{takesModpacks ? (
+						<TabsTrigger value="modpacks">
+							{t("server.modpacks.title")}
+						</TabsTrigger>
+					) : null}
 				</TabsList>
 			</Tabs>
 
-			{view === "installed" ? (
+			{view === "modpacks" ? (
+				<Modpacks
+					server={server}
+					curseforgeEnabled={environment.curseforge_enabled}
+					site={filters.site}
+					search={filters.search}
+					onSite={(site) => set({ site })}
+					onSearch={onSearch}
+					curseforgeHint={curseforgeHint}
+				/>
+			) : view === "installed" ? (
 				<InstalledAddons
 					server={server.uuid}
 					target={target}
@@ -247,21 +300,7 @@ function Addons({
 								))}
 							</SelectContent>
 						</Select>
-						{target.needsCurseforgeKey && account.root_admin ? (
-							<p className="text-xs text-fg-subtle">
-								<Trans
-									i18nKey="server.addons.addCurseforge"
-									components={{
-										settings: (
-											<Link
-												to="/admin/settings"
-												className="font-medium text-link hover:underline"
-											/>
-										),
-									}}
-								/>
-							</p>
-						) : null}
+						{target.needsCurseforgeKey ? curseforgeHint : null}
 					</div>
 					<BrowseAddons
 						server={server.uuid}
