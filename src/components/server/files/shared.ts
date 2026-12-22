@@ -22,6 +22,24 @@ export function toastFileError(error: unknown) {
 	if (message) toast.error(message);
 }
 
+/**
+ * Shows an error from a form's request: at its fields with `capture` if it
+ * names any, and as a toast otherwise.
+ */
+export function showFormError(
+	error: unknown,
+	capture: (error: unknown) => boolean,
+) {
+	if (!isApiError(error)) {
+		toast.error(error instanceof Error ? error.message : String(error));
+	} else if (Object.keys(error.errors).length > 0) {
+		capture(error);
+	} else {
+		// Anything else from the panel is already a toast.
+		toastFileError(error);
+	}
+}
+
 /** Refetches every listed directory of the server. */
 export function useRefreshFiles(server: string) {
 	const queryClient = useQueryClient();
