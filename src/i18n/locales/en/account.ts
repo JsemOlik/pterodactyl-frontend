@@ -33,6 +33,26 @@ export const account = {
 		submit: "Update password",
 		saved: "Password updated. Other devices have been signed out.",
 	},
+	alerts: {
+		title: "Email alerts",
+		description: "Emails to {{email}} when something goes wrong.",
+		server_stopped: {
+			label: "A server crashed",
+			hint: "One of your servers stopped or restarted without anyone using the panel to do it.",
+		},
+		disk_full: {
+			label: "A server is almost out of disk space",
+			hint: "One of your servers has used 90% of its limit.",
+		},
+		backup_failed: {
+			label: "A backup failed",
+			hint: "A backup of one of your servers didn't finish or couldn't start.",
+		},
+		node_offline: {
+			label: "A node is offline",
+			hint: "The panel can't reach a node for a few minutes, and when it's back.",
+		},
+	},
 	security: {
 		nav: "Security",
 		title: "Two-factor authentication",
