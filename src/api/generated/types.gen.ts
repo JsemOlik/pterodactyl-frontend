@@ -179,6 +179,25 @@ export type AdminPermissions = {
     users?: Access;
 };
 
+/**
+ * Which emails a user gets.
+ */
+export type AlertSettings = {
+    backup_failed?: boolean;
+    /**
+     * One of their servers has used nearly all of its disk space.
+     */
+    disk_full?: boolean;
+    /**
+     * A node doesn't answer, or does again. Only root admins get these.
+     */
+    node_offline?: boolean;
+    /**
+     * One of their servers stopped or restarted without being asked to.
+     */
+    server_stopped?: boolean;
+};
+
 export type AllocationResource = {
     created_at: string;
     id: number;
@@ -2741,6 +2760,36 @@ export type ListAccountActivityResponses = {
 };
 
 export type ListAccountActivityResponse = ListAccountActivityResponses[keyof ListAccountActivityResponses];
+
+export type GetAlertSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/alerts';
+};
+
+export type GetAlertSettingsResponses = {
+    200: AlertSettings;
+};
+
+export type GetAlertSettingsResponse = GetAlertSettingsResponses[keyof GetAlertSettingsResponses];
+
+export type UpdateAlertSettingsData = {
+    body: AlertSettings;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/alerts';
+};
+
+export type UpdateAlertSettingsErrors = {
+    422: unknown;
+};
+
+export type UpdateAlertSettingsResponses = {
+    200: AlertSettings;
+};
+
+export type UpdateAlertSettingsResponse = UpdateAlertSettingsResponses[keyof UpdateAlertSettingsResponses];
 
 export type ListApiKeysData = {
     body?: never;
