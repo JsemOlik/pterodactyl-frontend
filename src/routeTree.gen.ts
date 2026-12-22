@@ -56,6 +56,7 @@ import { Route as AppServerServerNetworkRouteImport } from './routes/_app/server
 import { Route as AppServerServerPlayersRouteImport } from './routes/_app/server/$server/players'
 import { Route as AppServerServerSettingsRouteImport } from './routes/_app/server/$server/settings'
 import { Route as AppServerServerStartupRouteImport } from './routes/_app/server/$server/startup'
+import { Route as AppServerServerWorldsRouteImport } from './routes/_app/server/$server/worlds'
 import { Route as GuestPasswordResetTokenRouteImport } from './routes/_guest/password/reset.$token'
 import { Route as AppAdminEggsEggIdIndexRouteImport } from './routes/_app/admin/eggs/$eggId/index'
 import { Route as AppAdminEggsEggIdScriptRouteImport } from './routes/_app/admin/eggs/$eggId/script'
@@ -315,6 +316,11 @@ const AppServerServerStartupRoute = AppServerServerStartupRouteImport.update({
   path: '/startup',
   getParentRoute: () => AppServerServerRouteRoute,
 } as any)
+const AppServerServerWorldsRoute = AppServerServerWorldsRouteImport.update({
+  id: '/worlds',
+  path: '/worlds',
+  getParentRoute: () => AppServerServerRouteRoute,
+} as any)
 const GuestPasswordResetTokenRoute = GuestPasswordResetTokenRouteImport.update({
   id: '/password/reset/$token',
   path: '/password/reset/$token',
@@ -465,6 +471,7 @@ export interface FileRoutesByFullPath {
   '/server/$server/players': typeof AppServerServerPlayersRoute
   '/server/$server/settings': typeof AppServerServerSettingsRoute
   '/server/$server/startup': typeof AppServerServerStartupRoute
+  '/server/$server/worlds': typeof AppServerServerWorldsRoute
   '/password/reset/$token': typeof GuestPasswordResetTokenRoute
   '/admin/database-hosts/': typeof AppAdminDatabaseHostsIndexRoute
   '/admin/eggs/': typeof AppAdminEggsIndexRoute
@@ -526,6 +533,7 @@ export interface FileRoutesByTo {
   '/server/$server/players': typeof AppServerServerPlayersRoute
   '/server/$server/settings': typeof AppServerServerSettingsRoute
   '/server/$server/startup': typeof AppServerServerStartupRoute
+  '/server/$server/worlds': typeof AppServerServerWorldsRoute
   '/password/reset/$token': typeof GuestPasswordResetTokenRoute
   '/admin/database-hosts': typeof AppAdminDatabaseHostsIndexRoute
   '/admin/eggs': typeof AppAdminEggsIndexRoute
@@ -595,6 +603,7 @@ export interface FileRoutesById {
   '/_app/server/$server/players': typeof AppServerServerPlayersRoute
   '/_app/server/$server/settings': typeof AppServerServerSettingsRoute
   '/_app/server/$server/startup': typeof AppServerServerStartupRoute
+  '/_app/server/$server/worlds': typeof AppServerServerWorldsRoute
   '/_guest/password/reset/$token': typeof GuestPasswordResetTokenRoute
   '/_app/admin/database-hosts/': typeof AppAdminDatabaseHostsIndexRoute
   '/_app/admin/eggs/': typeof AppAdminEggsIndexRoute
@@ -663,6 +672,7 @@ export interface FileRouteTypes {
     | '/server/$server/players'
     | '/server/$server/settings'
     | '/server/$server/startup'
+    | '/server/$server/worlds'
     | '/password/reset/$token'
     | '/admin/database-hosts/'
     | '/admin/eggs/'
@@ -724,6 +734,7 @@ export interface FileRouteTypes {
     | '/server/$server/players'
     | '/server/$server/settings'
     | '/server/$server/startup'
+    | '/server/$server/worlds'
     | '/password/reset/$token'
     | '/admin/database-hosts'
     | '/admin/eggs'
@@ -792,6 +803,7 @@ export interface FileRouteTypes {
     | '/_app/server/$server/players'
     | '/_app/server/$server/settings'
     | '/_app/server/$server/startup'
+    | '/_app/server/$server/worlds'
     | '/_guest/password/reset/$token'
     | '/_app/admin/database-hosts/'
     | '/_app/admin/eggs/'
@@ -1156,6 +1168,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppServerServerStartupRouteImport
       parentRoute: typeof AppServerServerRouteRoute
     }
+    '/_app/server/$server/worlds': {
+      id: '/_app/server/$server/worlds'
+      path: '/worlds'
+      fullPath: '/server/$server/worlds'
+      preLoaderRoute: typeof AppServerServerWorldsRouteImport
+      parentRoute: typeof AppServerServerRouteRoute
+    }
     '/_guest/password/reset/$token': {
       id: '/_guest/password/reset/$token'
       path: '/password/reset/$token'
@@ -1421,6 +1440,7 @@ interface AppServerServerRouteRouteChildren {
   AppServerServerPlayersRoute: typeof AppServerServerPlayersRoute
   AppServerServerSettingsRoute: typeof AppServerServerSettingsRoute
   AppServerServerStartupRoute: typeof AppServerServerStartupRoute
+  AppServerServerWorldsRoute: typeof AppServerServerWorldsRoute
   AppServerServerIndexRoute: typeof AppServerServerIndexRoute
   AppServerServerFilesEditRoute: typeof AppServerServerFilesEditRoute
   AppServerServerSchedulesScheduleRoute: typeof AppServerServerSchedulesScheduleRoute
@@ -1440,6 +1460,7 @@ const AppServerServerRouteRouteChildren: AppServerServerRouteRouteChildren = {
   AppServerServerPlayersRoute: AppServerServerPlayersRoute,
   AppServerServerSettingsRoute: AppServerServerSettingsRoute,
   AppServerServerStartupRoute: AppServerServerStartupRoute,
+  AppServerServerWorldsRoute: AppServerServerWorldsRoute,
   AppServerServerIndexRoute: AppServerServerIndexRoute,
   AppServerServerFilesEditRoute: AppServerServerFilesEditRoute,
   AppServerServerSchedulesScheduleRoute: AppServerServerSchedulesScheduleRoute,
