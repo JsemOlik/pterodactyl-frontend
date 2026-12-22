@@ -19,7 +19,8 @@ export default defineConfig({
 		strictPort: true,
 		proxy: {
 			"/api": { target: backend, changeOrigin: false },
-			"/up": { target: backend, changeOrigin: false },
+			// Not everything that starts with it, like /updates.
+			"^/up$": { target: backend, changeOrigin: false },
 		},
 	},
 });

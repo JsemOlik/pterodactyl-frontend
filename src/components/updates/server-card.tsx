@@ -57,8 +57,8 @@ export function ServerCard({
 
 	return (
 		<Card>
-			<div className="flex flex-wrap items-center gap-3 p-3.5">
-				<ServerIcon server={server} />
+			<div className="flex flex-wrap items-center gap-3.5 p-3.5">
+				<ServerIcon server={server} className="size-11" />
 				<div className="min-w-0 flex-1">
 					<Link
 						to="/server/$server"

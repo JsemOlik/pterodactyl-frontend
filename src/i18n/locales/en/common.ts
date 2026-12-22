@@ -68,7 +68,7 @@ export const common = {
 			"New versions of the plugins, mods and modpacks you installed from the panel. The panel looks for them every day.",
 		check: "Check now",
 		checking: "Checking {{done}} of {{total}}…",
-		updateAll_one: "Update {{count}}",
+		updateAll_one: "Update all",
 		updateAll_other: "Update all {{count}}",
 		updatingAll: "Updating…",
 		updateName: "Update {{name}}",
