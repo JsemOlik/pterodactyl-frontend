@@ -11,14 +11,8 @@ import { EmptyState } from "#/components/shell/page";
 import { Badge } from "#/components/ui/badge";
 import { Button, buttonVariants } from "#/components/ui/button";
 import { Skeleton } from "#/components/ui/skeleton";
-import {
-	type AddonTarget,
-	findInstalled,
-	formatCount,
-	providerNames,
-} from "#/lib/addons";
-import { formatRelative } from "#/lib/format";
-import { AddonIcon } from "./addon-icon";
+import { type AddonTarget, findInstalled, providerNames } from "#/lib/addons";
+import { ProjectRow } from "./project-row";
 
 /** One site's search results, or its most popular add-ons. */
 export function BrowseAddons({
@@ -100,41 +94,7 @@ export function BrowseAddons({
 		<div className="flex flex-col gap-3">
 			<ul className="flex flex-col divide-y divide-border rounded-lg border border-border bg-surface">
 				{addons.map((addon) => (
-					<li
-						key={addon.project_id}
-						className="flex items-center gap-3.5 p-3.5"
-					>
-						<AddonIcon url={addon.icon_url} />
-						<div className="min-w-0 flex-1">
-							<p className="flex items-baseline gap-2">
-								<span className="truncate text-sm font-medium text-fg">
-									{addon.name}
-								</span>
-								{addon.author ? (
-									<span className="truncate text-xs text-fg-subtle">
-										{t("server.addons.by", { author: addon.author })}
-									</span>
-								) : null}
-							</p>
-							<p className="line-clamp-2 text-sm text-fg-muted sm:line-clamp-1">
-								{addon.summary}
-							</p>
-							<p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-fg-subtle">
-								<span>
-									{t("server.addons.downloads", {
-										count: addon.downloads,
-										formatted: formatCount(addon.downloads),
-									})}
-								</span>
-								{addon.updated_at ? (
-									<span>
-										{t("server.addons.updated", {
-											when: formatRelative(addon.updated_at),
-										})}
-									</span>
-								) : null}
-							</p>
-						</div>
+					<ProjectRow key={addon.project_id} project={addon}>
 						{findInstalled(installed, addon) ? (
 							<Badge variant="success">
 								<Check />
@@ -172,7 +132,7 @@ export function BrowseAddons({
 								{t("server.addons.view")}
 							</a>
 						)}
-					</li>
+					</ProjectRow>
 				))}
 			</ul>
 			{results.hasNextPage ? (

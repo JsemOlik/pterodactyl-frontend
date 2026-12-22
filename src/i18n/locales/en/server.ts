@@ -143,6 +143,8 @@ export const server = {
 			addonInstall: "installed {{name}} {{version}}",
 			addonUpdate: "changed {{name}} to {{version}}",
 			addonRemove: "removed {{name}}",
+			modpackInstall: "installed the modpack {{name}} {{version}}",
+			modpackRemove: "took the modpack {{name}} off the server",
 			filePull: "downloaded {{url}} into {{directory}}",
 			sftpWrite_one: "changed {{files}} over SFTP",
 			sftpWrite_other: "changed {{count}} files over SFTP",
@@ -643,6 +645,38 @@ export const server = {
 		removeBody:
 			"This deletes {{file}} from the server. Its settings and data stay.",
 		removed: "Removed {{name}}. The server drops it the next time it restarts.",
+	},
+	modpacks: {
+		title: "Modpacks",
+		body: "Pick a pack, and the panel sets up its mods, mod loader and Java version.",
+		nothingBody: "Try another search or site.",
+		game: "Minecraft {{version}}",
+		noVersion:
+			"There's no version of this the panel can install. Its author may only allow downloads from the site.",
+		memory:
+			"This pack should have {{needed}} of memory, and this server has {{limit}}. It may not start.",
+		memoryUsual:
+			"Most modpacks need at least {{needed}} of memory, and this server has {{limit}}. It may not start.",
+		whatHappens:
+			"The server stops while the pack is installed. The pack replaces its mods, startup command and Java version, and settings the pack has too. The world stays, but may not work with other mods, so make a backup first.",
+		whatUpdates:
+			"The server stops while the pack is installed. Mods are replaced, including ones you added. The world and server.properties stay. Make a backup first.",
+		deleteFiles: "Delete everything on the server first",
+		deleteFilesHint:
+			"The world, settings and all other files. This can't be undone.",
+		deleteAndInstall: "Delete everything and install",
+		preparing: "Reading the pack…",
+		started: "Installing {{name}}. This can take several minutes.",
+		failed: "Not installed",
+		failedBody: "The last install didn't finish.",
+		openLog: "See what happened",
+		missing_one:
+			"This mod has to be downloaded by hand and put in the mods folder, because its author only allows that:",
+		missing_other:
+			"These mods have to be downloaded by hand and put in the mods folder, because their authors only allow that:",
+		removeBody:
+			"The server goes back to its own startup command and Java version. The pack's files stay. To get the usual server back, reinstall it afterwards.",
+		removed: "Took {{name}} off the server.",
 	},
 	players: {
 		title: "Players",

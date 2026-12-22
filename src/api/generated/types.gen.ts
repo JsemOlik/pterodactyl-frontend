@@ -418,6 +418,13 @@ export type CronInput = {
 };
 
 /**
+ * The modpack, or `null` when the server doesn't run one.
+ */
+export type CurrentModpack = {
+    modpack?: InstalledModpack | null;
+};
+
+/**
  * Where to connect.
  */
 export type DatabaseAddress = {
@@ -807,6 +814,19 @@ export type InstallAddon = {
     version_id?: string | null;
 };
 
+export type InstallModpack = {
+    /**
+     * Delete everything on the server first, the world included.
+     */
+    delete_files?: boolean;
+    project_id: string;
+    provider: ModpackProvider;
+    /**
+     * One of the modpack's versions.
+     */
+    version_id: string;
+};
+
 /**
  * A jar in the server's plugins or mods folder.
  */
@@ -817,6 +837,34 @@ export type InstalledAddon = {
      */
     size?: number | null;
     source?: AddonSource | null;
+};
+
+/**
+ * The modpack the server runs.
+ */
+export type InstalledModpack = {
+    /**
+     * Whether the last install went through to the end.
+     */
+    complete: boolean;
+    game_version: string;
+    icon_url?: string | null;
+    loader: AddonLoader;
+    loader_version: string;
+    /**
+     * The file on the server that says what the install did.
+     */
+    log: string;
+    /**
+     * Mods that have to be added by hand.
+     */
+    missing: Array<MissingMod>;
+    name: string;
+    page_url: string;
+    project_id: string;
+    provider: ModpackProvider;
+    version_id: string;
+    version_name: string;
 };
 
 export type IntegrationsResource = {
@@ -950,6 +998,55 @@ export type Meta = {
     logo_url?: string | null;
     name: string;
     version: string;
+};
+
+/**
+ * A mod that has to be added by hand, since its author only allows downloads from the site itself.
+ */
+export type MissingMod = {
+    name: string;
+    page_url: string;
+};
+
+export type Modpack = {
+    author?: string | null;
+    downloads: number;
+    icon_url?: string | null;
+    name: string;
+    /**
+     * Its page on the provider's site.
+     */
+    page_url: string;
+    project_id: string;
+    provider: ModpackProvider;
+    summary: string;
+    updated_at?: string | null;
+};
+
+export type ModpackPage = {
+    data: Array<Modpack>;
+    /**
+     * Whether there's another page after this one.
+     */
+    has_more: boolean;
+    page: number;
+};
+
+/**
+ * A site that publishes modpacks.
+ */
+export type ModpackProvider = 'modrinth' | 'curseforge' | 'ftb';
+
+export type ModpackVersion = {
+    channel: AddonChannel;
+    game_versions: Array<string>;
+    id: string;
+    /**
+     * The memory it should have, in MiB, when the site says.
+     */
+    memory?: number | null;
+    name: string;
+    published_at?: string | null;
 };
 
 export type MountEggs = {
@@ -6424,7 +6521,7 @@ export type UpdateMyServerImageErrors = {
     403: unknown;
     404: unknown;
     /**
-     * An administrator set an image the egg doesn't list
+     * An administrator set an image the egg doesn't list, or a modpack decides it
      */
     409: unknown;
     422: unknown;
@@ -6435,6 +6532,174 @@ export type UpdateMyServerImageResponses = {
 };
 
 export type UpdateMyServerImageResponse = UpdateMyServerImageResponses[keyof UpdateMyServerImageResponses];
+
+export type RemoveMyServerModpackData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/modpack';
+};
+
+export type RemoveMyServerModpackErrors = {
+    403: unknown;
+    /**
+     * It runs no modpack
+     */
+    404: unknown;
+    409: unknown;
+};
+
+export type RemoveMyServerModpackResponses = {
+    204: void;
+};
+
+export type RemoveMyServerModpackResponse = RemoveMyServerModpackResponses[keyof RemoveMyServerModpackResponses];
+
+export type GetMyServerModpackData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/modpack';
+};
+
+export type GetMyServerModpackErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type GetMyServerModpackResponses = {
+    200: CurrentModpack;
+};
+
+export type GetMyServerModpackResponse = GetMyServerModpackResponses[keyof GetMyServerModpackResponses];
+
+export type InstallMyServerModpackData = {
+    body: InstallModpack;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/modpack';
+};
+
+export type InstallMyServerModpackErrors = {
+    403: unknown;
+    /**
+     * There's no such modpack or version
+     */
+    404: unknown;
+    /**
+     * The server can't be used, or skips install scripts
+     */
+    409: unknown;
+    /**
+     * The panel can't install this version
+     */
+    422: unknown;
+    429: unknown;
+    /**
+     * The site or Wings couldn't be reached, so nothing changed
+     */
+    502: unknown;
+};
+
+export type InstallMyServerModpackResponses = {
+    202: MyServer;
+};
+
+export type InstallMyServerModpackResponse = InstallMyServerModpackResponses[keyof InstallMyServerModpackResponses];
+
+export type SearchMyServerModpacksData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query: {
+        /**
+         * A site that publishes modpacks.
+         */
+        provider: 'modrinth' | 'curseforge' | 'ftb';
+        query?: string;
+        /**
+         * 20 to a page
+         */
+        page?: number;
+    };
+    url: '/api/v1/servers/{server}/modpacks';
+};
+
+export type SearchMyServerModpacksErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The server can't be used, or CurseForge has no API key
+     */
+    409: unknown;
+    /**
+     * The site couldn't be reached
+     */
+    502: unknown;
+};
+
+export type SearchMyServerModpacksResponses = {
+    200: ModpackPage;
+};
+
+export type SearchMyServerModpacksResponse = SearchMyServerModpacksResponses[keyof SearchMyServerModpacksResponses];
+
+export type ListMyServerModpackVersionsData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        /**
+         * A site that publishes modpacks.
+         */
+        provider: 'modrinth' | 'curseforge' | 'ftb';
+        /**
+         * The modpack's id on the site
+         */
+        project: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/modpacks/{provider}/{project}/versions';
+};
+
+export type ListMyServerModpackVersionsErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    /**
+     * The site couldn't be reached
+     */
+    502: unknown;
+};
+
+export type ListMyServerModpackVersionsResponses = {
+    200: Array<ModpackVersion>;
+};
+
+export type ListMyServerModpackVersionsResponse = ListMyServerModpackVersionsResponses[keyof ListMyServerModpackVersionsResponses];
 
 export type GetMyServerPlayersData = {
     body?: never;
