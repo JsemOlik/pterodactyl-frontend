@@ -188,6 +188,7 @@ export function Graph({
 						<Crosshair
 							x={point.x}
 							points={series.map((s, i) => ({
+								name: s.name,
 								color: s.color,
 								y: y(point.values[i]),
 							}))}
@@ -285,7 +286,7 @@ function Crosshair({
 	children,
 }: {
 	x: number;
-	points: { color: string; y: number }[];
+	points: { name: string; color: string; y: number }[];
 	children: React.ReactNode;
 }) {
 	const flip = x > 60;
@@ -297,7 +298,7 @@ function Crosshair({
 			/>
 			{points.map((point) => (
 				<span
-					key={`${point.color}-${point.y}`}
+					key={point.name}
 					className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-surface"
 					style={{ left: `${x}%`, top: `${point.y}%`, background: point.color }}
 				/>
