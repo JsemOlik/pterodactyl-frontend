@@ -12,6 +12,7 @@ import { Skeleton } from "#/components/ui/skeleton";
 import { Switch } from "#/components/ui/switch";
 
 const SERVER_ALERTS = ["server_stopped", "disk_full", "backup_failed"] as const;
+const DEFAULTS: Partial<AlertSettings> = { updates_available: false };
 
 /** Which emails to get when something goes wrong. Each switch saves by itself. */
 export function AlertsSection() {
@@ -25,8 +26,8 @@ export function AlertsSection() {
 			queryClient.setQueryData(getAlertSettingsQueryKey(), saved),
 	});
 	const alerts: (keyof AlertSettings)[] = account.root_admin
-		? [...SERVER_ALERTS, "node_offline"]
-		: [...SERVER_ALERTS];
+		? [...SERVER_ALERTS, "node_offline", "updates_available"]
+		: [...SERVER_ALERTS, "updates_available"];
 	// Shows the new position while it saves, and goes back if that fails.
 	const shown = update.isPending ? update.variables.body : settings;
 
@@ -46,7 +47,7 @@ export function AlertsSection() {
 							<Switch
 								id={alert}
 								className="mt-0.5"
-								checked={shown[alert] ?? true}
+								checked={shown[alert] ?? DEFAULTS[alert] ?? true}
 								disabled={update.isPending}
 								onCheckedChange={(on) =>
 									update.mutate({ body: { ...shown, [alert]: on } })

@@ -648,6 +648,7 @@ export const server = {
 	},
 	modpacks: {
 		title: "Modpacks",
+		one: "Modpack",
 		body: "Pick a pack, and the panel sets up its mods, mod loader and Java version.",
 		nothingBody: "Try another search or site.",
 		game: "Minecraft {{version}}",

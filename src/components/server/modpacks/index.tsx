@@ -6,6 +6,7 @@ import { getMyServerModpackOptions } from "#/api/generated/@tanstack/react-query
 import type { ModpackProvider, MyServer } from "#/api/generated/types.gen";
 import { SearchInput } from "#/components/admin/search-input";
 import { can } from "#/components/server/status";
+import { useStoreMyServer } from "#/components/server/use-server";
 import { DialogPresence } from "#/components/ui/dialog";
 import {
 	Select,
@@ -41,6 +42,7 @@ export function Modpacks({
 	curseforgeHint: React.ReactNode;
 }) {
 	const { t } = useTranslation();
+	const store = useStoreMyServer();
 	const [installing, setInstalling] = useState<InstallableModpack | null>(null);
 	// While it installs, the panel answers nothing about the server's files.
 	const usable = !server.status;
@@ -109,6 +111,8 @@ export function Modpacks({
 						server={server}
 						modpack={modpack}
 						current={data?.modpack}
+						// Shows the installing page in place of the tab.
+						onInstalled={store}
 						onClose={() => setInstalling(null)}
 					/>
 				)}

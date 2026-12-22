@@ -72,6 +72,9 @@ export type Addon = {
     updated_at?: string | null;
 };
 
+/**
+ * Most stable first.
+ */
 export type AddonChannel = 'release' | 'beta' | 'alpha';
 
 /**
@@ -142,6 +145,29 @@ export type AddonSource = {
     version_name: string;
 };
 
+/**
+ * A plugin or mod with a newer version.
+ */
+export type AddonUpdate = {
+    game_version?: string | null;
+    icon_url?: string | null;
+    latest_version_id: string;
+    latest_version_name: string;
+    /**
+     * What the newer version is for.
+     */
+    loader: AddonLoader;
+    name: string;
+    /**
+     * Names of what the newer version needs that may not be on the server. Look at it before updating.
+     */
+    needs: Array<string>;
+    page_url: string;
+    project_id: string;
+    provider: AddonProvider;
+    version_name: string;
+};
+
 export type AddonVersion = {
     channel: AddonChannel;
     /**
@@ -196,6 +222,11 @@ export type AlertSettings = {
      * One of their servers stopped or restarted without being asked to.
      */
     server_stopped?: boolean;
+    /**
+     * There are new versions of plugins, mods or modpacks on their servers, at most once a day. Off until they turn
+     * it on, since nothing is wrong.
+     */
+    updates_available?: boolean;
 };
 
 export type AllocationResource = {
@@ -293,7 +324,7 @@ export type BrandingResource = {
     logo_url?: string | null;
 };
 
-export type Capability = 'console' | 'files' | 'sftp' | 'players' | 'startup' | 'databases' | 'users' | 'backups' | 'schedules' | 'network' | 'activity' | 'settings' | 'connection_info' | 'addons';
+export type Capability = 'console' | 'files' | 'sftp' | 'players' | 'startup' | 'databases' | 'users' | 'backups' | 'schedules' | 'network' | 'activity' | 'settings' | 'connection_info' | 'addons' | 'worlds';
 
 export type Catalog = {
     data: Array<CatalogEgg>;
@@ -321,6 +352,13 @@ export type CatalogEgg = {
      * The egg's page on eggs.pterodactyl.io.
      */
     source_url?: string | null;
+};
+
+export type CheckedUpdates = ServerUpdates & {
+    /**
+     * Names of what couldn't be checked, usually because its site didn't answer.
+     */
+    failed: Array<string>;
 };
 
 export type Checkpoint = {
@@ -803,9 +841,28 @@ export type ImportCatalogEgg = {
     catalog_id: string;
 };
 
+export type ImportWorld = {
+    /**
+     * An archive in the server's root.
+     */
+    archive: string;
+    /**
+     * Delete the archive once the world is there.
+     */
+    delete_archive?: boolean;
+    /**
+     * What to call the world. It can't be there yet.
+     */
+    name: string;
+};
+
 export type InstallAddon = {
     game_version?: string | null;
     loader: AddonLoader;
+    /**
+     * Only replace one that's still on the server, so an update can't bring back a file somebody deleted.
+     */
+    only_update?: boolean;
     project_id: string;
     provider: AddonProvider;
     /**
@@ -1037,6 +1094,20 @@ export type ModpackPage = {
  */
 export type ModpackProvider = 'modrinth' | 'curseforge' | 'ftb';
 
+/**
+ * A modpack with a newer version for the same version of the game.
+ */
+export type ModpackUpdate = {
+    icon_url?: string | null;
+    latest_version_id: string;
+    latest_version_name: string;
+    name: string;
+    page_url: string;
+    project_id: string;
+    provider: ModpackProvider;
+    version_name: string;
+};
+
 export type ModpackVersion = {
     channel: AddonChannel;
     game_versions: Array<string>;
@@ -1196,6 +1267,14 @@ export type NewSubuser = {
      * `websocket.connect` is always included, since the console needs it.
      */
     permissions: Array<Permission>;
+};
+
+export type NewWorld = {
+    name: string;
+    /**
+     * What the world is generated from. Random when empty.
+     */
+    seed?: string | null;
 };
 
 export type NodeConfigurationResource = {
@@ -1799,6 +1878,21 @@ export type ResetPassword = {
     token: string;
 };
 
+export type ResetWorld = {
+    /**
+     * Leave data packs and the settings mods and Paper keep in the world.
+     */
+    keep_settings?: boolean;
+    /**
+     * The world the server runs, so nothing else is deleted if that changed meanwhile.
+     */
+    name: string;
+    /**
+     * What the new world is generated from. Random when empty.
+     */
+    seed?: string | null;
+};
+
 export type RestoreBackup = {
     /**
      * Delete every file first, so only the backup's files are left. Otherwise files the backup doesn't have stay.
@@ -2096,6 +2190,20 @@ export type ServerTransferResource = {
     new_node: ServerNode;
     old_node: ServerNode;
     started_at: string;
+};
+
+export type ServerUpdates = {
+    addons: Array<AddonUpdate>;
+    /**
+     * When everything on it was last checked. Empty when something never was.
+     */
+    checked_at?: string | null;
+    modpack?: ModpackUpdate | null;
+    server: MyServer;
+    /**
+     * Why the server can't be used right now, if it can't.
+     */
+    unavailable?: string | null;
 };
 
 /**
@@ -2814,6 +2922,81 @@ export type WebsocketCredentials = {
      * `token expiring` before then, and the browser fetches a new one.
      */
     token: string;
+};
+
+export type World = {
+    /**
+     * Whether it's the one the server runs.
+     */
+    active: boolean;
+    /**
+     * Its folders: its own, and the Nether's and the End's when they're separate.
+     */
+    folders: Array<string>;
+    name: string;
+    /**
+     * When the game last saved it (RFC 3339).
+     */
+    saved_at: string;
+    /**
+     * In bytes. Empty when it has too many folders to measure.
+     */
+    size?: number | null;
+};
+
+export type WorldArchive = {
+    file: string;
+    /**
+     * When it was made (RFC 3339).
+     */
+    modified: string;
+    /**
+     * In bytes.
+     */
+    size: number;
+};
+
+export type WorldName = {
+    name: string;
+};
+
+/**
+ * Something that takes too long to wait for: unpacking a world, or packing one.
+ */
+export type WorldTask = {
+    /**
+     * Why it failed.
+     */
+    error?: string | null;
+    /**
+     * The archive that was made, once an export is done.
+     */
+    file?: string | null;
+    id: string;
+    kind: WorldTaskKind;
+    state: WorldTaskState;
+    world: string;
+};
+
+export type WorldTaskKind = 'import' | 'export';
+
+export type WorldTaskState = 'running' | 'done' | 'failed';
+
+export type Worlds = {
+    /**
+     * The world in the server's settings. When there's no such world, the server makes it the next time it starts.
+     */
+    active: string;
+    /**
+     * Archives in the server's root, which may have a world in them.
+     */
+    archives: Array<WorldArchive>;
+    /**
+     * Whether the server is stopped, which changing its worlds needs.
+     */
+    stopped: boolean;
+    task?: WorldTask | null;
+    worlds: Array<World>;
 };
 
 export type GetAccountData = {
@@ -5299,7 +5482,7 @@ export type InstallMyServerAddonData = {
 export type InstallMyServerAddonErrors = {
     403: unknown;
     /**
-     * There's no such project or version for this server
+     * There's no such project or version for this server, or nothing to update
      */
     404: unknown;
     /**
@@ -7209,6 +7392,35 @@ export type GetMyServerStatsResponses = {
 
 export type GetMyServerStatsResponse = GetMyServerStatsResponses[keyof GetMyServerStatsResponses];
 
+export type CheckMyServerUpdatesData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/updates/check';
+};
+
+export type CheckMyServerUpdatesErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    429: unknown;
+    /**
+     * Wings couldn't be reached
+     */
+    502: unknown;
+};
+
+export type CheckMyServerUpdatesResponses = {
+    200: CheckedUpdates;
+};
+
+export type CheckMyServerUpdatesResponse = CheckMyServerUpdatesResponses[keyof CheckMyServerUpdatesResponses];
+
 export type ListMySubusersData = {
     body?: never;
     path: {
@@ -7379,3 +7591,218 @@ export type GetMyServerWebsocketResponses = {
 };
 
 export type GetMyServerWebsocketResponse = GetMyServerWebsocketResponses[keyof GetMyServerWebsocketResponses];
+
+export type ListMyServerWorldsData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/worlds';
+};
+
+export type ListMyServerWorldsErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type ListMyServerWorldsResponses = {
+    200: Worlds;
+};
+
+export type ListMyServerWorldsResponse = ListMyServerWorldsResponses[keyof ListMyServerWorldsResponses];
+
+export type CreateMyServerWorldData = {
+    body: NewWorld;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/worlds';
+};
+
+export type CreateMyServerWorldErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The server isn't stopped, or can't be used
+     */
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type CreateMyServerWorldResponses = {
+    204: void;
+};
+
+export type CreateMyServerWorldResponse = CreateMyServerWorldResponses[keyof CreateMyServerWorldResponses];
+
+export type SwitchMyServerWorldData = {
+    body: WorldName;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/worlds/active';
+};
+
+export type SwitchMyServerWorldErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The server isn't stopped, or can't be used
+     */
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type SwitchMyServerWorldResponses = {
+    204: void;
+};
+
+export type SwitchMyServerWorldResponse = SwitchMyServerWorldResponses[keyof SwitchMyServerWorldResponses];
+
+export type DeleteMyServerWorldData = {
+    body: WorldName;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/worlds/delete';
+};
+
+export type DeleteMyServerWorldErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * It's the world the server runs, or the server isn't stopped
+     */
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type DeleteMyServerWorldResponses = {
+    204: void;
+};
+
+export type DeleteMyServerWorldResponse = DeleteMyServerWorldResponses[keyof DeleteMyServerWorldResponses];
+
+export type ExportMyServerWorldData = {
+    body: WorldName;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/worlds/export';
+};
+
+export type ExportMyServerWorldErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * Another world is being packed or imported, or the server can't be used
+     */
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type ExportMyServerWorldResponses = {
+    202: WorldTask;
+};
+
+export type ExportMyServerWorldResponse = ExportMyServerWorldResponses[keyof ExportMyServerWorldResponses];
+
+export type ImportMyServerWorldData = {
+    body: ImportWorld;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/worlds/import';
+};
+
+export type ImportMyServerWorldErrors = {
+    403: unknown;
+    /**
+     * There's no such archive
+     */
+    404: unknown;
+    /**
+     * Another world is being packed or imported, or the server can't be used
+     */
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type ImportMyServerWorldResponses = {
+    202: WorldTask;
+};
+
+export type ImportMyServerWorldResponse = ImportMyServerWorldResponses[keyof ImportMyServerWorldResponses];
+
+export type ResetMyServerWorldData = {
+    body: ResetWorld;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/worlds/reset';
+};
+
+export type ResetMyServerWorldErrors = {
+    403: unknown;
+    404: unknown;
+    /**
+     * The server isn't stopped, or runs another world
+     */
+    409: unknown;
+    422: unknown;
+    502: unknown;
+};
+
+export type ResetMyServerWorldResponses = {
+    204: void;
+};
+
+export type ResetMyServerWorldResponse = ResetMyServerWorldResponses[keyof ResetMyServerWorldResponses];
+
+export type ListMyUpdatesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/updates';
+};
+
+export type ListMyUpdatesResponses = {
+    200: Array<ServerUpdates>;
+};
+
+export type ListMyUpdatesResponse = ListMyUpdatesResponses[keyof ListMyUpdatesResponses];

@@ -13,6 +13,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as GuestRouteImport } from './routes/_guest'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAdminRouteRouteImport } from './routes/_app/admin/route'
+import { Route as AppUpdatesRouteImport } from './routes/_app/updates'
 import { Route as GuestLoginRouteImport } from './routes/_guest/login'
 import { Route as AppAccountIndexRouteImport } from './routes/_app/account/index'
 import { Route as AppAccountActivityRouteImport } from './routes/_app/account/activity'
@@ -91,6 +92,11 @@ const AppIndexRoute = AppIndexRouteImport.update({
 const AppAdminRouteRoute = AppAdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppUpdatesRoute = AppUpdatesRouteImport.update({
+  id: '/updates',
+  path: '/updates',
   getParentRoute: () => AppRoute,
 } as any)
 const GuestLoginRoute = GuestLoginRouteImport.update({
@@ -423,6 +429,7 @@ const AppServerServerUsersNewRoute = AppServerServerUsersNewRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/admin': typeof AppAdminRouteRouteWithChildren
+  '/updates': typeof AppUpdatesRoute
   '/login': typeof GuestLoginRoute
   '/server/$server': typeof AppServerServerRouteRouteWithChildren
   '/account/activity': typeof AppAccountActivityRoute
@@ -487,6 +494,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
+  '/updates': typeof AppUpdatesRoute
   '/login': typeof GuestLoginRoute
   '/account/activity': typeof AppAccountActivityRoute
   '/account/api-keys': typeof AppAccountApiKeysRoute
@@ -550,6 +558,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_guest': typeof GuestRouteWithChildren
   '/_app/admin': typeof AppAdminRouteRouteWithChildren
+  '/_app/updates': typeof AppUpdatesRoute
   '/_guest/login': typeof GuestLoginRoute
   '/_app/': typeof AppIndexRoute
   '/_app/server/$server': typeof AppServerServerRouteRouteWithChildren
@@ -618,6 +627,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/updates'
     | '/login'
     | '/server/$server'
     | '/account/activity'
@@ -682,6 +692,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/updates'
     | '/login'
     | '/account/activity'
     | '/account/api-keys'
@@ -744,6 +755,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_guest'
     | '/_app/admin'
+    | '/_app/updates'
     | '/_guest/login'
     | '/_app/'
     | '/_app/server/$server'
@@ -841,6 +853,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AppAdminRouteRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/updates': {
+      id: '/_app/updates'
+      path: '/updates'
+      fullPath: '/updates'
+      preLoaderRoute: typeof AppUpdatesRouteImport
       parentRoute: typeof AppRoute
     }
     '/_guest/login': {
@@ -1436,6 +1455,7 @@ const AppServerServerRouteRouteWithChildren =
 
 interface AppRouteChildren {
   AppAdminRouteRoute: typeof AppAdminRouteRouteWithChildren
+  AppUpdatesRoute: typeof AppUpdatesRoute
   AppIndexRoute: typeof AppIndexRoute
   AppServerServerRouteRoute: typeof AppServerServerRouteRouteWithChildren
   AppAccountActivityRoute: typeof AppAccountActivityRoute
@@ -1447,6 +1467,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppAdminRouteRoute: AppAdminRouteRouteWithChildren,
+  AppUpdatesRoute: AppUpdatesRoute,
   AppIndexRoute: AppIndexRoute,
   AppServerServerRouteRoute: AppServerServerRouteRouteWithChildren,
   AppAccountActivityRoute: AppAccountActivityRoute,
