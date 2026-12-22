@@ -1,13 +1,13 @@
+import { Heart, HeartPulse, RefreshCw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
 	TooltipContent,
 	TooltipRoot,
 	TooltipTrigger,
 } from "#/components/ui/tooltip";
-import { cn } from "#/lib/utils";
 
-/** Green while the node's Wings answers, red when it doesn't, grey until that's known. */
-export function OnlineDot({ online }: { online: boolean | undefined }) {
+/** A beating green heart while the node's Wings answers, an empty red one when it doesn't, as in Pterodactyl 1.x. */
+export function OnlineHeart({ online }: { online: boolean | undefined }) {
 	const { t } = useTranslation();
 	const label = t(
 		online === undefined
@@ -23,17 +23,18 @@ export function OnlineDot({ online }: { online: boolean | undefined }) {
 					<span
 						role="img"
 						aria-label={label}
-						className={cn(
-							"mr-2.5 inline-block size-2 shrink-0 rounded-full align-middle",
-							online === undefined
-								? "animate-pulse bg-fg-subtle"
-								: online
-									? "bg-success"
-									: "bg-danger",
-						)}
+						className="mr-2.5 inline-flex align-middle [&_svg]:size-4"
 					/>
 				}
-			/>
+			>
+				{online === undefined ? (
+					<RefreshCw className="text-fg-subtle motion-safe:animate-spin" />
+				) : online ? (
+					<HeartPulse className="text-success motion-safe:animate-heartbeat" />
+				) : (
+					<Heart className="text-danger" />
+				)}
+			</TooltipTrigger>
 			<TooltipContent>{label}</TooltipContent>
 		</TooltipRoot>
 	);

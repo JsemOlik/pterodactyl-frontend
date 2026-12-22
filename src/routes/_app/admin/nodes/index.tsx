@@ -9,7 +9,7 @@ import {
 } from "#/api/generated/@tanstack/react-query.gen";
 import { useAdminAccess } from "#/api/use-admin-access";
 import { useAllLocations } from "#/components/admin/node-form";
-import { OnlineDot } from "#/components/admin/nodes/online-dot";
+import { OnlineHeart } from "#/components/admin/nodes/online-heart";
 import { SearchInput } from "#/components/admin/search-input";
 import { Pagination } from "#/components/pagination";
 import { EmptyState, Page, PageHeader } from "#/components/shell/page";
@@ -193,7 +193,7 @@ function NodesPage() {
 									{data.data.map((node) => (
 										<TableRow key={node.id}>
 											<TableCell className="font-medium">
-												<OnlineDot online={online?.get(node.id)} />
+												<OnlineHeart online={online?.get(node.id)} />
 												<Link
 													to="/admin/nodes/$nodeId"
 													params={{ nodeId: node.id }}

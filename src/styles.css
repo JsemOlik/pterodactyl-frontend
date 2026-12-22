@@ -70,6 +70,18 @@
 	--ease-exit: cubic-bezier(0.5, 0, 0.75, 0);
 
 	--animate-fade-in: fade-in 120ms var(--ease-snappy);
+	--animate-heartbeat: heartbeat 1.6s ease-in-out infinite;
+
+	@keyframes heartbeat {
+		0%,
+		40%,
+		100% {
+			scale: 1;
+		}
+		20% {
+			scale: 1.2;
+		}
+	}
 
 	@keyframes fade-in {
 		from {
