@@ -3,9 +3,13 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { MapPin, Plus, Server } from "lucide-react";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { listNodesOptions } from "#/api/generated/@tanstack/react-query.gen";
+import {
+	listNodeStatusesOptions,
+	listNodesOptions,
+} from "#/api/generated/@tanstack/react-query.gen";
 import { useAdminAccess } from "#/api/use-admin-access";
 import { useAllLocations } from "#/components/admin/node-form";
+import { OnlineHeart } from "#/components/admin/nodes/online-heart";
 import { SearchInput } from "#/components/admin/search-input";
 import { Pagination } from "#/components/pagination";
 import { EmptyState, Page, PageHeader } from "#/components/shell/page";
@@ -53,6 +57,11 @@ function NodesPage() {
 			query: { search, location_id: location, page, per_page: PER_PAGE },
 		}),
 		placeholderData: keepPreviousData,
+	});
+	const { data: online } = useQuery({
+		...listNodeStatusesOptions(),
+		select: (nodes) => new Map(nodes.map((node) => [node.id, node.online])),
+		refetchInterval: 30_000,
 	});
 	const onSearch = useCallback(
 		(value: string | undefined) =>
@@ -184,6 +193,7 @@ function NodesPage() {
 									{data.data.map((node) => (
 										<TableRow key={node.id}>
 											<TableCell className="font-medium">
+												<OnlineHeart online={online?.get(node.id)} />
 												<Link
 													to="/admin/nodes/$nodeId"
 													params={{ nodeId: node.id }}

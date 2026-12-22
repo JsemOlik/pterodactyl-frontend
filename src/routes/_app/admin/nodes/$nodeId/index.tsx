@@ -6,6 +6,8 @@ import {
 	getNodeSystemInformationOptions,
 	listAllocationsOptions,
 } from "#/api/generated/@tanstack/react-query.gen";
+import { NodeGraphs } from "#/components/admin/nodes/node-graphs";
+import { NodeServers } from "#/components/admin/nodes/node-servers";
 import { Badge } from "#/components/ui/badge";
 import { Card, CardHeader, CardTitle } from "#/components/ui/card";
 import { Skeleton } from "#/components/ui/skeleton";
@@ -36,7 +38,7 @@ function NodeOverview() {
 		percent === -1 ? "∞" : percent > 0 ? `+${percent}%` : null;
 
 	return (
-		<div className="grid gap-4 lg:grid-cols-2">
+		<div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
 			<Card>
 				<CardHeader className="flex flex-row items-center justify-between">
 					<CardTitle>{t("admin.node.status")}</CardTitle>
@@ -107,6 +109,8 @@ function NodeOverview() {
 					</Details>
 				</div>
 			</Card>
+			<NodeGraphs node={node} cpus={system.data?.cpu_count} />
+			<NodeServers node={node} />
 			<Card className="lg:col-span-2">
 				<div className="p-4">
 					<Details>

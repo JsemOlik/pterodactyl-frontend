@@ -12,6 +12,7 @@ import {
 	useServerErrors,
 } from "#/components/form/field";
 import { ignoredPatterns } from "#/components/server/backups/create-dialog";
+import { KeepField } from "#/components/server/schedules/keep-field";
 import { Toggle } from "#/components/server/schedules/schedule-dialog";
 import {
 	allowedActions,
@@ -74,6 +75,7 @@ export function TaskDialog({
 	const [ignored, setIgnored] = useState(
 		task?.action === "backup" ? task.payload : "",
 	);
+	const [keep, setKeep] = useState(String(task?.keep ?? ""));
 	const [offset, setOffset] = useState(String(task?.time_offset ?? 0));
 	const [continueOnFailure, setContinueOnFailure] = useState(
 		task?.continue_on_failure ?? false,
@@ -114,6 +116,7 @@ export function TaskDialog({
 								payload: payload(),
 								time_offset: Number(offset) || 0,
 								continue_on_failure: continueOnFailure,
+								keep: action === "backup" && keep.trim() ? Number(keep) : null,
 							});
 							onClose();
 						} catch (error) {
@@ -204,6 +207,17 @@ export function TaskDialog({
 									</SelectContent>
 								</Select>
 							</FormField>
+						) : null}
+						{action === "backup" ? (
+							<KeepField
+								value={keep}
+								limit={server.feature_limits.backups}
+								error={errors.message("keep")}
+								onChange={(value) => {
+									setKeep(value);
+									errors.clear("keep");
+								}}
+							/>
 						) : null}
 						{action === "backup" ? (
 							<FormField

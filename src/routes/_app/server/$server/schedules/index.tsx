@@ -1,16 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { CalendarClock, ChevronRight, Plus } from "lucide-react";
+import { Archive, CalendarClock, ChevronRight, Plus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
 	createMyServerScheduleMutation,
+	createMyServerScheduleTaskMutation,
+	deleteMyServerScheduleMutation,
 	listMyServerSchedulesOptions,
 	listMyServerSchedulesQueryKey,
 } from "#/api/generated/@tanstack/react-query.gen";
 import type { Schedule } from "#/api/generated/types.gen";
+import { AutomaticBackupsDialog } from "#/components/server/schedules/automatic-backups-dialog";
 import { ScheduleBadges } from "#/components/server/schedules/schedule-badges";
 import { ScheduleDialog } from "#/components/server/schedules/schedule-dialog";
+import { allowedActions } from "#/components/server/schedules/tasks";
 import { can } from "#/components/server/status";
 import { useMyServer } from "#/components/server/use-server";
 import { EmptyState } from "#/components/shell/page";
@@ -42,14 +46,30 @@ function SchedulesPage() {
 				? 5_000
 				: false,
 	});
-	const [creating, setCreating] = useState(false);
+	const [creating, setCreating] = useState<"schedule" | "backups" | null>(null);
 	const create = useMutation(createMyServerScheduleMutation());
+	const addTask = useMutation(createMyServerScheduleTaskMutation());
+	const remove = useMutation(deleteMyServerScheduleMutation());
+	const refresh = () =>
+		queryClient.invalidateQueries({
+			queryKey: listMyServerSchedulesQueryKey({ path }),
+		});
+	const canBackUp =
+		can(server, "schedule.update") && allowedActions(server).includes("backup");
 
 	const createButton = can(server, "schedule.create") ? (
-		<Button variant="primary" onClick={() => setCreating(true)}>
-			<Plus />
-			{t("server.schedules.create")}
-		</Button>
+		<div className="flex flex-wrap items-center gap-2">
+			{canBackUp ? (
+				<Button onClick={() => setCreating("backups")}>
+					<Archive />
+					{t("server.schedules.automatic.button")}
+				</Button>
+			) : null}
+			<Button variant="primary" onClick={() => setCreating("schedule")}>
+				<Plus />
+				{t("server.schedules.create")}
+			</Button>
+		</div>
 	) : null;
 
 	return (
@@ -88,15 +108,35 @@ function SchedulesPage() {
 				</ul>
 			)}
 
-			<DialogPresence value={creating}>
+			<DialogPresence value={creating === "backups" ? creating : null}>
+				{() => (
+					<AutomaticBackupsDialog
+						limit={server.feature_limits.backups}
+						onClose={() => setCreating(null)}
+						onSubmit={async (body, task) => {
+							const schedule = await create.mutateAsync({ path, body });
+							const made = { ...path, schedule: schedule.id };
+							try {
+								await addTask.mutateAsync({ path: made, body: task });
+							} catch (error) {
+								// A schedule that does nothing isn't what was asked for.
+								await remove.mutateAsync({ path: made }).catch(() => {});
+								throw error;
+							} finally {
+								await refresh();
+							}
+							toast.success(t("server.schedules.automatic.created"));
+						}}
+					/>
+				)}
+			</DialogPresence>
+			<DialogPresence value={creating === "schedule" ? creating : null}>
 				{() => (
 					<ScheduleDialog
-						onClose={() => setCreating(false)}
+						onClose={() => setCreating(null)}
 						onSubmit={async (body) => {
 							const schedule = await create.mutateAsync({ path, body });
-							await queryClient.invalidateQueries({
-								queryKey: listMyServerSchedulesQueryKey({ path }),
-							});
+							await refresh();
 							toast.success(t("server.schedules.created"));
 							// Straight to it, since it has no tasks yet.
 							await navigate({
