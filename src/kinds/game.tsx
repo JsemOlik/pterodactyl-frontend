@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { ConnectionStatus } from "#/components/server/connection-status";
 import { CommandInput, ConsoleOutput } from "#/components/server/console";
+import { CrashNotice } from "#/components/server/crash-notice";
 import { EulaPrompt } from "#/components/server/eula-prompt";
 import { reportsPlayers } from "#/components/server/players";
 import { ResourceGraphs } from "#/components/server/resource-graphs";
@@ -20,6 +21,7 @@ export function ConsolePage() {
 	return (
 		<div className="flex flex-col gap-4">
 			<ConnectionStatus status={status} error={error} />
+			<CrashNotice server={server} />
 			<div className="grid gap-4 lg:grid-cols-[1fr_19rem] 2xl:grid-cols-[1fr_22rem]">
 				<div className="flex min-w-0 flex-col">
 					{/* Grows with the window; never so short that the stat cards beside it (eight with players) get squeezed. */}
