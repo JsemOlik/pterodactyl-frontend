@@ -1,4 +1,4 @@
-import type { StatsHistory, StatsPoint } from "#/api/generated/types.gen";
+import type { StatsHistory } from "#/api/generated/types.gen";
 import type { GraphPoint } from "#/components/server/graph";
 
 export type StatsRange = "quarter_hour" | "hour" | "day" | "week" | "month";
@@ -8,11 +8,11 @@ const day = { month: "short", day: "numeric" } as const;
 const withinHour = (range: StatsRange) =>
 	range === "quarter_hour" || range === "hour";
 
-/** Graph points placed by when they were recorded, with a gap wherever the server was offline. */
-export function historyPoints(
-	history: StatsHistory,
+/** Graph points placed by when they were recorded, with a gap wherever nothing was, like while a server was offline. */
+export function historyPoints<Point extends { at: string }>(
+	history: Omit<StatsHistory, "points"> & { points: Point[] },
 	range: StatsRange,
-	picks: ((point: StatsPoint) => number)[],
+	picks: ((point: Point) => number)[],
 	locale?: string,
 ): GraphPoint[] {
 	const from = Date.parse(history.from);
@@ -57,9 +57,9 @@ export function timeLabels(
 	return [from, (from + to) / 2, to].map((at) => format.format(at));
 }
 
-export function average(
-	points: StatsPoint[],
-	pick: (point: StatsPoint) => number,
+export function average<Point>(
+	points: Point[],
+	pick: (point: Point) => number,
 ): number {
 	if (points.length === 0) return 0;
 	return points.reduce((sum, point) => sum + pick(point), 0) / points.length;

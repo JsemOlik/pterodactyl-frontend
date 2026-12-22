@@ -16,9 +16,9 @@ import {
 	type StatsSample,
 } from "#/lib/stats-history";
 import { formatBytes } from "#/lib/units";
-import { cn } from "#/lib/utils";
 import { Graph } from "./graph";
 import { reportsPlayers } from "./players";
+import { RangePicker } from "./range-picker";
 import { useServerSocket } from "./socket";
 
 const MIB = 1024 * 1024;
@@ -56,27 +56,7 @@ export function ResourceGraphs({ server }: { server: MyServer }) {
 				<h2 className="text-sm font-medium text-fg">
 					{t("server.graphs.title")}
 				</h2>
-				{/* biome-ignore lint/a11y/useSemanticElements: a fieldset can't be laid out as an inline pill in every browser. */}
-				<div
-					role="group"
-					aria-label={t("server.graphs.range")}
-					className="flex rounded-lg border border-border bg-surface p-0.5"
-				>
-					{RANGES.map((value) => (
-						<button
-							key={value}
-							type="button"
-							aria-pressed={range === value}
-							onClick={() => setRange(value)}
-							className={cn(
-								"h-7 cursor-pointer rounded-md px-2.5 text-xs text-fg-muted outline-none hover:text-fg focus-visible:ring-2 focus-visible:ring-ring",
-								range === value && "bg-active font-medium text-fg",
-							)}
-						>
-							{t(`server.graphs.ranges.${value}`)}
-						</button>
-					))}
-				</div>
+				<RangePicker ranges={RANGES} value={range} onChange={setRange} />
 			</div>
 			{range === "live" ? (
 				<LiveGraphs server={server} />

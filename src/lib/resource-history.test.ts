@@ -60,5 +60,5 @@ it("labels the start, middle and end", () => {
 
 it("averages", () => {
 	expect(average(history.points, (p) => p.cpu)).toBe(30);
-	expect(average([], (p) => p.cpu)).toBe(0);
+	expect(average<StatsPoint>([], (p) => p.cpu)).toBe(0);
 });
