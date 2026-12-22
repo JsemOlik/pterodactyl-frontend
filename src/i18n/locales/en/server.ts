@@ -840,6 +840,18 @@ export const server = {
 			whitelist_off: "Told the server to turn the whitelist off.",
 		},
 	},
+	crash: {
+		title: "Why the server crashed",
+		dismiss: "Dismiss",
+		openReport: "Open crash report",
+		openLog: "Open log",
+		open: {
+			startup: "Open startup",
+			addons: "Open plugins & mods",
+			backups: "Open backups",
+			network: "Open network",
+		},
+	},
 	graphs: {
 		title: "Resource usage",
 		range: "Time range",
@@ -1074,6 +1086,21 @@ export const server = {
 			"One pattern per line. At the backup limit, the oldest unlocked backup is deleted to make room.",
 		backupEverything: "All files",
 		backupLeavingOut: "Leaving out {{patterns}}",
+		keep: "Backups to keep",
+		keepHint:
+			"Once a new one is finished, older ones made by this schedule are deleted. Locked backups and ones you make yourself stay. This server can have {{limit}}.",
+		keepOptional:
+			"Older ones this task made are deleted. Leave it empty to only make room at the server's limit of {{limit}}.",
+		keeps_one: "Keeps only the newest",
+		keeps_other: "Keeps the last {{count}}",
+		automatic: {
+			button: "Automatic backups",
+			title: "Back up automatically",
+			body: "Makes a schedule that backs up all files and deletes its old backups. You can change it later like any other.",
+			name: "Automatic backups",
+			create: "Turn on",
+			created: "Automatic backups are on.",
+		},
 		offset: "Wait (seconds)",
 		offsetHint: "After the previous task, up to 900 (15 minutes).",
 		offsetHintFirst: "After the run starts, up to 900 (15 minutes).",

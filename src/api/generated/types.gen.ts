@@ -324,7 +324,7 @@ export type BrandingResource = {
     logo_url?: string | null;
 };
 
-export type Capability = 'console' | 'files' | 'sftp' | 'players' | 'startup' | 'databases' | 'users' | 'backups' | 'schedules' | 'network' | 'activity' | 'settings' | 'connection_info' | 'addons' | 'worlds';
+export type Capability = 'console' | 'files' | 'sftp' | 'players' | 'startup' | 'databases' | 'users' | 'backups' | 'schedules' | 'network' | 'activity' | 'settings' | 'connection_info' | 'addons' | 'worlds' | 'crashes';
 
 export type Catalog = {
     data: Array<CatalogEgg>;
@@ -404,6 +404,8 @@ export type CopyFile = {
      */
     location: string;
 };
+
+export type CrashKind = 'java_too_old' | 'java_too_new' | 'java_options' | 'java_crash' | 'out_of_memory' | 'killed' | 'disk_full' | 'port_in_use' | 'wrong_address' | 'eula' | 'missing_jar' | 'missing_dependency' | 'duplicate_mod' | 'client_mod' | 'mod_conflict' | 'mod_error' | 'world_too_new' | 'world_in_use' | 'broken_entity' | 'too_slow' | 'unknown';
 
 export type CreateFolder = {
     name: string;
@@ -1377,6 +1379,89 @@ export type NodeResource = {
 };
 
 /**
+ * One of the node's servers, and what it's using right now.
+ */
+export type NodeServer = {
+    /**
+     * Percent of one thread, so 200 is two full threads.
+     */
+    cpu: number;
+    /**
+     * Percent of one thread, or 0 for no limit.
+     */
+    cpu_limit: number;
+    /**
+     * Bytes, also while it's off.
+     */
+    disk: number;
+    /**
+     * Megabytes, or 0 for no limit.
+     */
+    disk_limit: number;
+    id: number;
+    /**
+     * Bytes.
+     */
+    memory: number;
+    /**
+     * Megabytes, or 0 for no limit.
+     */
+    memory_limit: number;
+    name: string;
+    /**
+     * `offline`, `starting`, `running` or `stopping`. Empty when Wings doesn't know the server.
+     */
+    state?: string | null;
+    uuid: string;
+};
+
+export type NodeStatsHistory = {
+    from: string;
+    points: Array<NodeStatsPoint>;
+    /**
+     * How many seconds each point covers.
+     */
+    step: number;
+    to: string;
+};
+
+/**
+ * What the node's servers used over one step of time. Steps when Wings didn't answer are left out.
+ */
+export type NodeStatsPoint = {
+    /**
+     * The start of the step.
+     */
+    at: string;
+    /**
+     * Average percent of one thread, so 200 is two full threads.
+     */
+    cpu: number;
+    cpu_peak: number;
+    /**
+     * Bytes on disk, including servers that are off.
+     */
+    disk: number;
+    /**
+     * Average bytes.
+     */
+    memory: number;
+    memory_peak: number;
+    /**
+     * The most servers that ran at once.
+     */
+    running: number;
+};
+
+export type NodeStatus = {
+    id: number;
+    /**
+     * Whether its Wings answers the panel right now.
+     */
+    online: boolean;
+};
+
+/**
  * Who's playing right now.
  */
 export type OnlinePlayers = {
@@ -1968,6 +2053,10 @@ export type ScheduleTask = {
      */
     is_queued: boolean;
     /**
+     * For a backup, how many of the backups this task made are kept.
+     */
+    keep?: number | null;
+    /**
      * The command, the power signal, or the patterns a backup leaves out (one per line).
      */
     payload: string;
@@ -2031,6 +2120,33 @@ export type ServerAllocation = {
      * The allocation players connect to.
      */
     primary: boolean;
+};
+
+/**
+ * Why the server crashed, as far as the panel can tell.
+ */
+export type ServerCrash = {
+    /**
+     * What to do about it.
+     */
+    advice: string;
+    /**
+     * When that file was written.
+     */
+    at?: string | null;
+    /**
+     * The line of the report or log that says so.
+     */
+    evidence?: string | null;
+    /**
+     * The crash report or log to read more in.
+     */
+    file?: string | null;
+    kind: CrashKind;
+    /**
+     * What happened, in a sentence.
+     */
+    summary: string;
 };
 
 export type ServerDatabase = {
@@ -2571,6 +2687,11 @@ export type TaskInput = {
      * Go on with the next task if this one fails.
      */
     continue_on_failure?: boolean;
+    /**
+     * For a backup, how many of the backups this task made to keep. Older ones are deleted once a new one is
+     * finished; locked ones and ones made another way stay. Without it, only the server's backup limit counts.
+     */
+    keep?: number | null;
     /**
      * The command to type, the power signal (`start`, `stop`, `restart` or `kill`), or for a backup the patterns
      * to leave out, one per line.
@@ -4119,6 +4240,19 @@ export type CreateNodeResponses = {
 
 export type CreateNodeResponse = CreateNodeResponses[keyof CreateNodeResponses];
 
+export type ListNodeStatusesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/nodes/status';
+};
+
+export type ListNodeStatusesResponses = {
+    200: Array<NodeStatus>;
+};
+
+export type ListNodeStatusesResponse = ListNodeStatusesResponses[keyof ListNodeStatusesResponses];
+
 export type DeleteNodeData = {
     body?: never;
     path: {
@@ -4364,6 +4498,53 @@ export type CreateNodeDeployKeyResponses = {
 };
 
 export type CreateNodeDeployKeyResponse = CreateNodeDeployKeyResponses[keyof CreateNodeDeployKeyResponses];
+
+export type ListNodeServersData = {
+    body?: never;
+    path: {
+        node: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/nodes/{node}/servers';
+};
+
+export type ListNodeServersErrors = {
+    404: unknown;
+    /**
+     * Wings couldn't be reached
+     */
+    502: unknown;
+};
+
+export type ListNodeServersResponses = {
+    200: Array<NodeServer>;
+};
+
+export type ListNodeServersResponse = ListNodeServersResponses[keyof ListNodeServersResponses];
+
+export type GetNodeStatsData = {
+    body?: never;
+    path: {
+        node: number;
+    };
+    query?: {
+        /**
+         * How far back to look.
+         */
+        range?: 'quarter_hour' | 'hour' | 'day' | 'week' | 'month';
+    };
+    url: '/api/v1/admin/nodes/{node}/stats';
+};
+
+export type GetNodeStatsErrors = {
+    404: unknown;
+};
+
+export type GetNodeStatsResponses = {
+    200: NodeStatsHistory;
+};
+
+export type GetNodeStatsResponse = GetNodeStatsResponses[keyof GetNodeStatsResponses];
 
 export type GetNodeSystemInformationData = {
     body?: never;
@@ -6077,6 +6258,34 @@ export type RotateMyServerPasswordResponses = {
 };
 
 export type RotateMyServerPasswordResponse = RotateMyServerPasswordResponses[keyof RotateMyServerPasswordResponses];
+
+export type GetMyServerCrashData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/crash';
+};
+
+export type GetMyServerCrashErrors = {
+    403: unknown;
+    /**
+     * No such server, or its game's crashes can't be read
+     */
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type GetMyServerCrashResponses = {
+    200: ServerCrash | null;
+};
+
+export type GetMyServerCrashResponse = GetMyServerCrashResponses[keyof GetMyServerCrashResponses];
 
 export type ListMyServerDatabasesData = {
     body?: never;

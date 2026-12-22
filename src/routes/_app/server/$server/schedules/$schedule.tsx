@@ -146,6 +146,7 @@ function SchedulePage() {
 					payload: task.payload,
 					time_offset: task.time_offset,
 					continue_on_failure: task.continue_on_failure,
+					keep: task.keep,
 					sequence_id: task.sequence_id + by,
 				},
 			})
@@ -412,6 +413,11 @@ function TaskRow({
 					</span>
 					{task.is_queued ? (
 						<Badge variant="accent">{t("server.schedules.queued")}</Badge>
+					) : null}
+					{task.keep ? (
+						<Badge variant="outline">
+							{t("server.schedules.keeps", { count: task.keep })}
+						</Badge>
 					) : null}
 					{task.continue_on_failure ? (
 						<Badge variant="outline">

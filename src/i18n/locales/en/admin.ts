@@ -135,6 +135,17 @@ export const admin = {
 		uuid: "UUID",
 		allocated: "Allocations",
 		limits: "Limits",
+		usage: {
+			title: "Resource usage",
+			body: "All of the node's servers together. 100% CPU is one full thread.",
+			nothing: "Nothing recorded yet. The panel adds a point every minute.",
+			servers: "Servers",
+			running_one: "{{running}} of {{count}} running",
+			running_other: "{{running}} of {{count}} running",
+			noServers: "There are no servers on this node.",
+			state: "State",
+			columns: { cpu: "CPU", memory: "Memory", disk: "Disk" },
+		},
 		deleteTitle: "Delete this node",
 		deleteBody:
 			"Removes the node from the panel. Wings on the machine keeps running until you stop it.",
