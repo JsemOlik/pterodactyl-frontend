@@ -3,6 +3,7 @@ import {
 	CalendarClock,
 	Database,
 	FolderOpen,
+	Gamepad2,
 	History,
 	type LucideIcon,
 	Network,
@@ -22,6 +23,7 @@ import { can } from "#/components/server/status";
 export const tabs = [
 	{ id: "files", icon: FolderOpen, permissions: ["file.read"] },
 	{ id: "addons", icon: Puzzle, permissions: ["file.read"] },
+	{ id: "players", icon: Gamepad2, permissions: ["control.console"] },
 	{ id: "users", icon: Users, permissions: ["user.read"] },
 	{ id: "backups", icon: Archive, permissions: ["backup.read"] },
 	{ id: "databases", icon: Database, permissions: ["database.read"] },

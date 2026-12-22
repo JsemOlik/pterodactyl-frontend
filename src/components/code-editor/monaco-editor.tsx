@@ -123,6 +123,7 @@ export default function MonacoEditor({
 	onSave,
 	fileName,
 	readOnly,
+	line,
 	label,
 }: CodeEditorProps) {
 	const { theme, resolvedTheme } = useTheme();
@@ -149,6 +150,11 @@ export default function MonacoEditor({
 				editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () =>
 					save.current(),
 				);
+				if (line) {
+					editor.setPosition({ lineNumber: line, column: 1 });
+					editor.revealLineInCenter(line);
+					editor.focus();
+				}
 			}}
 			loading={null}
 			options={{
