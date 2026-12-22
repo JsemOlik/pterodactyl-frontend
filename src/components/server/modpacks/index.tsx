@@ -42,12 +42,16 @@ export function Modpacks({
 }) {
 	const { t } = useTranslation();
 	const [installing, setInstalling] = useState<InstallableModpack | null>(null);
-	const { data, error } = useQuery(
-		getMyServerModpackOptions({ path: { server: server.uuid } }),
-	);
+	// While it installs, the panel answers nothing about the server's files.
+	const usable = !server.status;
+	const { data, error } = useQuery({
+		...getMyServerModpackOptions({ path: { server: server.uuid } }),
+		enabled: usable,
+	});
 
 	const canRemove = can(server, "settings.reinstall");
 	const canInstall =
+		usable &&
 		canRemove &&
 		can(server, "file.create") &&
 		can(server, "file.update") &&
