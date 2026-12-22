@@ -3,8 +3,8 @@
 import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { cancelServerTransfer, chmodMyServerFiles, compressMyServerFiles, copyMyServerFile, createAllocations, createApiKey, createApplicationKey, createDatabaseHost, createEgg, createEggVariable, createLocation, createMount, createMyServerAllocation, createMyServerBackup, createMyServerDatabase, createMyServerFolder, createMyServerSchedule, createMyServerScheduleTask, createMySubuser, createNode, createNodeDeployKey, createPasskey, createRole, createServer, createSshKey, createTag, createUser, decompressMyServerFile, deleteAllocation, deleteAllocations, deleteApiKey, deleteApplicationKey, deleteDatabaseHost, deleteEgg, deleteEggVariable, deleteLocation, deleteLogo, deleteMount, deleteMyServerAllocation, deleteMyServerBackup, deleteMyServerDatabase, deleteMyServerFiles, deleteMyServerSchedule, deleteMyServerScheduleTask, deleteMySubuser, deleteNode, deletePasskey, deleteRole, deleteServer, deleteServerIcon, deleteSshKey, deleteTag, deleteUser, disableTwoFactor, disableUserTwoFactor, enableTwoFactor, exportEgg, forgotPassword, getAccount, getAlertSettings, getDatabaseHost, getEgg, getLocation, getLogo, getMeta, getMount, getMyServer, getMyServerAddonEnvironment, getMyServerBackup, getMyServerBackupDownload, getMyServerConnection, getMyServerFileContents, getMyServerFileDownload, getMyServerFileUpload, getMyServerModpack, getMyServerPlayerLists, getMyServerPlayers, getMyServerResources, getMyServerSchedule, getMyServerStartup, getMyServerStats, getMyServerWebsocket, getMySubuser, getNode, getNodeConfiguration, getNodeSystemInformation, getOpenApi, getRole, getServer, getServerIcon, getSettings, getUser, importCatalogEgg, importEgg, installMyServerAddon, installMyServerModpack, listAccountActivity, listAllocationIps, listAllocations, listApiKeys, listApplicationKeys, listDatabaseHosts, listEggCatalog, listEggs, listLocations, listManagedEggs, listMounts, listMyServerActivity, listMyServerAddonVersions, listMyServerAllocations, listMyServerBackups, listMyServerDatabases, listMyServerFiles, listMyServerInstalledAddons, listMyServerModpackVersions, listMyServers, listMyServerSchedules, listMySubusers, listNodes, listPasskeys, listRoles, listServers, listSshKeys, listTags, listUsers, lockMyServerBackup, login, loginCheckpoint, logout, managePlayerOnMyServer, type Options, passkeyLogin, pullMyServerFile, refreshEggCatalog, reinstallMyServer, reinstallServer, removeMyServerAddon, removeMyServerModpack, renameMyServer, renameMyServerFiles, reorderEggVariables, resetNodeToken, resetPassword, restoreMyServerBackup, revealMyServerPassword, rotateMyServerDatabasePassword, rotateMyServerPassword, runMyServerSchedule, searchMyServerAddons, searchMyServerFiles, searchMyServerModpacks, sendMyServerCommand, sendMyServerPower, sendTestEmail, setMountEggs, setMountNodes, setupTwoFactor, startPasskeyLogin, startPasskeyRegistration, startServerTransfer, suspendServer, unlockMyServerBackup, unsuspendServer, updateAlertSettings, updateAllocation, updateDatabaseHost, updateEgg, updateEggFromImport, updateEggVariable, updateEmail, updateGeneralSettings, updateIntegrationSettings, updateLocation, updateMailSettings, updateMount, updateMyServerAllocation, updateMyServerImage, updateMyServerSchedule, updateMyServerScheduleTask, updateMyServerVariable, updateMySubuser, updateNode, updatePassword, updateRole, updateSecuritySettings, updateServerBuild, updateServerDetails, updateServerStartup, updateTag, updateUser, uploadLogo, uploadServerIcon, writeMyServerFile } from '../sdk.gen';
-import type { CancelServerTransferData, CancelServerTransferResponse, ChmodMyServerFilesData, ChmodMyServerFilesResponse, CompressMyServerFilesData, CompressMyServerFilesResponse, CopyMyServerFileData, CopyMyServerFileResponse, CreateAllocationsData, CreateAllocationsResponse, CreateApiKeyData, CreateApiKeyResponse, CreateApplicationKeyData, CreateApplicationKeyResponse, CreateDatabaseHostData, CreateDatabaseHostResponse, CreateEggData, CreateEggResponse, CreateEggVariableData, CreateEggVariableResponse, CreateLocationData, CreateLocationResponse, CreateMountData, CreateMountResponse, CreateMyServerAllocationData, CreateMyServerAllocationResponse, CreateMyServerBackupData, CreateMyServerBackupResponse, CreateMyServerDatabaseData, CreateMyServerDatabaseResponse, CreateMyServerFolderData, CreateMyServerFolderResponse, CreateMyServerScheduleData, CreateMyServerScheduleResponse, CreateMyServerScheduleTaskData, CreateMyServerScheduleTaskResponse, CreateMySubuserData, CreateMySubuserResponse, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyResponse, CreateNodeResponse, CreatePasskeyData, CreatePasskeyResponse, CreateRoleData, CreateRoleResponse, CreateServerData, CreateServerResponse, CreateSshKeyData, CreateSshKeyResponse, CreateTagData, CreateTagResponse, CreateUserData, CreateUserResponse, DecompressMyServerFileData, DecompressMyServerFileResponse, DeleteAllocationData, DeleteAllocationResponse, DeleteAllocationsData, DeleteAllocationsResponse, DeleteApiKeyData, DeleteApiKeyResponse, DeleteApplicationKeyData, DeleteApplicationKeyResponse, DeleteDatabaseHostData, DeleteDatabaseHostResponse, DeleteEggData, DeleteEggResponse, DeleteEggVariableData, DeleteEggVariableResponse, DeleteLocationData, DeleteLocationResponse, DeleteLogoData, DeleteLogoResponse, DeleteMountData, DeleteMountResponse, DeleteMyServerAllocationData, DeleteMyServerAllocationResponse, DeleteMyServerBackupData, DeleteMyServerBackupResponse, DeleteMyServerDatabaseData, DeleteMyServerDatabaseResponse, DeleteMyServerFilesData, DeleteMyServerFilesResponse, DeleteMyServerScheduleData, DeleteMyServerScheduleResponse, DeleteMyServerScheduleTaskData, DeleteMyServerScheduleTaskResponse, DeleteMySubuserData, DeleteMySubuserResponse, DeleteNodeData, DeleteNodeResponse, DeletePasskeyData, DeletePasskeyResponse, DeleteRoleData, DeleteRoleResponse, DeleteServerData, DeleteServerIconData, DeleteServerIconResponse, DeleteServerResponse, DeleteSshKeyData, DeleteSshKeyResponse, DeleteTagData, DeleteTagResponse, DeleteUserData, DeleteUserResponse, DisableTwoFactorData, DisableTwoFactorResponse, DisableUserTwoFactorData, DisableUserTwoFactorResponse, EnableTwoFactorData, EnableTwoFactorResponse, ExportEggData, ExportEggResponse, ForgotPasswordData, ForgotPasswordResponse, GetAccountData, GetAccountResponse, GetAlertSettingsData, GetAlertSettingsResponse, GetDatabaseHostData, GetDatabaseHostResponse, GetEggData, GetEggResponse, GetLocationData, GetLocationResponse, GetLogoData, GetMetaData, GetMetaResponse, GetMountData, GetMountResponse, GetMyServerAddonEnvironmentData, GetMyServerAddonEnvironmentResponse, GetMyServerBackupData, GetMyServerBackupDownloadData, GetMyServerBackupDownloadResponse, GetMyServerBackupResponse, GetMyServerConnectionData, GetMyServerConnectionResponse, GetMyServerData, GetMyServerFileContentsData, GetMyServerFileContentsResponse, GetMyServerFileDownloadData, GetMyServerFileDownloadResponse, GetMyServerFileUploadData, GetMyServerFileUploadResponse, GetMyServerModpackData, GetMyServerModpackResponse, GetMyServerPlayerListsData, GetMyServerPlayerListsResponse, GetMyServerPlayersData, GetMyServerPlayersResponse, GetMyServerResourcesData, GetMyServerResourcesResponse, GetMyServerResponse, GetMyServerScheduleData, GetMyServerScheduleResponse, GetMyServerStartupData, GetMyServerStartupResponse, GetMyServerStatsData, GetMyServerStatsResponse, GetMyServerWebsocketData, GetMyServerWebsocketResponse, GetMySubuserData, GetMySubuserResponse, GetNodeConfigurationData, GetNodeConfigurationResponse, GetNodeData, GetNodeResponse, GetNodeSystemInformationData, GetNodeSystemInformationResponse, GetOpenApiData, GetRoleData, GetRoleResponse, GetServerData, GetServerIconData, GetServerResponse, GetSettingsData, GetSettingsResponse, GetUserData, GetUserResponse, ImportCatalogEggData, ImportCatalogEggResponse, ImportEggData, ImportEggResponse, InstallMyServerAddonData, InstallMyServerAddonResponse, InstallMyServerModpackData, InstallMyServerModpackResponse, ListAccountActivityData, ListAccountActivityResponse, ListAllocationIpsData, ListAllocationIpsResponse, ListAllocationsData, ListAllocationsResponse, ListApiKeysData, ListApiKeysResponse, ListApplicationKeysData, ListApplicationKeysResponse, ListDatabaseHostsData, ListDatabaseHostsResponse, ListEggCatalogData, ListEggCatalogResponse, ListEggsData, ListEggsResponse, ListLocationsData, ListLocationsResponse, ListManagedEggsData, ListManagedEggsResponse, ListMountsData, ListMountsResponse, ListMyServerActivityData, ListMyServerActivityResponse, ListMyServerAddonVersionsData, ListMyServerAddonVersionsResponse, ListMyServerAllocationsData, ListMyServerAllocationsResponse, ListMyServerBackupsData, ListMyServerBackupsResponse, ListMyServerDatabasesData, ListMyServerDatabasesResponse, ListMyServerFilesData, ListMyServerFilesResponse, ListMyServerInstalledAddonsData, ListMyServerInstalledAddonsResponse, ListMyServerModpackVersionsData, ListMyServerModpackVersionsResponse, ListMyServerSchedulesData, ListMyServerSchedulesResponse, ListMyServersData, ListMyServersResponse, ListMySubusersData, ListMySubusersResponse, ListNodesData, ListNodesResponse, ListPasskeysData, ListPasskeysResponse, ListRolesData, ListRolesResponse, ListServersData, ListServersResponse, ListSshKeysData, ListSshKeysResponse, ListTagsData, ListTagsResponse, ListUsersData, ListUsersResponse, LockMyServerBackupData, LockMyServerBackupResponse, LoginCheckpointData, LoginCheckpointResponse, LoginData, LoginResponse, LogoutData, LogoutResponse, ManagePlayerOnMyServerData, ManagePlayerOnMyServerResponse, PasskeyLoginData, PasskeyLoginResponse, PullMyServerFileData, PullMyServerFileResponse, RefreshEggCatalogData, RefreshEggCatalogResponse, ReinstallMyServerData, ReinstallMyServerResponse, ReinstallServerData, ReinstallServerResponse, RemoveMyServerAddonData, RemoveMyServerAddonResponse, RemoveMyServerModpackData, RemoveMyServerModpackResponse, RenameMyServerData, RenameMyServerFilesData, RenameMyServerFilesResponse, RenameMyServerResponse, ReorderEggVariablesData, ReorderEggVariablesResponse, ResetNodeTokenData, ResetNodeTokenResponse, ResetPasswordData, ResetPasswordResponse, RestoreMyServerBackupData, RestoreMyServerBackupResponse, RevealMyServerPasswordData, RevealMyServerPasswordResponse, RotateMyServerDatabasePasswordData, RotateMyServerDatabasePasswordResponse, RotateMyServerPasswordData, RotateMyServerPasswordResponse, RunMyServerScheduleData, SearchMyServerAddonsData, SearchMyServerAddonsResponse, SearchMyServerFilesData, SearchMyServerFilesResponse, SearchMyServerModpacksData, SearchMyServerModpacksResponse, SendMyServerCommandData, SendMyServerCommandResponse, SendMyServerPowerData, SendMyServerPowerResponse, SendTestEmailData, SendTestEmailResponse, SetMountEggsData, SetMountEggsResponse, SetMountNodesData, SetMountNodesResponse, SetupTwoFactorData, SetupTwoFactorResponse, StartPasskeyLoginData, StartPasskeyLoginResponse, StartPasskeyRegistrationData, StartPasskeyRegistrationResponse, StartServerTransferData, StartServerTransferResponse, SuspendServerData, SuspendServerResponse, UnlockMyServerBackupData, UnlockMyServerBackupResponse, UnsuspendServerData, UnsuspendServerResponse, UpdateAlertSettingsData, UpdateAlertSettingsResponse, UpdateAllocationData, UpdateAllocationResponse, UpdateDatabaseHostData, UpdateDatabaseHostResponse, UpdateEggData, UpdateEggFromImportData, UpdateEggFromImportResponse, UpdateEggResponse, UpdateEggVariableData, UpdateEggVariableResponse, UpdateEmailData, UpdateEmailResponse, UpdateGeneralSettingsData, UpdateGeneralSettingsResponse, UpdateIntegrationSettingsData, UpdateIntegrationSettingsResponse, UpdateLocationData, UpdateLocationResponse, UpdateMailSettingsData, UpdateMailSettingsResponse, UpdateMountData, UpdateMountResponse, UpdateMyServerAllocationData, UpdateMyServerAllocationResponse, UpdateMyServerImageData, UpdateMyServerImageResponse, UpdateMyServerScheduleData, UpdateMyServerScheduleResponse, UpdateMyServerScheduleTaskData, UpdateMyServerScheduleTaskResponse, UpdateMyServerVariableData, UpdateMyServerVariableResponse, UpdateMySubuserData, UpdateMySubuserResponse, UpdateNodeData, UpdateNodeResponse, UpdatePasswordData, UpdatePasswordResponse, UpdateRoleData, UpdateRoleResponse, UpdateSecuritySettingsData, UpdateSecuritySettingsResponse, UpdateServerBuildData, UpdateServerBuildResponse, UpdateServerDetailsData, UpdateServerDetailsResponse, UpdateServerStartupData, UpdateServerStartupResponse, UpdateTagData, UpdateTagResponse, UpdateUserData, UpdateUserResponse, UploadLogoData, UploadLogoResponse, UploadServerIconData, UploadServerIconResponse, WriteMyServerFileData, WriteMyServerFileResponse } from '../types.gen';
+import { cancelServerTransfer, checkMyServerUpdates, chmodMyServerFiles, compressMyServerFiles, copyMyServerFile, createAllocations, createApiKey, createApplicationKey, createDatabaseHost, createEgg, createEggVariable, createLocation, createMount, createMyServerAllocation, createMyServerBackup, createMyServerDatabase, createMyServerFolder, createMyServerSchedule, createMyServerScheduleTask, createMyServerWorld, createMySubuser, createNode, createNodeDeployKey, createPasskey, createRole, createServer, createSshKey, createTag, createUser, decompressMyServerFile, deleteAllocation, deleteAllocations, deleteApiKey, deleteApplicationKey, deleteDatabaseHost, deleteEgg, deleteEggVariable, deleteLocation, deleteLogo, deleteMount, deleteMyServerAllocation, deleteMyServerBackup, deleteMyServerDatabase, deleteMyServerFiles, deleteMyServerSchedule, deleteMyServerScheduleTask, deleteMyServerWorld, deleteMySubuser, deleteNode, deletePasskey, deleteRole, deleteServer, deleteServerIcon, deleteSshKey, deleteTag, deleteUser, disableTwoFactor, disableUserTwoFactor, enableTwoFactor, exportEgg, exportMyServerWorld, forgotPassword, getAccount, getAlertSettings, getDatabaseHost, getEgg, getLocation, getLogo, getMeta, getMount, getMyServer, getMyServerAddonEnvironment, getMyServerBackup, getMyServerBackupDownload, getMyServerConnection, getMyServerFileContents, getMyServerFileDownload, getMyServerFileUpload, getMyServerModpack, getMyServerPlayerLists, getMyServerPlayers, getMyServerResources, getMyServerSchedule, getMyServerStartup, getMyServerStats, getMyServerWebsocket, getMySubuser, getNode, getNodeConfiguration, getNodeSystemInformation, getOpenApi, getRole, getServer, getServerIcon, getSettings, getUser, importCatalogEgg, importEgg, importMyServerWorld, installMyServerAddon, installMyServerModpack, listAccountActivity, listAllocationIps, listAllocations, listApiKeys, listApplicationKeys, listDatabaseHosts, listEggCatalog, listEggs, listLocations, listManagedEggs, listMounts, listMyServerActivity, listMyServerAddonVersions, listMyServerAllocations, listMyServerBackups, listMyServerDatabases, listMyServerFiles, listMyServerInstalledAddons, listMyServerModpackVersions, listMyServers, listMyServerSchedules, listMyServerWorlds, listMySubusers, listMyUpdates, listNodes, listPasskeys, listRoles, listServers, listSshKeys, listTags, listUsers, lockMyServerBackup, login, loginCheckpoint, logout, managePlayerOnMyServer, type Options, passkeyLogin, pullMyServerFile, refreshEggCatalog, reinstallMyServer, reinstallServer, removeMyServerAddon, removeMyServerModpack, renameMyServer, renameMyServerFiles, reorderEggVariables, resetMyServerWorld, resetNodeToken, resetPassword, restoreMyServerBackup, revealMyServerPassword, rotateMyServerDatabasePassword, rotateMyServerPassword, runMyServerSchedule, searchMyServerAddons, searchMyServerFiles, searchMyServerModpacks, sendMyServerCommand, sendMyServerPower, sendTestEmail, setMountEggs, setMountNodes, setupTwoFactor, startPasskeyLogin, startPasskeyRegistration, startServerTransfer, suspendServer, switchMyServerWorld, unlockMyServerBackup, unsuspendServer, updateAlertSettings, updateAllocation, updateDatabaseHost, updateEgg, updateEggFromImport, updateEggVariable, updateEmail, updateGeneralSettings, updateIntegrationSettings, updateLocation, updateMailSettings, updateMount, updateMyServerAllocation, updateMyServerImage, updateMyServerSchedule, updateMyServerScheduleTask, updateMyServerVariable, updateMySubuser, updateNode, updatePassword, updateRole, updateSecuritySettings, updateServerBuild, updateServerDetails, updateServerStartup, updateTag, updateUser, uploadLogo, uploadServerIcon, writeMyServerFile } from '../sdk.gen';
+import type { CancelServerTransferData, CancelServerTransferResponse, CheckMyServerUpdatesData, CheckMyServerUpdatesResponse, ChmodMyServerFilesData, ChmodMyServerFilesResponse, CompressMyServerFilesData, CompressMyServerFilesResponse, CopyMyServerFileData, CopyMyServerFileResponse, CreateAllocationsData, CreateAllocationsResponse, CreateApiKeyData, CreateApiKeyResponse, CreateApplicationKeyData, CreateApplicationKeyResponse, CreateDatabaseHostData, CreateDatabaseHostResponse, CreateEggData, CreateEggResponse, CreateEggVariableData, CreateEggVariableResponse, CreateLocationData, CreateLocationResponse, CreateMountData, CreateMountResponse, CreateMyServerAllocationData, CreateMyServerAllocationResponse, CreateMyServerBackupData, CreateMyServerBackupResponse, CreateMyServerDatabaseData, CreateMyServerDatabaseResponse, CreateMyServerFolderData, CreateMyServerFolderResponse, CreateMyServerScheduleData, CreateMyServerScheduleResponse, CreateMyServerScheduleTaskData, CreateMyServerScheduleTaskResponse, CreateMyServerWorldData, CreateMyServerWorldResponse, CreateMySubuserData, CreateMySubuserResponse, CreateNodeData, CreateNodeDeployKeyData, CreateNodeDeployKeyResponse, CreateNodeResponse, CreatePasskeyData, CreatePasskeyResponse, CreateRoleData, CreateRoleResponse, CreateServerData, CreateServerResponse, CreateSshKeyData, CreateSshKeyResponse, CreateTagData, CreateTagResponse, CreateUserData, CreateUserResponse, DecompressMyServerFileData, DecompressMyServerFileResponse, DeleteAllocationData, DeleteAllocationResponse, DeleteAllocationsData, DeleteAllocationsResponse, DeleteApiKeyData, DeleteApiKeyResponse, DeleteApplicationKeyData, DeleteApplicationKeyResponse, DeleteDatabaseHostData, DeleteDatabaseHostResponse, DeleteEggData, DeleteEggResponse, DeleteEggVariableData, DeleteEggVariableResponse, DeleteLocationData, DeleteLocationResponse, DeleteLogoData, DeleteLogoResponse, DeleteMountData, DeleteMountResponse, DeleteMyServerAllocationData, DeleteMyServerAllocationResponse, DeleteMyServerBackupData, DeleteMyServerBackupResponse, DeleteMyServerDatabaseData, DeleteMyServerDatabaseResponse, DeleteMyServerFilesData, DeleteMyServerFilesResponse, DeleteMyServerScheduleData, DeleteMyServerScheduleResponse, DeleteMyServerScheduleTaskData, DeleteMyServerScheduleTaskResponse, DeleteMyServerWorldData, DeleteMyServerWorldResponse, DeleteMySubuserData, DeleteMySubuserResponse, DeleteNodeData, DeleteNodeResponse, DeletePasskeyData, DeletePasskeyResponse, DeleteRoleData, DeleteRoleResponse, DeleteServerData, DeleteServerIconData, DeleteServerIconResponse, DeleteServerResponse, DeleteSshKeyData, DeleteSshKeyResponse, DeleteTagData, DeleteTagResponse, DeleteUserData, DeleteUserResponse, DisableTwoFactorData, DisableTwoFactorResponse, DisableUserTwoFactorData, DisableUserTwoFactorResponse, EnableTwoFactorData, EnableTwoFactorResponse, ExportEggData, ExportEggResponse, ExportMyServerWorldData, ExportMyServerWorldResponse, ForgotPasswordData, ForgotPasswordResponse, GetAccountData, GetAccountResponse, GetAlertSettingsData, GetAlertSettingsResponse, GetDatabaseHostData, GetDatabaseHostResponse, GetEggData, GetEggResponse, GetLocationData, GetLocationResponse, GetLogoData, GetMetaData, GetMetaResponse, GetMountData, GetMountResponse, GetMyServerAddonEnvironmentData, GetMyServerAddonEnvironmentResponse, GetMyServerBackupData, GetMyServerBackupDownloadData, GetMyServerBackupDownloadResponse, GetMyServerBackupResponse, GetMyServerConnectionData, GetMyServerConnectionResponse, GetMyServerData, GetMyServerFileContentsData, GetMyServerFileContentsResponse, GetMyServerFileDownloadData, GetMyServerFileDownloadResponse, GetMyServerFileUploadData, GetMyServerFileUploadResponse, GetMyServerModpackData, GetMyServerModpackResponse, GetMyServerPlayerListsData, GetMyServerPlayerListsResponse, GetMyServerPlayersData, GetMyServerPlayersResponse, GetMyServerResourcesData, GetMyServerResourcesResponse, GetMyServerResponse, GetMyServerScheduleData, GetMyServerScheduleResponse, GetMyServerStartupData, GetMyServerStartupResponse, GetMyServerStatsData, GetMyServerStatsResponse, GetMyServerWebsocketData, GetMyServerWebsocketResponse, GetMySubuserData, GetMySubuserResponse, GetNodeConfigurationData, GetNodeConfigurationResponse, GetNodeData, GetNodeResponse, GetNodeSystemInformationData, GetNodeSystemInformationResponse, GetOpenApiData, GetRoleData, GetRoleResponse, GetServerData, GetServerIconData, GetServerResponse, GetSettingsData, GetSettingsResponse, GetUserData, GetUserResponse, ImportCatalogEggData, ImportCatalogEggResponse, ImportEggData, ImportEggResponse, ImportMyServerWorldData, ImportMyServerWorldResponse, InstallMyServerAddonData, InstallMyServerAddonResponse, InstallMyServerModpackData, InstallMyServerModpackResponse, ListAccountActivityData, ListAccountActivityResponse, ListAllocationIpsData, ListAllocationIpsResponse, ListAllocationsData, ListAllocationsResponse, ListApiKeysData, ListApiKeysResponse, ListApplicationKeysData, ListApplicationKeysResponse, ListDatabaseHostsData, ListDatabaseHostsResponse, ListEggCatalogData, ListEggCatalogResponse, ListEggsData, ListEggsResponse, ListLocationsData, ListLocationsResponse, ListManagedEggsData, ListManagedEggsResponse, ListMountsData, ListMountsResponse, ListMyServerActivityData, ListMyServerActivityResponse, ListMyServerAddonVersionsData, ListMyServerAddonVersionsResponse, ListMyServerAllocationsData, ListMyServerAllocationsResponse, ListMyServerBackupsData, ListMyServerBackupsResponse, ListMyServerDatabasesData, ListMyServerDatabasesResponse, ListMyServerFilesData, ListMyServerFilesResponse, ListMyServerInstalledAddonsData, ListMyServerInstalledAddonsResponse, ListMyServerModpackVersionsData, ListMyServerModpackVersionsResponse, ListMyServerSchedulesData, ListMyServerSchedulesResponse, ListMyServersData, ListMyServersResponse, ListMyServerWorldsData, ListMyServerWorldsResponse, ListMySubusersData, ListMySubusersResponse, ListMyUpdatesData, ListMyUpdatesResponse, ListNodesData, ListNodesResponse, ListPasskeysData, ListPasskeysResponse, ListRolesData, ListRolesResponse, ListServersData, ListServersResponse, ListSshKeysData, ListSshKeysResponse, ListTagsData, ListTagsResponse, ListUsersData, ListUsersResponse, LockMyServerBackupData, LockMyServerBackupResponse, LoginCheckpointData, LoginCheckpointResponse, LoginData, LoginResponse, LogoutData, LogoutResponse, ManagePlayerOnMyServerData, ManagePlayerOnMyServerResponse, PasskeyLoginData, PasskeyLoginResponse, PullMyServerFileData, PullMyServerFileResponse, RefreshEggCatalogData, RefreshEggCatalogResponse, ReinstallMyServerData, ReinstallMyServerResponse, ReinstallServerData, ReinstallServerResponse, RemoveMyServerAddonData, RemoveMyServerAddonResponse, RemoveMyServerModpackData, RemoveMyServerModpackResponse, RenameMyServerData, RenameMyServerFilesData, RenameMyServerFilesResponse, RenameMyServerResponse, ReorderEggVariablesData, ReorderEggVariablesResponse, ResetMyServerWorldData, ResetMyServerWorldResponse, ResetNodeTokenData, ResetNodeTokenResponse, ResetPasswordData, ResetPasswordResponse, RestoreMyServerBackupData, RestoreMyServerBackupResponse, RevealMyServerPasswordData, RevealMyServerPasswordResponse, RotateMyServerDatabasePasswordData, RotateMyServerDatabasePasswordResponse, RotateMyServerPasswordData, RotateMyServerPasswordResponse, RunMyServerScheduleData, SearchMyServerAddonsData, SearchMyServerAddonsResponse, SearchMyServerFilesData, SearchMyServerFilesResponse, SearchMyServerModpacksData, SearchMyServerModpacksResponse, SendMyServerCommandData, SendMyServerCommandResponse, SendMyServerPowerData, SendMyServerPowerResponse, SendTestEmailData, SendTestEmailResponse, SetMountEggsData, SetMountEggsResponse, SetMountNodesData, SetMountNodesResponse, SetupTwoFactorData, SetupTwoFactorResponse, StartPasskeyLoginData, StartPasskeyLoginResponse, StartPasskeyRegistrationData, StartPasskeyRegistrationResponse, StartServerTransferData, StartServerTransferResponse, SuspendServerData, SuspendServerResponse, SwitchMyServerWorldData, SwitchMyServerWorldResponse, UnlockMyServerBackupData, UnlockMyServerBackupResponse, UnsuspendServerData, UnsuspendServerResponse, UpdateAlertSettingsData, UpdateAlertSettingsResponse, UpdateAllocationData, UpdateAllocationResponse, UpdateDatabaseHostData, UpdateDatabaseHostResponse, UpdateEggData, UpdateEggFromImportData, UpdateEggFromImportResponse, UpdateEggResponse, UpdateEggVariableData, UpdateEggVariableResponse, UpdateEmailData, UpdateEmailResponse, UpdateGeneralSettingsData, UpdateGeneralSettingsResponse, UpdateIntegrationSettingsData, UpdateIntegrationSettingsResponse, UpdateLocationData, UpdateLocationResponse, UpdateMailSettingsData, UpdateMailSettingsResponse, UpdateMountData, UpdateMountResponse, UpdateMyServerAllocationData, UpdateMyServerAllocationResponse, UpdateMyServerImageData, UpdateMyServerImageResponse, UpdateMyServerScheduleData, UpdateMyServerScheduleResponse, UpdateMyServerScheduleTaskData, UpdateMyServerScheduleTaskResponse, UpdateMyServerVariableData, UpdateMyServerVariableResponse, UpdateMySubuserData, UpdateMySubuserResponse, UpdateNodeData, UpdateNodeResponse, UpdatePasswordData, UpdatePasswordResponse, UpdateRoleData, UpdateRoleResponse, UpdateSecuritySettingsData, UpdateSecuritySettingsResponse, UpdateServerBuildData, UpdateServerBuildResponse, UpdateServerDetailsData, UpdateServerDetailsResponse, UpdateServerStartupData, UpdateServerStartupResponse, UpdateTagData, UpdateTagResponse, UpdateUserData, UpdateUserResponse, UploadLogoData, UploadLogoResponse, UploadServerIconData, UploadServerIconResponse, WriteMyServerFileData, WriteMyServerFileResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -3557,6 +3557,23 @@ export const getMyServerStatsOptions = (options: Options<GetMyServerStatsData>) 
     queryKey: getMyServerStatsQueryKey(options)
 });
 
+/**
+ * Ask the sites for newer versions of what the panel put on this server. Every server is also checked once a day.
+ */
+export const checkMyServerUpdatesMutation = (options?: Partial<Options<CheckMyServerUpdatesData>>): UseMutationOptions<CheckMyServerUpdatesResponse, DefaultError, Options<CheckMyServerUpdatesData>> => {
+    const mutationOptions: UseMutationOptions<CheckMyServerUpdatesResponse, DefaultError, Options<CheckMyServerUpdatesData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await checkMyServerUpdates({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
 export const listMySubusersQueryKey = (options: Options<ListMySubusersData>) => createQueryKey('listMySubusers', options);
 
 /**
@@ -3657,4 +3674,145 @@ export const getMyServerWebsocketOptions = (options: Options<GetMyServerWebsocke
         return data;
     },
     queryKey: getMyServerWebsocketQueryKey(options)
+});
+
+export const listMyServerWorldsQueryKey = (options: Options<ListMyServerWorldsData>) => createQueryKey('listMyServerWorlds', options);
+
+/**
+ * The server's worlds, and the archives that may have one.
+ */
+export const listMyServerWorldsOptions = (options: Options<ListMyServerWorldsData>) => queryOptions<ListMyServerWorldsResponse, DefaultError, ListMyServerWorldsResponse, ReturnType<typeof listMyServerWorldsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listMyServerWorlds({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listMyServerWorldsQueryKey(options)
+});
+
+/**
+ * Have the server make a new world the next time it starts, and run that. The one it runs now stays.
+ */
+export const createMyServerWorldMutation = (options?: Partial<Options<CreateMyServerWorldData>>): UseMutationOptions<CreateMyServerWorldResponse, DefaultError, Options<CreateMyServerWorldData>> => {
+    const mutationOptions: UseMutationOptions<CreateMyServerWorldResponse, DefaultError, Options<CreateMyServerWorldData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createMyServerWorld({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Run another of the server's worlds from its next start.
+ */
+export const switchMyServerWorldMutation = (options?: Partial<Options<SwitchMyServerWorldData>>): UseMutationOptions<SwitchMyServerWorldResponse, DefaultError, Options<SwitchMyServerWorldData>> => {
+    const mutationOptions: UseMutationOptions<SwitchMyServerWorldResponse, DefaultError, Options<SwitchMyServerWorldData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await switchMyServerWorld({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete a world the server doesn't run, with its Nether and End.
+ */
+export const deleteMyServerWorldMutation = (options?: Partial<Options<DeleteMyServerWorldData>>): UseMutationOptions<DeleteMyServerWorldResponse, DefaultError, Options<DeleteMyServerWorldData>> => {
+    const mutationOptions: UseMutationOptions<DeleteMyServerWorldResponse, DefaultError, Options<DeleteMyServerWorldData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteMyServerWorld({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Pack a world, with its Nether and End, into an archive in the server's root, to download from there. Runs in the
+ * background; the list of worlds says how it's going.
+ */
+export const exportMyServerWorldMutation = (options?: Partial<Options<ExportMyServerWorldData>>): UseMutationOptions<ExportMyServerWorldResponse, DefaultError, Options<ExportMyServerWorldData>> => {
+    const mutationOptions: UseMutationOptions<ExportMyServerWorldResponse, DefaultError, Options<ExportMyServerWorldData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await exportMyServerWorld({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Unpack a world from an archive, next to the ones the server has. Works for a world on its own, one in a folder, and
+ * one with its Nether and End next to it. Runs in the background; the list of worlds says how it's going.
+ */
+export const importMyServerWorldMutation = (options?: Partial<Options<ImportMyServerWorldData>>): UseMutationOptions<ImportMyServerWorldResponse, DefaultError, Options<ImportMyServerWorldData>> => {
+    const mutationOptions: UseMutationOptions<ImportMyServerWorldResponse, DefaultError, Options<ImportMyServerWorldData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await importMyServerWorld({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete the world the server runs, players' inventories included, so it makes a new one the next time it starts.
+ */
+export const resetMyServerWorldMutation = (options?: Partial<Options<ResetMyServerWorldData>>): UseMutationOptions<ResetMyServerWorldResponse, DefaultError, Options<ResetMyServerWorldData>> => {
+    const mutationOptions: UseMutationOptions<ResetMyServerWorldResponse, DefaultError, Options<ResetMyServerWorldData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await resetMyServerWorld({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listMyUpdatesQueryKey = (options?: Options<ListMyUpdatesData>) => createQueryKey('listMyUpdates', options);
+
+/**
+ * The user's servers with plugins, mods or a modpack the panel installed, and the newer versions the last check
+ * found. Files put there by hand aren't tracked.
+ */
+export const listMyUpdatesOptions = (options?: Options<ListMyUpdatesData>) => queryOptions<ListMyUpdatesResponse, DefaultError, ListMyUpdatesResponse, ReturnType<typeof listMyUpdatesQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listMyUpdates({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listMyUpdatesQueryKey(options)
 });

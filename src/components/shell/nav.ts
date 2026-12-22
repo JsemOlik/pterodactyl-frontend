@@ -2,6 +2,7 @@ import type { LinkOptions } from "@tanstack/react-router";
 import type { TFunction } from "i18next";
 import {
 	Boxes,
+	CircleArrowUp,
 	Database,
 	Egg,
 	FolderSymlink,
@@ -55,6 +56,12 @@ export const navSections: NavSection[] = [
 				label: (t) => t("nav.allServers"),
 				icon: LayoutGrid,
 				exact: true,
+			},
+			{
+				id: "servers.updates",
+				to: "/updates",
+				label: (t) => t("nav.updates"),
+				icon: CircleArrowUp,
 			},
 		],
 	},

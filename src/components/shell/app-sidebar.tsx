@@ -1,9 +1,13 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { listMyUpdatesOptions } from "#/api/generated/@tanstack/react-query.gen";
 import { usePanelName } from "#/api/use-panel-name";
+import { Badge } from "#/components/ui/badge";
 import { Sheet, SheetContent, SheetTitle } from "#/components/ui/sheet";
 import { Tooltip } from "#/components/ui/tooltip";
+import { countUpdates } from "#/lib/updates";
 import { cn } from "#/lib/utils";
 import { LogoMark } from "./logo";
 import { useNavSections } from "./nav";
@@ -25,6 +29,21 @@ function Brand({ collapsed }: { collapsed: boolean }) {
 			</span>
 		</Link>
 	);
+}
+
+/** How many updates the last check found. */
+function UpdateCount() {
+	const { data } = useQuery({
+		...listMyUpdatesOptions(),
+		staleTime: 5 * 60_000,
+		retry: false,
+	});
+	const count = countUpdates(data ?? []);
+	return count > 0 ? (
+		<Badge variant="accent" className="ml-auto tabular-nums">
+			{count}
+		</Badge>
+	) : null;
 }
 
 export function SidebarNav({
@@ -70,7 +89,12 @@ export function SidebarNav({
 										className="size-4 shrink-0 text-fg-subtle group-hover/nav:text-fg-muted group-data-[status=active]/nav:text-fg"
 										aria-hidden
 									/>
-									{collapsed ? null : <span className="truncate">{label}</span>}
+									{collapsed ? null : (
+										<>
+											<span className="truncate">{label}</span>
+											{item.id === "servers.updates" ? <UpdateCount /> : null}
+										</>
+									)}
 								</Link>
 							);
 							return (

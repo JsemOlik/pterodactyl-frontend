@@ -35,7 +35,7 @@ export const account = {
 	},
 	alerts: {
 		title: "Email alerts",
-		description: "Emails to {{email}} when something goes wrong.",
+		description: "Emails to {{email}} about your servers.",
 		server_stopped: {
 			label: "A server crashed",
 			hint: "One of your servers stopped or restarted without anyone using the panel to do it.",
@@ -51,6 +51,10 @@ export const account = {
 		node_offline: {
 			label: "A node is offline",
 			hint: "The panel can't reach a node for a few minutes, and when it's back.",
+		},
+		updates_available: {
+			label: "There are updates",
+			hint: "New versions of plugins, mods or modpacks on your servers, at most once a day.",
 		},
 	},
 	security: {

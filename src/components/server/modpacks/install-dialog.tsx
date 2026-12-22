@@ -13,7 +13,6 @@ import type {
 	MyServer,
 } from "#/api/generated/types.gen";
 import { AddonIcon } from "#/components/server/addons/addon-icon";
-import { useStoreMyServer } from "#/components/server/use-server";
 import { Badge } from "#/components/ui/badge";
 import { Button, buttonVariants } from "#/components/ui/button";
 import { Checkbox } from "#/components/ui/checkbox";
@@ -52,17 +51,25 @@ export function InstallModpackDialog({
 	server,
 	modpack,
 	current,
+	version: initial,
+	onInstalled,
 	onClose,
 }: {
 	server: MyServer;
 	modpack: InstallableModpack;
-	current: InstalledModpack | null | undefined;
+	current:
+		| Pick<InstalledModpack, "provider" | "project_id" | "version_name">
+		| null
+		| undefined;
+	/** Picked to begin with, in place of the newest release. */
+	version?: string;
+	/** The install has started, and this is the server now. */
+	onInstalled: (server: MyServer) => void;
 	onClose: () => void;
 }) {
 	const { t } = useTranslation();
 	const queryClient = useQueryClient();
-	const store = useStoreMyServer();
-	const [picked, setPicked] = useState<string>();
+	const [picked, setPicked] = useState(initial);
 	const [deleteFiles, setDeleteFiles] = useState(false);
 	const path = { server: server.uuid };
 	const { data: versions, error } = useQuery({
@@ -83,8 +90,7 @@ export function InstallModpackDialog({
 			});
 			toast.success(t("server.modpacks.started", { name: modpack.name }));
 			onClose();
-			// Shows the installing page in place of the tab.
-			store(saved);
+			onInstalled(saved);
 		},
 	});
 
