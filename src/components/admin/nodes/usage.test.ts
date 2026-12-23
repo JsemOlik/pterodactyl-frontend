@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { NodeServer } from "#/api/generated/types.gen";
-import { byUsage, shareOf } from "./usage";
+import { byUsage, usedPercent } from "./usage";
 
 const server = (name: string, cpu: number, memory: number): NodeServer => ({
 	id: 1,
@@ -29,9 +29,31 @@ describe("byUsage", () => {
 	});
 });
 
-describe("shareOf", () => {
-	it("is the server's part of everything the servers use", () => {
-		expect(shareOf(servers, servers[2], "cpu")).toBe(75);
-		expect(shareOf(servers, servers[0], "disk")).toBe(0);
+describe("usedPercent", () => {
+	const MIB = 1024 * 1024;
+	const node = { memory: 8192, disk: 20_480, cpus: 4 };
+
+	it("compares with the server's limit, not with the other servers", () => {
+		const limited = {
+			...server("A", 3, 1536 * MIB),
+			cpu_limit: 300,
+			memory_limit: 6144,
+		};
+		expect(usedPercent(limited, "cpu", node)).toBe(1);
+		expect(usedPercent(limited, "memory", node)).toBe(25);
+	});
+
+	it("compares with the whole node when the server has no limit", () => {
+		const unlimited = server("A", 100, 2048 * MIB);
+		expect(usedPercent(unlimited, "cpu", node)).toBe(25);
+		expect(usedPercent(unlimited, "memory", node)).toBe(25);
+		expect(
+			usedPercent(unlimited, "cpu", { ...node, cpus: undefined }),
+		).toBeNull();
+	});
+
+	it("stops at full", () => {
+		const over = { ...server("A", 120, 0), cpu_limit: 100 };
+		expect(usedPercent(over, "cpu", node)).toBe(100);
 	});
 });

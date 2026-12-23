@@ -20,7 +20,7 @@ import {
 import { formatBytes } from "#/lib/units";
 import { cn } from "#/lib/utils";
 import type { PowerState } from "#/lib/wings-socket";
-import { byUsage, shareOf, USAGE_COLUMNS, type UsageColumn } from "./usage";
+import { byUsage, USAGE_COLUMNS, type UsageColumn, usedPercent } from "./usage";
 
 const MIB = 1024 * 1024;
 
@@ -43,8 +43,14 @@ const amounts: Record<
 	}),
 };
 
-/** The node's servers and what each uses right now, the biggest user first. */
-export function NodeServers({ node }: { node: NodeResource }) {
+/** The node's servers and what each uses right now, the biggest user first. `cpus` is as for the graphs. */
+export function NodeServers({
+	node,
+	cpus,
+}: {
+	node: NodeResource;
+	cpus: number | undefined;
+}) {
 	const { t } = useTranslation();
 	const [column, setColumn] = useState<UsageColumn>("memory");
 	const canOpen = useAdminAccess().can("servers", "read");
@@ -134,7 +140,11 @@ export function NodeServers({ node }: { node: NodeResource }) {
 									<UsageCell
 										key={key}
 										amount={amounts[key](server)}
-										share={shareOf(servers, server, key)}
+										percent={usedPercent(server, key, {
+											memory: node.memory,
+											disk: node.disk,
+											cpus,
+										})}
 									/>
 								))}
 							</TableRow>
@@ -148,10 +158,10 @@ export function NodeServers({ node }: { node: NodeResource }) {
 
 function UsageCell({
 	amount,
-	share,
+	percent,
 }: {
 	amount: { used: string; limit: string | null };
-	share: number;
+	percent: number | null;
 }) {
 	return (
 		<TableCell className="min-w-36">
@@ -162,15 +172,17 @@ function UsageCell({
 					/ {amount.limit}
 				</span>
 			) : null}
-			<span
-				aria-hidden
-				className="mt-1 block h-1 w-full max-w-40 overflow-hidden rounded-full bg-active"
-			>
+			{percent === null ? null : (
 				<span
-					className="block h-full rounded-full bg-(--series-1)"
-					style={{ width: `${share}%` }}
-				/>
-			</span>
+					aria-hidden
+					className="mt-1 block h-1 w-full max-w-40 overflow-hidden rounded-full bg-active"
+				>
+					<span
+						className="block h-full rounded-full bg-(--series-1)"
+						style={{ width: `${percent}%` }}
+					/>
+				</span>
+			)}
 		</TableCell>
 	);
 }
