@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import type { StatsRange } from "#/lib/resource-history";
 import { cn } from "#/lib/utils";
 
-type Range = "live" | StatsRange;
+type Range = "live" | StatsRange | "year";
 
 /** Picks how far back the graphs go. */
 export function RangePicker<T extends Range>({

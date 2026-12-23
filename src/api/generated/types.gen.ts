@@ -324,7 +324,7 @@ export type BrandingResource = {
     logo_url?: string | null;
 };
 
-export type Capability = 'console' | 'files' | 'sftp' | 'players' | 'startup' | 'databases' | 'users' | 'backups' | 'schedules' | 'network' | 'activity' | 'settings' | 'connection_info' | 'addons' | 'worlds' | 'crashes';
+export type Capability = 'console' | 'files' | 'sftp' | 'players' | 'startup' | 'databases' | 'users' | 'backups' | 'schedules' | 'network' | 'activity' | 'settings' | 'connection_info' | 'addons' | 'worlds' | 'crashes' | 'performance';
 
 export type Catalog = {
     data: Array<CatalogEgg>;
@@ -936,6 +936,34 @@ export type IntegrationsResource = {
 export type KeyOwner = {
     id: number;
     username: string;
+};
+
+/**
+ * Something that's likely to slow the server down.
+ */
+export type LagCause = {
+    /**
+     * What to do about it.
+     */
+    advice: string;
+    kind: LagKind;
+    summary: string;
+};
+
+export type LagKind = 'cpu_limit' | 'node_busy' | 'memory' | 'distance' | 'world' | 'in_game';
+
+/**
+ * A moment the game stopped to catch up, as it wrote in its log.
+ */
+export type LagSpike = {
+    /**
+     * How far behind it was.
+     */
+    behind_ms: number;
+    /**
+     * The time in the log, like `18:30:05`, by the server's own clock.
+     */
+    time: string;
 };
 
 export type Limits = {
@@ -1838,6 +1866,22 @@ export type Password = {
     password: string;
 };
 
+export type PerformanceCheck = {
+    /**
+     * What's likely to slow it down, when it's lagging.
+     */
+    causes: Array<LagCause>;
+    /**
+     * Whether the game falls behind, or is about to.
+     */
+    lagging: boolean;
+    reading: Reading;
+};
+
+export type PerformanceInput = {
+    record_tps: boolean;
+};
+
 export type Permission = 'websocket.connect' | 'control.console' | 'control.start' | 'control.stop' | 'control.restart' | 'user.create' | 'user.read' | 'user.update' | 'user.delete' | 'file.create' | 'file.read' | 'file.read-content' | 'file.update' | 'file.delete' | 'file.archive' | 'file.sftp' | 'backup.create' | 'backup.read' | 'backup.delete' | 'backup.download' | 'backup.restore' | 'allocation.read' | 'allocation.create' | 'allocation.update' | 'allocation.delete' | 'startup.read' | 'startup.update' | 'startup.docker-image' | 'database.create' | 'database.read' | 'database.update' | 'database.delete' | 'database.view_password' | 'schedule.create' | 'schedule.read' | 'schedule.update' | 'schedule.delete' | 'settings.rename' | 'settings.reinstall' | 'activity.read';
 
 /**
@@ -1883,6 +1927,16 @@ export type PlayerCount = {
     online: number;
 };
 
+export type PlayerHistory = {
+    from: string;
+    players: Array<PlayerRecord>;
+    to: string;
+    /**
+     * How many people played in the range. `players` has the 200 who did last.
+     */
+    total: number;
+};
+
 export type PlayerLists = {
     banned: Array<BannedPlayer>;
     /**
@@ -1896,6 +1950,36 @@ export type PlayerLists = {
      * Whether only players on the whitelist may join.
      */
     whitelist_enabled: boolean;
+};
+
+export type PlayerRecord = {
+    /**
+     * The first time the panel saw them, in the range or before it.
+     */
+    first_seen: string;
+    last_seen: string;
+    name: string;
+    online: boolean;
+    /**
+     * How long they played in the range.
+     */
+    seconds: number;
+    /**
+     * Newest first. With very many visits in the range, the oldest are left out.
+     */
+    visits: Array<PlayerVisit>;
+    /**
+     * How often they came in the range.
+     */
+    visits_count: number;
+};
+
+/**
+ * From when to when someone played, to the minute.
+ */
+export type PlayerVisit = {
+    from: string;
+    to: string;
 };
 
 export type PowerInput = {
@@ -1926,6 +2010,25 @@ export type PullFile = {
      */
     url: string;
     use_header?: boolean;
+};
+
+export type Reading = {
+    /**
+     * How many milliseconds the game works on each tick. Over 50, it falls behind. Paper and Spigot don't say.
+     */
+    tick_ms?: number | null;
+    /**
+     * Over the last minute on Paper and Spigot, and the last few seconds on others.
+     */
+    tps: number;
+    /**
+     * Over the last five minutes, which only Paper and Spigot know.
+     */
+    tps_5m?: number | null;
+    /**
+     * How long each world takes, on Forge and NeoForge.
+     */
+    worlds: Array<WorldTime>;
 };
 
 export type RecoveryCodes = {
@@ -2196,6 +2299,17 @@ export type ServerOwner = {
     username: string;
 };
 
+export type ServerPerformance = {
+    /**
+     * Whether the panel measures the TPS every five minutes while someone plays.
+     */
+    record_tps: boolean;
+    /**
+     * When the game fell behind since it last started, newest first. At most 50.
+     */
+    spikes: Array<LagSpike>;
+};
+
 /**
  * A server with everything an admin can change.
  */
@@ -2461,6 +2575,10 @@ export type StatsPoint = {
      * Average bytes per second received.
      */
     rx: number;
+    /**
+     * The lowest TPS measured, 20 when the game keeps up. Empty when nothing was.
+     */
+    tps?: number | null;
     /**
      * Average bytes per second sent.
      */
@@ -3102,6 +3220,11 @@ export type WorldTask = {
 export type WorldTaskKind = 'import' | 'export';
 
 export type WorldTaskState = 'running' | 'done' | 'failed';
+
+export type WorldTime = {
+    name: string;
+    tick_ms: number;
+};
 
 export type Worlds = {
     /**
@@ -7093,6 +7216,100 @@ export type ListMyServerModpackVersionsResponses = {
 
 export type ListMyServerModpackVersionsResponse = ListMyServerModpackVersionsResponses[keyof ListMyServerModpackVersionsResponses];
 
+export type GetMyServerPerformanceData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/performance';
+};
+
+export type GetMyServerPerformanceErrors = {
+    403: unknown;
+    /**
+     * No such server, or it doesn't run Minecraft: Java Edition
+     */
+    404: unknown;
+    409: unknown;
+    502: unknown;
+};
+
+export type GetMyServerPerformanceResponses = {
+    200: ServerPerformance;
+};
+
+export type GetMyServerPerformanceResponse = GetMyServerPerformanceResponses[keyof GetMyServerPerformanceResponses];
+
+export type UpdateMyServerPerformanceData = {
+    body: PerformanceInput;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/performance';
+};
+
+export type UpdateMyServerPerformanceErrors = {
+    403: unknown;
+    /**
+     * No such server, or it doesn't run Minecraft: Java Edition
+     */
+    404: unknown;
+    409: unknown;
+    422: unknown;
+};
+
+export type UpdateMyServerPerformanceResponses = {
+    204: void;
+};
+
+export type UpdateMyServerPerformanceResponse = UpdateMyServerPerformanceResponses[keyof UpdateMyServerPerformanceResponses];
+
+export type CheckMyServerPerformanceData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/performance/checks';
+};
+
+export type CheckMyServerPerformanceErrors = {
+    403: unknown;
+    /**
+     * No such server, or it doesn't run Minecraft: Java Edition
+     */
+    404: unknown;
+    /**
+     * The server isn't running, or can't be used right now
+     */
+    409: unknown;
+    /**
+     * This version of the game can't be measured
+     */
+    422: unknown;
+    /**
+     * The game didn't answer, or Wings couldn't be reached
+     */
+    502: unknown;
+};
+
+export type CheckMyServerPerformanceResponses = {
+    200: PerformanceCheck;
+};
+
+export type CheckMyServerPerformanceResponse = CheckMyServerPerformanceResponses[keyof CheckMyServerPerformanceResponses];
+
 export type GetMyServerPlayersData = {
     body?: never;
     path: {
@@ -7154,6 +7371,38 @@ export type ManagePlayerOnMyServerResponses = {
 };
 
 export type ManagePlayerOnMyServerResponse = ManagePlayerOnMyServerResponses[keyof ManagePlayerOnMyServerResponses];
+
+export type GetMyServerPlayerHistoryData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: {
+        /**
+         * How far back to look.
+         */
+        range?: 'day' | 'week' | 'month' | 'year';
+    };
+    url: '/api/v1/servers/{server}/players/history';
+};
+
+export type GetMyServerPlayerHistoryErrors = {
+    403: unknown;
+    /**
+     * No such server, or it doesn't run Minecraft: Java Edition
+     */
+    404: unknown;
+    409: unknown;
+};
+
+export type GetMyServerPlayerHistoryResponses = {
+    200: PlayerHistory;
+};
+
+export type GetMyServerPlayerHistoryResponse = GetMyServerPlayerHistoryResponses[keyof GetMyServerPlayerHistoryResponses];
 
 export type GetMyServerPlayerListsData = {
     body?: never;

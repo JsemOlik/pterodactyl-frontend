@@ -13,6 +13,7 @@ const point = (at: string, cpu: number): StatsPoint => ({
 	rx: 0,
 	tx: 0,
 	players: null,
+	tps: null,
 });
 
 const history: StatsHistory = {

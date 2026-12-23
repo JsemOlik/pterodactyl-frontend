@@ -53,6 +53,7 @@ import { Route as AppServerServerAddonsRouteImport } from './routes/_app/server/
 import { Route as AppServerServerBackupsRouteImport } from './routes/_app/server/$server/backups'
 import { Route as AppServerServerDatabasesRouteImport } from './routes/_app/server/$server/databases'
 import { Route as AppServerServerNetworkRouteImport } from './routes/_app/server/$server/network'
+import { Route as AppServerServerPerformanceRouteImport } from './routes/_app/server/$server/performance'
 import { Route as AppServerServerPlayersRouteImport } from './routes/_app/server/$server/players'
 import { Route as AppServerServerSettingsRouteImport } from './routes/_app/server/$server/settings'
 import { Route as AppServerServerStartupRouteImport } from './routes/_app/server/$server/startup'
@@ -301,6 +302,12 @@ const AppServerServerNetworkRoute = AppServerServerNetworkRouteImport.update({
   path: '/network',
   getParentRoute: () => AppServerServerRouteRoute,
 } as any)
+const AppServerServerPerformanceRoute =
+  AppServerServerPerformanceRouteImport.update({
+    id: '/performance',
+    path: '/performance',
+    getParentRoute: () => AppServerServerRouteRoute,
+  } as any)
 const AppServerServerPlayersRoute = AppServerServerPlayersRouteImport.update({
   id: '/players',
   path: '/players',
@@ -468,6 +475,7 @@ export interface FileRoutesByFullPath {
   '/server/$server/backups': typeof AppServerServerBackupsRoute
   '/server/$server/databases': typeof AppServerServerDatabasesRoute
   '/server/$server/network': typeof AppServerServerNetworkRoute
+  '/server/$server/performance': typeof AppServerServerPerformanceRoute
   '/server/$server/players': typeof AppServerServerPlayersRoute
   '/server/$server/settings': typeof AppServerServerSettingsRoute
   '/server/$server/startup': typeof AppServerServerStartupRoute
@@ -530,6 +538,7 @@ export interface FileRoutesByTo {
   '/server/$server/backups': typeof AppServerServerBackupsRoute
   '/server/$server/databases': typeof AppServerServerDatabasesRoute
   '/server/$server/network': typeof AppServerServerNetworkRoute
+  '/server/$server/performance': typeof AppServerServerPerformanceRoute
   '/server/$server/players': typeof AppServerServerPlayersRoute
   '/server/$server/settings': typeof AppServerServerSettingsRoute
   '/server/$server/startup': typeof AppServerServerStartupRoute
@@ -600,6 +609,7 @@ export interface FileRoutesById {
   '/_app/server/$server/backups': typeof AppServerServerBackupsRoute
   '/_app/server/$server/databases': typeof AppServerServerDatabasesRoute
   '/_app/server/$server/network': typeof AppServerServerNetworkRoute
+  '/_app/server/$server/performance': typeof AppServerServerPerformanceRoute
   '/_app/server/$server/players': typeof AppServerServerPlayersRoute
   '/_app/server/$server/settings': typeof AppServerServerSettingsRoute
   '/_app/server/$server/startup': typeof AppServerServerStartupRoute
@@ -669,6 +679,7 @@ export interface FileRouteTypes {
     | '/server/$server/backups'
     | '/server/$server/databases'
     | '/server/$server/network'
+    | '/server/$server/performance'
     | '/server/$server/players'
     | '/server/$server/settings'
     | '/server/$server/startup'
@@ -731,6 +742,7 @@ export interface FileRouteTypes {
     | '/server/$server/backups'
     | '/server/$server/databases'
     | '/server/$server/network'
+    | '/server/$server/performance'
     | '/server/$server/players'
     | '/server/$server/settings'
     | '/server/$server/startup'
@@ -800,6 +812,7 @@ export interface FileRouteTypes {
     | '/_app/server/$server/backups'
     | '/_app/server/$server/databases'
     | '/_app/server/$server/network'
+    | '/_app/server/$server/performance'
     | '/_app/server/$server/players'
     | '/_app/server/$server/settings'
     | '/_app/server/$server/startup'
@@ -1147,6 +1160,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppServerServerNetworkRouteImport
       parentRoute: typeof AppServerServerRouteRoute
     }
+    '/_app/server/$server/performance': {
+      id: '/_app/server/$server/performance'
+      path: '/performance'
+      fullPath: '/server/$server/performance'
+      preLoaderRoute: typeof AppServerServerPerformanceRouteImport
+      parentRoute: typeof AppServerServerRouteRoute
+    }
     '/_app/server/$server/players': {
       id: '/_app/server/$server/players'
       path: '/players'
@@ -1437,6 +1457,7 @@ interface AppServerServerRouteRouteChildren {
   AppServerServerBackupsRoute: typeof AppServerServerBackupsRoute
   AppServerServerDatabasesRoute: typeof AppServerServerDatabasesRoute
   AppServerServerNetworkRoute: typeof AppServerServerNetworkRoute
+  AppServerServerPerformanceRoute: typeof AppServerServerPerformanceRoute
   AppServerServerPlayersRoute: typeof AppServerServerPlayersRoute
   AppServerServerSettingsRoute: typeof AppServerServerSettingsRoute
   AppServerServerStartupRoute: typeof AppServerServerStartupRoute
@@ -1457,6 +1478,7 @@ const AppServerServerRouteRouteChildren: AppServerServerRouteRouteChildren = {
   AppServerServerBackupsRoute: AppServerServerBackupsRoute,
   AppServerServerDatabasesRoute: AppServerServerDatabasesRoute,
   AppServerServerNetworkRoute: AppServerServerNetworkRoute,
+  AppServerServerPerformanceRoute: AppServerServerPerformanceRoute,
   AppServerServerPlayersRoute: AppServerServerPlayersRoute,
   AppServerServerSettingsRoute: AppServerServerSettingsRoute,
   AppServerServerStartupRoute: AppServerServerStartupRoute,

@@ -25,6 +25,7 @@ import {
 	type AskedAction,
 } from "#/components/server/players-page/action-dialog";
 import { PlayerHead } from "#/components/server/players-page/player-head";
+import { PlayerHistory } from "#/components/server/players-page/player-history";
 import { useServerSocket } from "#/components/server/socket";
 import { useMyServer } from "#/components/server/use-server";
 import { EmptyState } from "#/components/shell/page";
@@ -44,7 +45,13 @@ import { Tabs, TabsList, TabsTrigger } from "#/components/ui/tabs";
 import { toast } from "#/components/ui/toaster";
 import { byName, standing } from "#/lib/players";
 
-const VIEWS = ["online", "whitelist", "operators", "banned"] as const;
+const VIEWS = [
+	"online",
+	"whitelist",
+	"operators",
+	"banned",
+	"history",
+] as const;
 type View = (typeof VIEWS)[number];
 
 export const Route = createFileRoute("/_app/server/$server/players")({
@@ -114,6 +121,7 @@ function PlayersPage() {
 		whitelist: lists.whitelist.length,
 		operators: lists.operators.length,
 		banned: lists.banned.length,
+		history: undefined,
 	};
 
 	return (
@@ -127,7 +135,7 @@ function PlayersPage() {
 						{running ? t("server.players.body") : t("server.players.stopped")}
 					</p>
 				</div>
-				{view === "online" ? null : (
+				{view === "online" || view === "history" ? null : (
 					<Button
 						variant="primary"
 						disabled={!running}
@@ -194,6 +202,8 @@ function PlayersPage() {
 					onAsk={setAsked}
 					onAct={actNow}
 				/>
+			) : view === "history" ? (
+				<PlayerHistory server={server} />
 			) : view === "whitelist" ? (
 				<List
 					players={byName(lists.whitelist)}
@@ -395,7 +405,7 @@ function List<T extends { name: string }>({
 	onAct,
 }: {
 	players: T[];
-	view: Exclude<View, "online">;
+	view: Exclude<View, "online" | "history">;
 	action: "whitelist_remove" | "deop" | "unban";
 	disabled: boolean;
 	detail?: (player: T) => string;
