@@ -24,6 +24,7 @@ import {
 	ActionDialog,
 	type AskedAction,
 } from "#/components/server/players-page/action-dialog";
+import { PlayerHead } from "#/components/server/players-page/player-head";
 import { useServerSocket } from "#/components/server/socket";
 import { useMyServer } from "#/components/server/use-server";
 import { EmptyState } from "#/components/shell/page";
@@ -293,6 +294,7 @@ function Online({
 						const { operator, whitelisted } = standing(lists, name);
 						return (
 							<li key={name} className={rowClass}>
+								<PlayerHead name={name} />
 								<span className="min-w-0 truncate text-sm font-medium text-fg">
 									{name}
 								</span>
@@ -414,6 +416,7 @@ function List<T extends { name: string }>({
 				const note = detail?.(player);
 				return (
 					<li key={player.name} className={rowClass}>
+						<PlayerHead name={player.name} />
 						<div className="min-w-0 flex-1">
 							<p className="truncate text-sm font-medium text-fg">
 								{player.name}
