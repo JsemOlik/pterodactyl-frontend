@@ -1,12 +1,19 @@
 import type { StatsHistory } from "#/api/generated/types.gen";
 import type { GraphPoint } from "#/components/server/graph";
 
-export type StatsRange = "quarter_hour" | "hour" | "day" | "week" | "month";
+export type StatsRange =
+	| "quarter_hour"
+	| "hour"
+	| "half_day"
+	| "day"
+	| "week"
+	| "month";
 
 const time = { hour: "2-digit", minute: "2-digit" } as const;
 const day = { month: "short", day: "numeric" } as const;
-const withinHour = (range: StatsRange) =>
-	range === "quarter_hour" || range === "hour";
+/** Short enough that the time alone says when. */
+const withinDay = (range: StatsRange) =>
+	range === "quarter_hour" || range === "hour" || range === "half_day";
 
 /** Graph points placed by when they were recorded, with a gap wherever nothing was, like while a server was offline. */
 export function historyPoints<Point extends { at: string }>(
@@ -19,7 +26,7 @@ export function historyPoints<Point extends { at: string }>(
 	const span = Date.parse(history.to) - from;
 	const format = new Intl.DateTimeFormat(
 		locale,
-		withinHour(range) ? time : { ...day, ...time },
+		withinDay(range) ? time : { ...day, ...time },
 	);
 	let previous: number | undefined;
 
@@ -48,7 +55,7 @@ export function timeLabels(
 	const to = Date.parse(history.to);
 	const format = new Intl.DateTimeFormat(
 		locale,
-		withinHour(range)
+		withinDay(range)
 			? time
 			: range === "day"
 				? { weekday: "short", ...time }
