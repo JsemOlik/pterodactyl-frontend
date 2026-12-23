@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import type { PlayerLists } from "#/api/generated/types.gen";
-import { byName, isPlayerName, standing } from "./players";
+import { byName, headUrl, isPlayerName, standing } from "./players";
 
 it("knows a player's name from a selector or a sentence", () => {
 	for (const name of ["Notch", ".Bedrock_1"]) {
@@ -31,4 +31,9 @@ it("sorts names", () => {
 	expect(
 		byName([{ name: "p10" }, { name: "P2" }, { name: "a" }]).map((p) => p.name),
 	).toEqual(["a", "P2", "p10"]);
+});
+
+it("has heads for Java Edition names only", () => {
+	expect(headUrl("Notch", 28)).toBe("https://mc-heads.net/avatar/Notch/56");
+	expect(headUrl(".BedrockPlayer", 28)).toBeNull();
 });

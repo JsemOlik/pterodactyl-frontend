@@ -4531,7 +4531,7 @@ export type GetNodeStatsData = {
         /**
          * How far back to look.
          */
-        range?: 'quarter_hour' | 'hour' | 'day' | 'week' | 'month';
+        range?: 'quarter_hour' | 'hour' | 'half_day' | 'day' | 'week' | 'month';
     };
     url: '/api/v1/admin/nodes/{node}/stats';
 };
@@ -7586,7 +7586,7 @@ export type GetMyServerStatsData = {
         /**
          * How far back to look.
          */
-        range?: 'quarter_hour' | 'hour' | 'day' | 'week' | 'month';
+        range?: 'quarter_hour' | 'hour' | 'half_day' | 'day' | 'week' | 'month';
     };
     url: '/api/v1/servers/{server}/stats';
 };

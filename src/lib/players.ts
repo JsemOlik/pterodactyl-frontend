@@ -5,6 +5,16 @@ export function isPlayerName(name: string): boolean {
 	return /^[.*+\-!]?[A-Za-z0-9_]{1,20}$/.test(name);
 }
 
+/**
+ * The front of a player's head, at `size` CSS pixels (doubled for sharp screens), from mc-heads.net. `null` for names
+ * that can't be a Java Edition account's, like those of Bedrock players.
+ */
+export function headUrl(name: string, size: number): string | null {
+	return /^[A-Za-z0-9_]{1,16}$/.test(name)
+		? `https://mc-heads.net/avatar/${name}/${size * 2}`
+		: null;
+}
+
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
 /** What a player is, for the marks next to their name and what can be done to them. */

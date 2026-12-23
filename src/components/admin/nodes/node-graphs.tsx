@@ -19,7 +19,14 @@ import { niceByteCeiling, niceCeiling } from "#/lib/stats-history";
 import { formatBytes } from "#/lib/units";
 
 const MIB = 1024 * 1024;
-const RANGES = ["hour", "day", "week", "month"] as const satisfies StatsRange[];
+const RANGES = [
+	"quarter_hour",
+	"hour",
+	"half_day",
+	"day",
+	"week",
+	"month",
+] as const satisfies StatsRange[];
 const NOTHING: NodeStatsHistory["points"] = [];
 const percent = (value: number) => `${Math.round(value * 10) / 10}%`;
 
@@ -61,7 +68,8 @@ export function NodeGraphs({
 			: data
 				? t("admin.node.usage.nothing")
 				: t("server.graphs.loading"),
-		reach: 3,
+		// The quarter hour has only 15 points, so they are further apart.
+		reach: range === "quarter_hour" ? 4 : 3,
 		timeAxis: data ? timeLabels(data, range) : ["\u00a0"],
 	};
 	const lines = [

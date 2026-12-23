@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
+import type { StatsRange } from "#/lib/resource-history";
 import { cn } from "#/lib/utils";
 
-type Range = "live" | "quarter_hour" | "hour" | "day" | "week" | "month";
+type Range = "live" | StatsRange;
 
 /** Picks how far back the graphs go. */
 export function RangePicker<T extends Range>({

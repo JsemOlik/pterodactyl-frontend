@@ -53,8 +53,10 @@ describe("historyPoints", () => {
 it("labels the start, middle and end", () => {
 	expect(timeLabels(history, "month", "en-US")).toHaveLength(3);
 	// Shorter than a day, the date would only be in the way.
-	for (const label of timeLabels(history, "quarter_hour", "en-US")) {
-		expect(label).toMatch(/^\d\d:\d\d [AP]M$/);
+	for (const range of ["quarter_hour", "half_day"] as const) {
+		for (const label of timeLabels(history, range, "en-US")) {
+			expect(label).toMatch(/^\d\d:\d\d [AP]M$/);
+		}
 	}
 });
 

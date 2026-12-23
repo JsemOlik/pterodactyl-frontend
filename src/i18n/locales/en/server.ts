@@ -859,6 +859,7 @@ export const server = {
 			live: "Live",
 			quarter_hour: "15m",
 			hour: "1h",
+			half_day: "12h",
 			day: "24h",
 			week: "7d",
 			month: "30d",

@@ -26,6 +26,7 @@ const RANGES = [
 	"live",
 	"quarter_hour",
 	"hour",
+	"half_day",
 	"day",
 	"week",
 	"month",

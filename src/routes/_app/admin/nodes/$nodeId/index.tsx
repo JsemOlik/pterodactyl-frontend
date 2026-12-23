@@ -110,7 +110,7 @@ function NodeOverview() {
 				</div>
 			</Card>
 			<NodeGraphs node={node} cpus={system.data?.cpu_count} />
-			<NodeServers node={node} />
+			<NodeServers node={node} cpus={system.data?.cpu_count} />
 			<Card className="lg:col-span-2">
 				<div className="p-4">
 					<Details>
