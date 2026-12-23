@@ -1,6 +1,6 @@
 {
   "bundler": "vite",
-  "projectName": "pterdactyl-frontend",
+  "projectName": "pterodactyl-frontend",
   "mode": "file-router",
   "typescript": true,
   "packageManager": "bun",
