@@ -2673,9 +2673,9 @@ export type StoreApplicationKey = {
 
 export type StoreInvite = {
     /**
-     * How many hours it works for, up to 30 days.
+     * How long it works for, up to a year.
      */
-    expires_in: number;
+    expires_in_minutes: number;
     /**
      * How many people can join with it.
      */

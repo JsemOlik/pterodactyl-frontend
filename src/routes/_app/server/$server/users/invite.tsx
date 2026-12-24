@@ -8,28 +8,21 @@ import {
 } from "#/api/generated/@tanstack/react-query.gen";
 import type { NewInviteLink } from "#/api/generated/types.gen";
 import { CopyButton } from "#/components/copy-button";
-import { FormField } from "#/components/form/field";
 import { BackToUsers } from "#/components/server/subusers/back-link";
+import {
+	InviteLifetime,
+	InviteUses,
+} from "#/components/server/subusers/invite-limits";
 import { SubuserForm } from "#/components/server/subusers/subuser-form";
 import { useMyServer } from "#/components/server/use-server";
 import { buttonVariants } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
 import { Input } from "#/components/ui/input";
-import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-} from "#/components/ui/select";
 import { formatDateTime } from "#/lib/format";
 
 export const Route = createFileRoute("/_app/server/$server/users/invite")({
 	component: NewInvitePage,
 });
-
-const USES = [1, 2, 5, 10, 25, 50, 100];
-/** In hours. */
-const LIFETIMES = [1, 24, 7 * 24, 30 * 24];
 
 function NewInvitePage() {
 	const { t } = useTranslation();
@@ -37,7 +30,8 @@ function NewInvitePage() {
 	const queryClient = useQueryClient();
 	const create = useMutation(createMyServerInviteMutation());
 	const [uses, setUses] = useState(1);
-	const [lifetime, setLifetime] = useState(7 * 24);
+	/** In minutes. */
+	const [lifetime, setLifetime] = useState(7 * 24 * 60);
 	const [link, setLink] = useState<NewInviteLink | null>(null);
 
 	return (
@@ -96,7 +90,11 @@ function NewInvitePage() {
 						const path = { server: server.uuid };
 						const created = await create.mutateAsync({
 							path,
-							body: { permissions, max_uses: uses, expires_in: lifetime },
+							body: {
+								permissions,
+								max_uses: uses,
+								expires_in_minutes: lifetime,
+							},
 						});
 						await queryClient.invalidateQueries({
 							queryKey: listMyServerInvitesQueryKey({ path }),
@@ -106,75 +104,27 @@ function NewInvitePage() {
 					}}
 				>
 					{(errors) => (
-						<div className="grid max-w-md grid-cols-2 gap-3">
-							<Choice
-								id="max_uses"
-								label={t("server.users.invites.maxUses")}
-								error={errors.message("max_uses")}
+						<div className="grid max-w-lg items-start gap-3 sm:grid-cols-2">
+							<InviteUses
 								value={uses}
-								onChange={setUses}
-								options={USES.map((count) => ({
-									value: count,
-									label: t("server.users.invites.people", { count }),
-								}))}
+								error={errors.message("max_uses")}
+								onChange={(next) => {
+									setUses(next);
+									errors.clear("max_uses");
+								}}
 							/>
-							<Choice
-								id="expires_in"
-								label={t("server.users.invites.lifetime")}
-								error={errors.message("expires_in")}
+							<InviteLifetime
 								value={lifetime}
-								onChange={setLifetime}
-								options={LIFETIMES.map((hours) => ({
-									value: hours,
-									label:
-										hours < 24
-											? t("server.users.invites.hours", { count: hours })
-											: t("server.users.invites.days", { count: hours / 24 }),
-								}))}
+								error={errors.message("expires_in_minutes")}
+								onChange={(next) => {
+									setLifetime(next);
+									errors.clear("expires_in_minutes");
+								}}
 							/>
 						</div>
 					)}
 				</SubuserForm>
 			)}
 		</div>
-	);
-}
-
-function Choice({
-	id,
-	label,
-	error,
-	value,
-	onChange,
-	options,
-}: {
-	id: string;
-	label: string;
-	error?: string;
-	value: number;
-	onChange: (value: number) => void;
-	options: { value: number; label: string }[];
-}) {
-	const items = options.map((option) => ({
-		...option,
-		value: String(option.value),
-	}));
-	return (
-		<FormField label={label} htmlFor={id} error={error}>
-			<Select
-				items={items}
-				value={String(value)}
-				onValueChange={(next) => onChange(Number(next))}
-			>
-				<SelectTrigger id={id} aria-invalid={error ? true : undefined} />
-				<SelectContent>
-					{items.map((item) => (
-						<SelectItem key={item.value} value={item.value}>
-							{item.label}
-						</SelectItem>
-					))}
-				</SelectContent>
-			</Select>
-		</FormField>
 	);
 }
