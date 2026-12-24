@@ -50,10 +50,15 @@ export function SelectContent({
 			>
 				<BaseSelect.Popup
 					data-slot="select-content"
-					className={cn(popupClass, "min-w-(--anchor-width)", className)}
+					className={cn(
+						popupClass,
+						// A shorter popup shrinks the list, which then scrolls.
+						"flex min-w-(--anchor-width) flex-col",
+						className,
+					)}
 					{...props}
 				>
-					<BaseSelect.List className="max-h-(--available-height) overflow-y-auto">
+					<BaseSelect.List className="max-h-(--available-height) min-h-0 overflow-y-auto">
 						{children}
 					</BaseSelect.List>
 				</BaseSelect.Popup>
