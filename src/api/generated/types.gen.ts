@@ -933,6 +933,31 @@ export type IntegrationsResource = {
     has_curseforge_key: boolean;
 };
 
+export type InviteAccount = {
+    email: string;
+    password: string;
+    password_confirmation: string;
+    username: string;
+};
+
+export type InviteDetails = {
+    expires_at: string;
+    /**
+     * The username of whoever made the link.
+     */
+    invited_by: string;
+    permissions: Array<Permission>;
+    server_name: string;
+};
+
+export type JoinedServer = {
+    account: AccountResource;
+    /**
+     * The server's short id.
+     */
+    server: string;
+};
+
 export type KeyOwner = {
     id: number;
     username: string;
@@ -1286,6 +1311,14 @@ export type NewBackup = {
      * Defaults to "Backup at" and the time.
      */
     name?: string | null;
+};
+
+/**
+ * A new link. This is the only time its address is shown.
+ */
+export type NewInviteLink = {
+    invite: ServerInvite;
+    url: string;
 };
 
 export type NewSubuser = {
@@ -2280,6 +2313,22 @@ export type ServerEgg = {
     name: string;
 };
 
+export type ServerInvite = {
+    created_at: string;
+    /**
+     * The username of whoever made it.
+     */
+    created_by: string;
+    expires_at: string;
+    id: number;
+    max_uses: number;
+    permissions: Array<Permission>;
+    /**
+     * How many people have joined with it.
+     */
+    uses: number;
+};
+
 export type ServerMount = {
     id: number;
     name: string;
@@ -2620,6 +2669,21 @@ export type StoreApplicationKey = {
      */
     expires_at?: string | null;
     scopes: ScopesInput;
+};
+
+export type StoreInvite = {
+    /**
+     * How many hours it works for, up to 30 days.
+     */
+    expires_in: number;
+    /**
+     * How many people can join with it.
+     */
+    max_uses: number;
+    /**
+     * `websocket.connect` is always included, since the console needs it.
+     */
+    permissions: Array<Permission>;
 };
 
 export type StoreLocation = {
@@ -5584,6 +5648,75 @@ export type GetLogoResponses = {
     200: unknown;
 };
 
+export type GetInviteData = {
+    body?: never;
+    path: {
+        token: string;
+    };
+    query?: never;
+    url: '/api/v1/invites/{token}';
+};
+
+export type GetInviteErrors = {
+    /**
+     * The link is wrong, used up, expired or deleted
+     */
+    404: unknown;
+    429: unknown;
+};
+
+export type GetInviteResponses = {
+    200: InviteDetails;
+};
+
+export type GetInviteResponse = GetInviteResponses[keyof GetInviteResponses];
+
+export type AcceptInviteData = {
+    body?: never;
+    path: {
+        token: string;
+    };
+    query?: never;
+    url: '/api/v1/invites/{token}/accept';
+};
+
+export type AcceptInviteErrors = {
+    401: unknown;
+    404: unknown;
+    429: unknown;
+};
+
+export type AcceptInviteResponses = {
+    200: JoinedServer;
+};
+
+export type AcceptInviteResponse = AcceptInviteResponses[keyof AcceptInviteResponses];
+
+export type CreateInviteAccountData = {
+    body: InviteAccount;
+    path: {
+        token: string;
+    };
+    query?: never;
+    url: '/api/v1/invites/{token}/account';
+};
+
+export type CreateInviteAccountErrors = {
+    404: unknown;
+    /**
+     * You're already signed in
+     */
+    409: unknown;
+    422: unknown;
+    429: unknown;
+};
+
+export type CreateInviteAccountResponses = {
+    201: JoinedServer;
+};
+
+export type CreateInviteAccountResponse = CreateInviteAccountResponses[keyof CreateInviteAccountResponses];
+
 export type GetMetaData = {
     body?: never;
     path?: never;
@@ -7047,6 +7180,84 @@ export type UpdateMyServerImageResponses = {
 };
 
 export type UpdateMyServerImageResponse = UpdateMyServerImageResponses[keyof UpdateMyServerImageResponses];
+
+export type ListMyServerInvitesData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/invites';
+};
+
+export type ListMyServerInvitesErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type ListMyServerInvitesResponses = {
+    200: Array<ServerInvite>;
+};
+
+export type ListMyServerInvitesResponse = ListMyServerInvitesResponses[keyof ListMyServerInvitesResponses];
+
+export type CreateMyServerInviteData = {
+    body: StoreInvite;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/invites';
+};
+
+export type CreateMyServerInviteErrors = {
+    /**
+     * Missing `user.create`, or giving a permission you don't have
+     */
+    403: unknown;
+    404: unknown;
+    409: unknown;
+    422: unknown;
+    429: unknown;
+};
+
+export type CreateMyServerInviteResponses = {
+    201: NewInviteLink;
+};
+
+export type CreateMyServerInviteResponse = CreateMyServerInviteResponses[keyof CreateMyServerInviteResponses];
+
+export type DeleteMyServerInviteData = {
+    body?: never;
+    path: {
+        /**
+         * The server's UUID or short id
+         */
+        server: string;
+        invite: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{server}/invites/{invite}';
+};
+
+export type DeleteMyServerInviteErrors = {
+    403: unknown;
+    404: unknown;
+    409: unknown;
+};
+
+export type DeleteMyServerInviteResponses = {
+    204: void;
+};
+
+export type DeleteMyServerInviteResponse = DeleteMyServerInviteResponses[keyof DeleteMyServerInviteResponses];
 
 export type RemoveMyServerModpackData = {
     body?: never;

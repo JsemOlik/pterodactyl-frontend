@@ -15,6 +15,7 @@ import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAdminRouteRouteImport } from './routes/_app/admin/route'
 import { Route as AppUpdatesRouteImport } from './routes/_app/updates'
 import { Route as GuestLoginRouteImport } from './routes/_guest/login'
+import { Route as InviteTokenRouteImport } from './routes/invite.$token'
 import { Route as AppAccountIndexRouteImport } from './routes/_app/account/index'
 import { Route as AppAccountActivityRouteImport } from './routes/_app/account/activity'
 import { Route as AppAccountApiKeysRouteImport } from './routes/_app/account/api-keys'
@@ -76,6 +77,7 @@ import { Route as AppServerServerSchedulesIndexRouteImport } from './routes/_app
 import { Route as AppServerServerSchedulesScheduleRouteImport } from './routes/_app/server/$server/schedules/$schedule'
 import { Route as AppServerServerUsersIndexRouteImport } from './routes/_app/server/$server/users/index'
 import { Route as AppServerServerUsersUserRouteImport } from './routes/_app/server/$server/users/$user'
+import { Route as AppServerServerUsersInviteRouteImport } from './routes/_app/server/$server/users/invite'
 import { Route as AppServerServerUsersNewRouteImport } from './routes/_app/server/$server/users/new'
 
 const AppRoute = AppRouteImport.update({
@@ -105,6 +107,11 @@ const GuestLoginRoute = GuestLoginRouteImport.update({
   id: '/login',
   path: '/login',
   getParentRoute: () => GuestRoute,
+} as any)
+const InviteTokenRoute = InviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AppAccountIndexRoute = AppAccountIndexRouteImport.update({
   id: '/account/',
@@ -433,6 +440,12 @@ const AppServerServerUsersUserRoute =
     path: '/users/$user',
     getParentRoute: () => AppServerServerRouteRoute,
   } as any)
+const AppServerServerUsersInviteRoute =
+  AppServerServerUsersInviteRouteImport.update({
+    id: '/users/invite',
+    path: '/users/invite',
+    getParentRoute: () => AppServerServerRouteRoute,
+  } as any)
 const AppServerServerUsersNewRoute = AppServerServerUsersNewRouteImport.update({
   id: '/users/new',
   path: '/users/new',
@@ -444,6 +457,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AppAdminRouteRouteWithChildren
   '/updates': typeof AppUpdatesRoute
   '/login': typeof GuestLoginRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/server/$server': typeof AppServerServerRouteRouteWithChildren
   '/account/activity': typeof AppAccountActivityRoute
   '/account/api-keys': typeof AppAccountApiKeysRoute
@@ -499,6 +513,7 @@ export interface FileRoutesByFullPath {
   '/server/$server/files/edit': typeof AppServerServerFilesEditRoute
   '/server/$server/schedules/$schedule': typeof AppServerServerSchedulesScheduleRoute
   '/server/$server/users/$user': typeof AppServerServerUsersUserRoute
+  '/server/$server/users/invite': typeof AppServerServerUsersInviteRoute
   '/server/$server/users/new': typeof AppServerServerUsersNewRoute
   '/admin/eggs/$eggId/': typeof AppAdminEggsEggIdIndexRoute
   '/admin/nodes/$nodeId/': typeof AppAdminNodesNodeIdIndexRoute
@@ -511,6 +526,7 @@ export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/updates': typeof AppUpdatesRoute
   '/login': typeof GuestLoginRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/account/activity': typeof AppAccountActivityRoute
   '/account/api-keys': typeof AppAccountApiKeysRoute
   '/account/security': typeof AppAccountSecurityRoute
@@ -562,6 +578,7 @@ export interface FileRoutesByTo {
   '/server/$server/files/edit': typeof AppServerServerFilesEditRoute
   '/server/$server/schedules/$schedule': typeof AppServerServerSchedulesScheduleRoute
   '/server/$server/users/$user': typeof AppServerServerUsersUserRoute
+  '/server/$server/users/invite': typeof AppServerServerUsersInviteRoute
   '/server/$server/users/new': typeof AppServerServerUsersNewRoute
   '/admin/eggs/$eggId': typeof AppAdminEggsEggIdIndexRoute
   '/admin/nodes/$nodeId': typeof AppAdminNodesNodeIdIndexRoute
@@ -577,6 +594,7 @@ export interface FileRoutesById {
   '/_app/admin': typeof AppAdminRouteRouteWithChildren
   '/_app/updates': typeof AppUpdatesRoute
   '/_guest/login': typeof GuestLoginRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/_app/': typeof AppIndexRoute
   '/_app/server/$server': typeof AppServerServerRouteRouteWithChildren
   '/_app/account/activity': typeof AppAccountActivityRoute
@@ -633,6 +651,7 @@ export interface FileRoutesById {
   '/_app/server/$server/files/edit': typeof AppServerServerFilesEditRoute
   '/_app/server/$server/schedules/$schedule': typeof AppServerServerSchedulesScheduleRoute
   '/_app/server/$server/users/$user': typeof AppServerServerUsersUserRoute
+  '/_app/server/$server/users/invite': typeof AppServerServerUsersInviteRoute
   '/_app/server/$server/users/new': typeof AppServerServerUsersNewRoute
   '/_app/admin/eggs/$eggId/': typeof AppAdminEggsEggIdIndexRoute
   '/_app/admin/nodes/$nodeId/': typeof AppAdminNodesNodeIdIndexRoute
@@ -648,6 +667,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/updates'
     | '/login'
+    | '/invite/$token'
     | '/server/$server'
     | '/account/activity'
     | '/account/api-keys'
@@ -703,6 +723,7 @@ export interface FileRouteTypes {
     | '/server/$server/files/edit'
     | '/server/$server/schedules/$schedule'
     | '/server/$server/users/$user'
+    | '/server/$server/users/invite'
     | '/server/$server/users/new'
     | '/admin/eggs/$eggId/'
     | '/admin/nodes/$nodeId/'
@@ -715,6 +736,7 @@ export interface FileRouteTypes {
     | '/'
     | '/updates'
     | '/login'
+    | '/invite/$token'
     | '/account/activity'
     | '/account/api-keys'
     | '/account/security'
@@ -766,6 +788,7 @@ export interface FileRouteTypes {
     | '/server/$server/files/edit'
     | '/server/$server/schedules/$schedule'
     | '/server/$server/users/$user'
+    | '/server/$server/users/invite'
     | '/server/$server/users/new'
     | '/admin/eggs/$eggId'
     | '/admin/nodes/$nodeId'
@@ -780,6 +803,7 @@ export interface FileRouteTypes {
     | '/_app/admin'
     | '/_app/updates'
     | '/_guest/login'
+    | '/invite/$token'
     | '/_app/'
     | '/_app/server/$server'
     | '/_app/account/activity'
@@ -836,6 +860,7 @@ export interface FileRouteTypes {
     | '/_app/server/$server/files/edit'
     | '/_app/server/$server/schedules/$schedule'
     | '/_app/server/$server/users/$user'
+    | '/_app/server/$server/users/invite'
     | '/_app/server/$server/users/new'
     | '/_app/admin/eggs/$eggId/'
     | '/_app/admin/nodes/$nodeId/'
@@ -848,6 +873,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   GuestRoute: typeof GuestRouteWithChildren
+  InviteTokenRoute: typeof InviteTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -893,6 +919,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/login'
       preLoaderRoute: typeof GuestLoginRouteImport
       parentRoute: typeof GuestRoute
+    }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_app/account/': {
       id: '/_app/account/'
@@ -1321,6 +1354,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppServerServerUsersUserRouteImport
       parentRoute: typeof AppServerServerRouteRoute
     }
+    '/_app/server/$server/users/invite': {
+      id: '/_app/server/$server/users/invite'
+      path: '/users/invite'
+      fullPath: '/server/$server/users/invite'
+      preLoaderRoute: typeof AppServerServerUsersInviteRouteImport
+      parentRoute: typeof AppServerServerRouteRoute
+    }
     '/_app/server/$server/users/new': {
       id: '/_app/server/$server/users/new'
       path: '/users/new'
@@ -1466,6 +1506,7 @@ interface AppServerServerRouteRouteChildren {
   AppServerServerFilesEditRoute: typeof AppServerServerFilesEditRoute
   AppServerServerSchedulesScheduleRoute: typeof AppServerServerSchedulesScheduleRoute
   AppServerServerUsersUserRoute: typeof AppServerServerUsersUserRoute
+  AppServerServerUsersInviteRoute: typeof AppServerServerUsersInviteRoute
   AppServerServerUsersNewRoute: typeof AppServerServerUsersNewRoute
   AppServerServerFilesIndexRoute: typeof AppServerServerFilesIndexRoute
   AppServerServerSchedulesIndexRoute: typeof AppServerServerSchedulesIndexRoute
@@ -1487,6 +1528,7 @@ const AppServerServerRouteRouteChildren: AppServerServerRouteRouteChildren = {
   AppServerServerFilesEditRoute: AppServerServerFilesEditRoute,
   AppServerServerSchedulesScheduleRoute: AppServerServerSchedulesScheduleRoute,
   AppServerServerUsersUserRoute: AppServerServerUsersUserRoute,
+  AppServerServerUsersInviteRoute: AppServerServerUsersInviteRoute,
   AppServerServerUsersNewRoute: AppServerServerUsersNewRoute,
   AppServerServerFilesIndexRoute: AppServerServerFilesIndexRoute,
   AppServerServerSchedulesIndexRoute: AppServerServerSchedulesIndexRoute,
@@ -1539,6 +1581,7 @@ const GuestRouteWithChildren = GuestRoute._addFileChildren(GuestRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   GuestRoute: GuestRouteWithChildren,
+  InviteTokenRoute: InviteTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

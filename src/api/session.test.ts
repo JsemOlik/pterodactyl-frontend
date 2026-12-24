@@ -6,6 +6,8 @@ describe("safeRedirect", () => {
 		expect(safeRedirect("/account/security?tab=1")).toBe(
 			"/account/security?tab=1",
 		);
+		// Signing in from an invite goes back to it.
+		expect(safeRedirect("/invite/abc")).toBe("/invite/abc");
 	});
 
 	it("refuses other sites and odd values", () => {

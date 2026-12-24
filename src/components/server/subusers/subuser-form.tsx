@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { isApiError } from "#/api/client";
 import type { MyServer, Permission } from "#/api/generated/types.gen";
@@ -32,6 +32,7 @@ export function SubuserForm({
 	askEmail,
 	submitLabel,
 	onSubmit,
+	children,
 }: {
 	server: MyServer;
 	initial: SubuserInput;
@@ -39,6 +40,8 @@ export function SubuserForm({
 	submitLabel: string;
 	/** Rejects with the API error so 422s land next to their fields. */
 	onSubmit?: (input: SubuserInput) => Promise<unknown>;
+	/** More fields above the permissions. */
+	children?: (errors: ReturnType<typeof useServerErrors>) => ReactNode;
 }) {
 	const { t } = useTranslation();
 	const [email, setEmail] = useState(initial.email);
@@ -101,6 +104,7 @@ export function SubuserForm({
 					/>
 				</FormField>
 			) : null}
+			{children?.(errors)}
 
 			<div className="flex flex-col gap-3">
 				<div className="flex flex-wrap items-end justify-between gap-2">
