@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
 	ChevronRight,
+	Link2,
 	ShieldCheck,
 	Trash2,
 	UserPlus,
@@ -18,6 +19,7 @@ import type { Subuser } from "#/api/generated/types.gen";
 import { useAccount } from "#/api/use-account";
 import { ConfirmDialog } from "#/components/confirm-dialog";
 import { can } from "#/components/server/status";
+import { InviteLinks } from "#/components/server/subusers/invite-links";
 import { editable } from "#/components/server/subusers/permissions";
 import { useMyServer } from "#/components/server/use-server";
 import { EmptyState } from "#/components/shell/page";
@@ -53,15 +55,26 @@ function UsersPage() {
 		},
 	});
 
-	const addButton = can(server, "user.create") ? (
-		<Link
-			to="/server/$server/users/new"
-			params={{ server: server.short_id }}
-			className={buttonVariants({ variant: "primary" })}
-		>
-			<UserPlus />
-			{t("server.users.add")}
-		</Link>
+	const mayAdd = can(server, "user.create");
+	const addButtons = mayAdd ? (
+		<div className="flex flex-wrap gap-2">
+			<Link
+				to="/server/$server/users/invite"
+				params={{ server: server.short_id }}
+				className={buttonVariants({ variant: "secondary" })}
+			>
+				<Link2 />
+				{t("server.users.invites.new")}
+			</Link>
+			<Link
+				to="/server/$server/users/new"
+				params={{ server: server.short_id }}
+				className={buttonVariants({ variant: "primary" })}
+			>
+				<UserPlus />
+				{t("server.users.add")}
+			</Link>
+		</div>
 	) : null;
 
 	return (
@@ -73,7 +86,7 @@ function UsersPage() {
 					</h2>
 					<p className="text-sm text-fg-muted">{t("server.users.body")}</p>
 				</div>
-				{subusers && subusers.length > 0 ? addButton : null}
+				{subusers && subusers.length > 0 ? addButtons : null}
 			</div>
 
 			{isError ? (
@@ -84,7 +97,7 @@ function UsersPage() {
 				<EmptyState
 					icon={<Users />}
 					title={t("server.users.emptyTitle")}
-					action={addButton}
+					action={addButtons}
 				>
 					{t("server.users.emptyBody")}
 				</EmptyState>
@@ -156,6 +169,8 @@ function UsersPage() {
 					})}
 				</ul>
 			)}
+
+			{mayAdd ? <InviteLinks server={server} /> : null}
 
 			<ConfirmDialog
 				open={removing !== null}
