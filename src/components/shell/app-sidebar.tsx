@@ -126,7 +126,7 @@ export function AppSidebar() {
 		<aside
 			data-collapsed={collapsed || undefined}
 			className={cn(
-				"sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-border bg-surface-sunken md:flex",
+				"sticky top-(--banner) hidden h-[calc(100dvh-var(--banner))] shrink-0 flex-col border-r border-border bg-surface-sunken md:flex",
 				"transition-[width] duration-200 ease-(--ease-snappy)",
 				collapsed ? "w-13" : "w-58",
 			)}

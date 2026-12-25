@@ -96,6 +96,12 @@
 :root {
 	color-scheme: light;
 
+	/* Height of the bar above everything while impersonating a user. Sticky parts sit below it. */
+	--banner: 0px;
+	&[data-impersonating] {
+		--banner: 2.75rem;
+	}
+
 	--bg: var(--color-gray-25);
 	--surface: var(--color-gray-0);
 	--surface-raised: var(--color-gray-0);

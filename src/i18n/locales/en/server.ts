@@ -97,6 +97,7 @@ export const server = {
 		failedBecause: "Couldn't connect to the server: {{error}}",
 	},
 	activity: {
+		impersonatedBy: "(impersonated by {{admin}})",
 		title: "Activity",
 		body: "What's been done on this server, by whom and from where.",
 		event: "Event",

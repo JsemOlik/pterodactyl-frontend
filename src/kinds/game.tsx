@@ -28,8 +28,8 @@ export function ConsolePage() {
 					<ConsoleOutput
 						className={
 							reportsPlayers(server)
-								? "h-[max(36rem,calc(100dvh-24rem))]"
-								: "h-[max(32rem,calc(100dvh-24rem))]"
+								? "h-[max(36rem,calc(100dvh-24rem-var(--banner)))]"
+								: "h-[max(32rem,calc(100dvh-24rem-var(--banner)))]"
 						}
 					/>
 					<CommandInput disabled={!canType} />

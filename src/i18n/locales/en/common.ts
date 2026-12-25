@@ -53,6 +53,15 @@ export const common = {
 		account: "Account settings",
 		signOut: "Sign out",
 	},
+	impersonation: {
+		label: "Impersonation",
+		start: "Impersonate",
+		banner: "You're impersonating <b>{{username}}</b>",
+		stop: "Stop impersonating",
+		uploadsTitle: "Switch user and cancel uploads?",
+		uploadsBody:
+			"Some uploads haven't finished. Switching cancels them; files already uploaded stay.",
+	},
 	command: {
 		placeholder: "Type a command or search…",
 		empty: "No results.",
