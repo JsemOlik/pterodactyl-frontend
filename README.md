@@ -1,194 +1,98 @@
-Welcome to your new TanStack Start app!
+# Pterodactyl Panel — React frontend
 
-# Getting Started
+The interface for a rewrite of [Pterodactyl Panel](https://pterodactyl.io), the open-source panel for running game servers. It's a single-page app that talks to the Rust API in [`pterodactyl-backend`](https://github.com/JsemOlik/pterodactyl-backend), which works with the stock [Wings](https://github.com/pterodactyl/wings) daemon.
 
-To run this application:
+This is an independent project in development, not an official Pterodactyl release.
 
-```bash
+![A Minecraft server's console in the dark theme, with its address, players, CPU, memory, disk and network beside it](docs/dark.webp)
+
+| Light | Classic |
+|---|---|
+| ![The same console in the light theme](docs/light.webp) | ![The same console in the Classic theme, in the original panel's blue-grey](docs/classic.webp) |
+
+<p align="center"><sub>One server in the dark, light and Classic themes. All screenshots use sample data.</sub></p>
+
+## What's in it
+
+**For every server:** a live console with resource graphs, a file manager with an editor and a background upload queue, backups, schedules, databases, network, startup settings, users with their own permissions, invite links and an activity log.
+
+**For Minecraft servers:** plugins, mods and modpacks with updates, worlds, players and their history, a page that finds out what's causing lag, and a notice that says in plain words why the server crashed.
+
+**For databases:** PostgreSQL, MariaDB and Redis servers get a page with their connection details in place of the console.
+
+**For admins:** servers, nodes, locations, eggs with a catalog, mounts, database hosts, users, roles, application keys and the panel's settings.
+
+**For your account:** two-factor authentication, passkeys, SSH keys, API keys and email alerts.
+
+| Your servers | Why a server crashed |
+|---|---|
+| ![The server list, with players, CPU, memory, disk and status for each server](docs/servers.webp) | ![A notice above the console saying the server needs Java 21 or newer, with a button to the Startup page](docs/crash.webp) |
+
+There are light and dark themes, plus Classic, which uses the original panel's colours. `⌘K` or `Ctrl K` opens the command palette.
+
+## Development
+
+You need [Bun](https://bun.sh) and the [backend](https://github.com/JsemOlik/pterodactyl-backend#development) running on port 8000.
+
+```shell
 bun install
-bun --bun run dev
+bun run dev        # http://localhost:3000
 ```
 
-# Building For Production
+The dev server passes `/api` on to the backend, so the browser sees one origin and the session cookie and CSRF token just work. If the backend runs somewhere else, set `BACKEND_URL`.
 
-To build this application for production:
+To sign in, make yourself an admin in the backend's folder:
 
-```bash
-bun --bun run build
+```shell
+laravel p:user:make --admin
 ```
 
-## Styling
+| Command | What it does |
+|---|---|
+| `bun run check` | Lint and formatting, with Biome |
+| `bun run format` | Fix the formatting |
+| `bun run typecheck` | TypeScript |
+| `bun run test` | Vitest |
+| `bun run build` | Production build in `dist/` |
+| `bun run api:gen` | Regenerate the API client |
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
+CI runs the check, the type check, the tests and the build on every pull request.
 
-### Removing Tailwind CSS
+### The API client
 
-If you prefer not to use Tailwind CSS:
+Everything in `src/api/generated` comes from the backend's OpenAPI document, so don't edit it by hand. After changing the API, run `bun run api:gen` with the backend running. To read the document from another address or a file, set `OPENAPI_URL`.
 
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
+## How it's organised
 
-## Linting & Formatting
+| Folder | What's there |
+|---|---|
+| `src/routes` | Pages. The file names are the URLs ([TanStack Router](https://tanstack.com/router)) |
+| `src/components` | Components by area, with the shared ones in `ui` |
+| `src/kinds` | What each kind of server shows, like games and databases. [How to add one](src/kinds/README.md) |
+| `src/api` | The generated client, the session and error handling |
+| `src/lib` | The Wings websocket, themes, units and other helpers |
+| `src/i18n` | Texts. Only English so far |
+| `src/styles.css` | Design tokens and themes |
 
-This project uses [Biome](https://biomejs.dev/) for linting and formatting. The following scripts are available:
+Built with React 19, TypeScript, Vite, TanStack Router, Query, Form and Table, Base UI, Tailwind CSS 4, Monaco and xterm.js.
 
+## Deployment
 
-```bash
-bun --bun run lint
-bun --bun run format
-bun --bun run check
-```
+`bun run build` makes static files in `dist/`. Serve them from the same domain as the backend: `/api/*` and `/up` go to the backend, and any other path that isn't a file gets `index.html`. With [Caddy](https://caddyserver.com):
 
+```caddy
+panel.example.com {
+	@backend path /api/* /up
+	handle @backend {
+		reverse_proxy 127.0.0.1:8000
+	}
 
-
-## Routing
-
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
-
-### Adding A Route
-
-To add a new route to your application just add a new file in the `./src/routes` directory.
-
-TanStack will automatically generate the content of the route file for you.
-
-Now that you have two routes you can use a `Link` component to navigate between them.
-
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from "@tanstack/react-router";
-```
-
-Then anywhere in your JSX you can use it like so:
-
-```tsx
-<Link to="/about">About</Link>
-```
-
-This will create a link that will navigate to the `/about` route.
-
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
-
-### Using A Layout
-
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
-
-Here is an example layout that includes a header:
-
-```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-})
-```
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
-## Server Functions
-
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
-
-```tsx
-import { createServerFn } from '@tanstack/react-start'
-
-const getServerTime = createServerFn({
-  method: 'GET',
-}).handler(async () => {
-  return new Date().toISOString()
-})
-
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState('')
-  
-  useEffect(() => {
-    getServerTime().then(setTime)
-  }, [])
-  
-  return <div>Server time: {time}</div>
+	handle {
+		root * /var/www/pterodactyl-frontend
+		try_files {path} /index.html
+		file_server
+	}
 }
 ```
 
-## API Routes
-
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-import { json } from '@tanstack/react-start'
-
-export const Route = createFileRoute('/api/hello')({
-  server: {
-    handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
-    },
-  },
-})
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/people')({
-  loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people')
-    return response.json()
-  },
-  component: PeopleComponent,
-})
-
-function PeopleComponent() {
-  const data = Route.useLoaderData()
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  )
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+The backend has to know about the proxy, or it takes every visitor for the same person. See [Behind a proxy](https://github.com/JsemOlik/pterodactyl-backend#behind-a-proxy).
