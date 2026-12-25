@@ -179,7 +179,7 @@ export function TopBar() {
 	const panelName = usePanelName();
 	const { setMobileNavOpen } = useShell();
 	return (
-		<header className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-2 border-b border-border bg-bg/85 px-3 backdrop-blur-md sm:px-4">
+		<header className="sticky top-(--banner) z-30 flex h-12 shrink-0 items-center gap-2 border-b border-border bg-bg/85 px-3 backdrop-blur-md sm:px-4">
 			<Button
 				variant="ghost"
 				size="icon"

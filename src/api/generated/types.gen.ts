@@ -16,6 +16,7 @@ export type AccountResource = {
     admin?: AdminPermissions | null;
     created_at: string;
     email: string;
+    impersonation?: ImpersonationResource | null;
     language: string;
     name: string;
     root_admin: boolean;
@@ -834,6 +835,17 @@ export type HostServer = {
     id: number;
     name: string;
     short_id: string;
+};
+
+export type ImpersonationResource = {
+    /**
+     * The username of the admin.
+     */
+    admin: string;
+    /**
+     * The impersonated user's ID in the admin area, to go back to their page.
+     */
+    user_id: number;
 };
 
 export type ImportCatalogEgg = {
@@ -5471,6 +5483,29 @@ export type UpdateUserResponses = {
 
 export type UpdateUserResponse = UpdateUserResponses[keyof UpdateUserResponses];
 
+export type ImpersonateUserData = {
+    body?: never;
+    path: {
+        user: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/users/{user}/impersonation';
+};
+
+export type ImpersonateUserErrors = {
+    404: unknown;
+    /**
+     * It's your own account, or you're already impersonating someone
+     */
+    409: unknown;
+};
+
+export type ImpersonateUserResponses = {
+    204: void;
+};
+
+export type ImpersonateUserResponse = ImpersonateUserResponses[keyof ImpersonateUserResponses];
+
 export type DisableUserTwoFactorData = {
     body?: never;
     path: {
@@ -5489,6 +5524,26 @@ export type DisableUserTwoFactorResponses = {
 };
 
 export type DisableUserTwoFactorResponse = DisableUserTwoFactorResponses[keyof DisableUserTwoFactorResponses];
+
+export type StopImpersonatingData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/impersonation';
+};
+
+export type StopImpersonatingErrors = {
+    /**
+     * Not impersonating anyone
+     */
+    409: unknown;
+};
+
+export type StopImpersonatingResponses = {
+    204: void;
+};
+
+export type StopImpersonatingResponse = StopImpersonatingResponses[keyof StopImpersonatingResponses];
 
 export type LoginData = {
     body: Login;

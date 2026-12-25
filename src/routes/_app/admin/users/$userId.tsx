@@ -4,7 +4,7 @@ import {
 	useSuspenseQuery,
 } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, VenetianMask } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -12,6 +12,7 @@ import {
 	disableUserTwoFactorMutation,
 	getUserOptions,
 	getUserQueryKey,
+	impersonateUserMutation,
 	listUsersQueryKey,
 	updateUserMutation,
 } from "#/api/generated/@tanstack/react-query.gen";
@@ -22,6 +23,7 @@ import { SettingsSection } from "#/components/account/section";
 import { UserForm, userInput } from "#/components/admin/user-form";
 import { ConfirmDialog } from "#/components/confirm-dialog";
 import { Page, PageHeader } from "#/components/shell/page";
+import { SwitchUserButton } from "#/components/shell/switch-user-button";
 import { Badge } from "#/components/ui/badge";
 import { Button, buttonVariants } from "#/components/ui/button";
 import { toast } from "#/components/ui/toaster";
@@ -61,6 +63,7 @@ function UserPage() {
 	// Saving clears the password field, so the form starts over.
 	const [saves, setSaves] = useState(0);
 	const update = useMutation(updateUserMutation());
+	const impersonate = useMutation(impersonateUserMutation());
 	const refreshList = () =>
 		queryClient.invalidateQueries({ queryKey: listUsersQueryKey() });
 	const disableTwoFactor = useMutation({
@@ -114,6 +117,18 @@ function UserPage() {
 					email: user.email,
 					date: formatDate(user.created_at),
 				})}
+				actions={
+					admin.root && !yourself && !account.impersonation ? (
+						<SwitchUserButton
+							variant="secondary"
+							to="/"
+							onSwitch={() => impersonate.mutateAsync({ path })}
+						>
+							<VenetianMask />
+							{t("impersonation.start")}
+						</SwitchUserButton>
+					) : null
+				}
 			/>
 			<div className="flex flex-col gap-6">
 				<SettingsSection

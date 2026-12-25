@@ -196,6 +196,10 @@ export const account = {
 			userSshKeyDelete: "Removed SSH key {{name}}",
 			userApiKeyCreate: "Created API key {{identifier}}",
 			userApiKeyDelete: "Revoked API key {{identifier}}",
+			adminUserImpersonate:
+				"Admin {{admin}} started using the panel as this account",
+			adminUserImpersonateStop:
+				"Admin {{admin}} stopped using the panel as this account",
 		},
 	},
 } as const;

@@ -138,6 +138,7 @@ function EventDescription({ entry }: { entry: ActivityResource }) {
 		<span>
 			{t(`account.activity.events.${key}` as const, {
 				...properties,
+				admin: entry.actor?.username ?? "",
 				defaultValue: entry.event,
 			})}
 		</span>

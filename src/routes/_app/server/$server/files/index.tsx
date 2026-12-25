@@ -746,7 +746,7 @@ function UploadDropZone({
 			{children}
 			{over ? (
 				<div className="pointer-events-none absolute inset-0 z-10 bg-surface/80 p-2">
-					<div className="sticky top-16 mx-auto flex w-fit max-w-full items-center gap-3 rounded-lg border border-border-strong bg-surface-raised px-4 py-2.5 text-sm shadow-xs">
+					<div className="sticky top-[calc(4rem+var(--banner))] mx-auto flex w-fit max-w-full items-center gap-3 rounded-lg border border-border-strong bg-surface-raised px-4 py-2.5 text-sm shadow-xs">
 						<Upload aria-hidden className="size-5 shrink-0 text-link" />
 						<div className="min-w-0">
 							<p className="font-medium text-fg">

@@ -171,6 +171,13 @@ function Entry({
 							<span className="font-medium">
 								{entry.actor?.username ?? t("server.activity.system")}
 							</span>{" "}
+							{typeof entry.properties?.impersonated_by === "string" ? (
+								<span className="text-fg-muted">
+									{t("server.activity.impersonatedBy", {
+										admin: entry.properties.impersonated_by,
+									})}{" "}
+								</span>
+							) : null}
 							<EventSentence entry={entry} />
 						</span>
 					</div>
